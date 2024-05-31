@@ -1,9 +1,16 @@
+{% load static %}
+
 <!DOCTYPE html>
-<html lang="en">
-  
-  <body class="theme-orange">
-    <!-- Page Loader -->
-    <div class="page-loader-wrapper">
+<html lang="fr">
+    
+    {% block head %} {% endblock %}
+
+
+    <body class="theme-orange">
+
+        {% block content %} {% endblock %}
+        <!-- Page Loader -->
+        <div class="page-loader-wrapper">
       <div class="loader">
         <div class="m-t-30">
           <img
@@ -14,812 +21,455 @@
         </div>
         <p>Veuillez patientez...</p>
       </div>
-    </div>
-    <!-- Overlay For Sidebars -->
-    <div class="overlay"></div>
-
-    <div id="wrapper">
-      <nav class="navbar navbar-fixed-top">
-        <div class="container-fluid">
-          <div class="navbar-left">
-            <div class="navbar-btn">
-              <a href="index.html"
-                ><img
-                  src="../assets/images/icon-light.svg"
-                  alt="JSD Grand Lac Logo"
-                  class="img-fluid logo"
-              /></a>
-              <button type="button" class="btn-toggle-offcanvas">
-                <i class="lnr lnr-menu fa fa-bars"></i>
-              </button>
-            </div>
-            <a href="javascript:void(0);" class="icon-menu btn-toggle-fullwidth"
-              ><i class="fa fa-arrow-left"></i
-            ></a>
-            <ul class="nav navbar-nav">
-              <li class="dropdown dropdown-animated scale-right">
-                <a
-                  href="javascript:void(0);"
-                  class="dropdown-toggle icon-menu"
-                  data-toggle="dropdown"
-                  ><i class="icon-grid"></i
-                ></a>
-                <ul class="dropdown-menu menu-icon app_menu">
-                  <li></li>
-                  <li>
-                    <a class="#">
-                      <i class="icon-globe"></i>
-                      <span>Blog</span>
-                    </a>
-                  </li>
-                  <li>
-                    <a class="#">
-                      <i class="icon-globe"></i>
-                      <span>New Post</span>
-                    </a>
-                  </li>
-                  <li>
-                    <a class="#">
-                      <i class="icon-globe"></i>
-                      <span>Liste Blog</span>
-                    </a>
-                  </li>
-                  <li>
-                    <a class="#">
-                      <i class="icon-globe"></i>
-                      <span>Detail Blog</span>
-                    </a>
-                  </li>
-                </ul>
-              </li>
-            </ul>
-          </div>
-
-          <div class="navbar-right">
-            <form id="navbar-search" class="navbar-form search-form">
-              <input
-                value=""
-                class="form-control"
-                placeholder="Recherchez ici..."
-                type="text" />
-              <button type="button" class="btn btn-default">
-                <i class="icon-magnifier"></i>
-              </button>
-            </form>
-
-            <div id="navbar-menu">
-              <ul class="nav navbar-nav">
-                <li>
-                  <a
-                    href="javascript:void(0);"
-                    class="right_toggle icon-menu"
-                    title="Right Menu"
-                    ><i class="icon-settings"></i
-                  ></a>
-                </li>
-                <li>
-                  <a href="page-login.html" class="icon-menu"
-                    ><i class="icon-power"></i
-                  ></a>
-                </li>
-              </ul>
-            </div>
-          </div>
         </div>
-      </nav>
-
-      <div id="left-sidebar" class="sidebar">
-        <div class="navbar-brand">
-          <a href="index.html"
-            ><img
-              src="favicon.ico"
-              alt="JSD Grand Lac Logo"
-              class="img-fluid logo" /><span style="color: #000"
-              >JSD Grand Lac</span
-            ></a
-          >
-          <button
-            type="button"
-            class="btn-toggle-offcanvas btn btn-sm btn-default float-right">
-            <i class="lnr lnr-menu fa fa-chevron-circle-left"></i>
-          </button>
-        </div>
-        <div class="sidebar-scroll">
-          <div class="user-account">
-            <div class="user_div">
-              <img
-                src="../assets/images/user.png"
-                class="user-photo"
-                alt="User Profile Picture" />
-            </div>
-            <div class="dropdown">
-              <span>Bienvenue,</span>
-              <a
-                href="javascript:void(0);"
-                class="dropdown-toggle user-name"
-                data-toggle="dropdown"
-                ><strong>Administrateur</strong></a
-              >
-              <ul class="dropdown-menu dropdown-menu-right account">
-                <li>
-                  <a href="javascript:void(0);"
-                    ><i class="icon-settings"></i>Settings</a
-                  >
-                </li>
-                <li class="divider"></li>
-                <li>
-                  <a href="page-login.html"
-                    ><i class="icon-power"></i>Deconnexion</a
-                  >
-                </li>
-              </ul>
-            </div>
-          </div>
-          <nav id="left-sidebar-nav" class="sidebar-nav">
-            <ul id="main-menu" class="metismenu">
-              <li class="active">
-                <a href="index.html"
-                  ><i class="icon-home"></i><span>Dashboard</span></a
-                >
-              </li>
-              <li>
-                <a href="#Blog" class="has-arrow"
-                  ><i class="icon-globe"></i><span>Blog</span></a
-                >
-                <ul>
-                  <li><a href="blog-post.html">Nouvel article</a></li>
-                  <li><a href="blog-list.html">Liste Blog</a></li>
-                  <li><a href="blog-details.html">Details Blog</a></li>
-                </ul>
-              </li>
-            </ul>
-          </nav>
-        </div>
-      </div>
-
-      <div id="main-content">
-        <div class="block-header">
-          <div class="row clearfix">
-            <div class="col-md-6 col-sm-12">
-              <h2>Dashboard</h2>
-            </div>
-            <div class="col-md-6 col-sm-12 text-right">
-              <ul class="breadcrumb">
-                <li class="breadcrumb-item">
-                  <a href="index.html"><i class="icon-home"></i></a>
-                </li>
-                <li class="breadcrumb-item active">Dashboard</li>
-              </ul>
-              <a href="blog-post.html" class="btn btn-sm btn-primary" title=""
-                >Nouvel article</a
-              >
-            </div>
-          </div>
-        </div>
-
-        <div class="container-fluid">
-          <div class="row clearfix">
-            <div class="col-lg-12">
-              <div class="card text-center">
-                <div class="body">
-                  <div class="row clearfix">
-                    <div class="col-lg-3 col-md-3 col-6">
-                      <div class="body">
-                        <i class="fa fa-dollar fa-2x"></i>
-                        <h4>2,365</h4>
-                        <span>Total donation</span>
-                      </div>
-                    </div>
-                    <div class="col-lg-3 col-md-3 col-6">
-                      <div class="body">
-                        <i class="fa fa-comments fa-2x"></i>
-                        <h4>65</h4>
-                        <span>Commentaires</span>
-                      </div>
-                    </div>
-                    <div class="col-lg-3 col-md-3 col-6">
-                      <div class="body">
-                        <i class="fa fa-book fa-2x"></i>
-                        <h4>365</h4>
-                        <span>Articles</span>
-                      </div>
-                    </div>
-                    <div class="col-lg-3 col-md-3 col-6">
-                      <div class="body">
-                        <i class="fa fa-thumbs-o-up fa-2x"></i>
-                        <h4>2,055</h4>
-                        <span>Likes</span>
-                      </div>
-                    </div>
-                  </div>
+        <!-- Overlay For Sidebars -->
+        <div class="overlay"></div>
+      
+        <div id="wrapper">
+          <nav class="navbar navbar-fixed-top">
+            <div class="container-fluid">
+              <div class="navbar-left">
+                <div class="navbar-btn">
+                  <a href="index.html"
+                    ><img
+                      src="../assets/images/icon-light.svg"
+                      alt="JSD Grand Lac Logo"
+                      class="img-fluid logo"
+                  /></a>
+                  <button type="button" class="btn-toggle-offcanvas">
+                    <i class="lnr lnr-menu fa fa-bars"></i>
+                  </button>
                 </div>
+                <a href="javascript:void(0);" class="icon-menu btn-toggle-fullwidth"
+                  ><i class="fa fa-arrow-left"></i
+                ></a>
+                <ul class="nav navbar-nav">
+                  <li class="dropdown dropdown-animated scale-right">
+                    <a
+                      href="javascript:void(0);"
+                      class="dropdown-toggle icon-menu"
+                      data-toggle="dropdown"
+                      ><i class="icon-grid"></i
+                    ></a>
+                    <ul class="dropdown-menu menu-icon app_menu">
+                      <li></li>
+                      <li>
+                        <a class="#">
+                          <i class="icon-globe"></i>
+                          <span>Blog</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a class="#">
+                          <i class="icon-globe"></i>
+                          <span>New Post</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a class="#">
+                          <i class="icon-globe"></i>
+                          <span>Liste Blog</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a class="#">
+                          <i class="icon-globe"></i>
+                          <span>Detail Blog</span>
+                        </a>
+                      </li>
+                    </ul>
+                  </li>
+                </ul>
               </div>
-            </div>
-          </div>
-          <!-- <div class="row clearfix">
-            <div class="col-lg-12 col-md-12 col-sm-12">
-              <div class="card">
-                <div class="header">
-                  <h2>Historique des articles</h2>
-                  <ul
-                    class="header-dropdown dropdown dropdown-animated scale-left">
+            
+              <div class="navbar-right">
+                <form id="navbar-search" class="navbar-form search-form">
+                  <input
+                    value=""
+                    class="form-control"
+                    placeholder="Recherchez ici..."
+                    type="text" />
+                  <button type="button" class="btn btn-default">
+                    <i class="icon-magnifier"></i>
+                  </button>
+                </form>
+              
+                <div id="navbar-menu">
+                  <ul class="nav navbar-nav">
                     <li>
                       <a
                         href="javascript:void(0);"
-                        data-toggle="cardloading"
-                        data-loading-effect="pulse"
-                        ><i class="icon-refresh"></i
+                        class="right_toggle icon-menu"
+                        title="Right Menu"
+                        ><i class="icon-settings"></i
                       ></a>
                     </li>
                     <li>
-                      <a href="javascript:void(0);" class="full-screen"
-                        ><i class="icon-size-fullscreen"></i
+                      <a href="page-login.html" class="icon-menu"
+                        ><i class="icon-power"></i
                       ></a>
-                    </li>
-                    <li class="dropdown">
-                      <a
-                        href="javascript:void(0);"
-                        class="dropdown-toggle"
-                        data-toggle="dropdown"
-                        role="button"
-                        aria-haspopup="true"
-                        aria-expanded="false"></a>
-                      <ul class="dropdown-menu">
-                        <li>
-                          <a href="javascript:void(0);"
-                            >Telecharger l'historique</a
-                          >
-                        </li>
-                      </ul>
                     </li>
                   </ul>
                 </div>
-                <div class="body">
-                  <div class="table-responsive">
-                    <table
-                      class="table table-hover js-basic-example dataTable table-custom mb-0">
-                      <thead class="thead-dark">
-                        <tr>
-                          <th>Titre de l'article</th>
-                          <th>Date</th>
-                          <th>Catégorie</th>
-                          <th>Commentaire</th>
-                          <th>Likes</th>
-                          <th>Action</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <tr>
-                          <td>Le titre de l'article selon le blablabla</td>
-                          <td>31 Mai 2024 06:51:51</td>
-                          <td>Ressource</td>
-                          <td>11900</td>
-                          <td>1597</td>
-                          <td>
-                            <button
-                              type="button"
-                              class="btn btn-default btn-sm"
-                              title="Edit">
-                              <i class="fa fa-eye"></i>
-                            </button>
-                            <button
-                              type="button"
-                              class="btn btn-info"
-                              title="Edit">
-                              <i class="fa fa-edit"></i>
-                            </button>
-                            <button
-                              type="button"
-                              class="btn btn-danger btn-sm js-sweetalert"
-                              data-type="confirm"
-                              title="Delete">
-                              <i class="fa fa-trash-o"></i>
-                            </button>
-                          </td>
-                        </tr>
-                        <tr>
-                          <td>Le titre de l'article selon le blablabla</td>
-                          <td>31 Mai 2024 06:51:51</td>
-                          <td>Ressource</td>
-                          <td>11900</td>
-                          <td>1597</td>
-                          <td>
-                            <button
-                              type="button"
-                              class="btn btn-default btn-sm"
-                              title="Edit">
-                              <i class="fa fa-eye"></i>
-                            </button>
-                            <button
-                              type="button"
-                              class="btn btn-info"
-                              title="Edit">
-                              <i class="fa fa-edit"></i>
-                            </button>
-                            <button
-                              type="button"
-                              class="btn btn-danger btn-sm js-sweetalert"
-                              data-type="confirm"
-                              title="Delete">
-                              <i class="fa fa-trash-o"></i>
-                            </button>
-                          </td>
-                        </tr>
-                        <tr>
-                          <td>Le titre de l'article selon le blablabla</td>
-                          <td>31 Mai 2024 06:51:51</td>
-                          <td>Ressource</td>
-                          <td>11900</td>
-                          <td>1597</td>
-                          <td>
-                            <button
-                              type="button"
-                              class="btn btn-default btn-sm"
-                              title="Edit">
-                              <i class="fa fa-eye"></i>
-                            </button>
-                            <button
-                              type="button"
-                              class="btn btn-info"
-                              title="Edit">
-                              <i class="fa fa-edit"></i>
-                            </button>
-                            <button
-                              type="button"
-                              class="btn btn-danger btn-sm js-sweetalert"
-                              data-type="confirm"
-                              title="Delete">
-                              <i class="fa fa-trash-o"></i>
-                            </button>
-                          </td>
-                        </tr>
-                        <tr>
-                          <td>Le titre de l'article selon le blablabla</td>
-                          <td>31 Mai 2024 06:51:51</td>
-                          <td>Ressource</td>
-                          <td>11900</td>
-                          <td>1597</td>
-                          <td>
-                            <button
-                              type="button"
-                              class="btn btn-default btn-sm"
-                              title="Edit">
-                              <i class="fa fa-eye"></i>
-                            </button>
-                            <button
-                              type="button"
-                              class="btn btn-info"
-                              title="Edit">
-                              <i class="fa fa-edit"></i>
-                            </button>
-                            <button
-                              type="button"
-                              class="btn btn-danger btn-sm js-sweetalert"
-                              data-type="confirm"
-                              title="Delete">
-                              <i class="fa fa-trash-o"></i>
-                            </button>
-                          </td>
-                        </tr>
-                        <tr>
-                          <td>Le titre de l'article selon le blablabla</td>
-                          <td>31 Mai 2024 06:51:51</td>
-                          <td>Ressource</td>
-                          <td>11900</td>
-                          <td>1597</td>
-                          <td>
-                            <button
-                              type="button"
-                              class="btn btn-default btn-sm"
-                              title="Edit">
-                              <i class="fa fa-eye"></i>
-                            </button>
-                            <button
-                              type="button"
-                              class="btn btn-info"
-                              title="Edit">
-                              <i class="fa fa-edit"></i>
-                            </button>
-                            <button
-                              type="button"
-                              class="btn btn-danger btn-sm js-sweetalert"
-                              data-type="confirm"
-                              title="Delete">
-                              <i class="fa fa-trash-o"></i>
-                            </button>
-                          </td>
-                        </tr>
-                        <tr>
-                          <td>Le titre de l'article selon le blablabla</td>
-                          <td>31 Mai 2024 06:51:51</td>
-                          <td>Ressource</td>
-                          <td>11900</td>
-                          <td>1597</td>
-                          <td>
-                            <button
-                              type="button"
-                              class="btn btn-default btn-sm"
-                              title="Edit">
-                              <i class="fa fa-eye"></i>
-                            </button>
-                            <button
-                              type="button"
-                              class="btn btn-info"
-                              title="Edit">
-                              <i class="fa fa-edit"></i>
-                            </button>
-                            <button
-                              type="button"
-                              class="btn btn-danger btn-sm js-sweetalert"
-                              data-type="confirm"
-                              title="Delete">
-                              <i class="fa fa-trash-o"></i>
-                            </button>
-                          </td>
-                        </tr>
-                        <tr>
-                          <td>Le titre de l'article selon le blablabla</td>
-                          <td>31 Mai 2024 06:51:51</td>
-                          <td>Ressource</td>
-                          <td>11900</td>
-                          <td>1597</td>
-                          <td>
-                            <button
-                              type="button"
-                              class="btn btn-default btn-sm"
-                              title="Edit">
-                              <i class="fa fa-eye"></i>
-                            </button>
-                            <button
-                              type="button"
-                              class="btn btn-info"
-                              title="Edit">
-                              <i class="fa fa-edit"></i>
-                            </button>
-                            <button
-                              type="button"
-                              class="btn btn-danger btn-sm js-sweetalert"
-                              data-type="confirm"
-                              title="Delete">
-                              <i class="fa fa-trash-o"></i>
-                            </button>
-                          </td>
-                        </tr>
-                        <tr>
-                          <td>Le titre de l'article selon le blablabla</td>
-                          <td>31 Mai 2024 06:51:51</td>
-                          <td>Ressource</td>
-                          <td>11900</td>
-                          <td>1597</td>
-                          <td>
-                            <button
-                              type="button"
-                              class="btn btn-default btn-sm"
-                              title="Edit">
-                              <i class="fa fa-eye"></i>
-                            </button>
-                            <button
-                              type="button"
-                              class="btn btn-info"
-                              title="Edit">
-                              <i class="fa fa-edit"></i>
-                            </button>
-                            <button
-                              type="button"
-                              class="btn btn-danger btn-sm js-sweetalert"
-                              data-type="confirm"
-                              title="Delete">
-                              <i class="fa fa-trash-o"></i>
-                            </button>
-                          </td>
-                        </tr>
-                        <tr>
-                          <td>Le titre de l'article selon le blablabla</td>
-                          <td>31 Mai 2024 06:51:51</td>
-                          <td>Ressource</td>
-                          <td>11900</td>
-                          <td>1597</td>
-                          <td>
-                            <button
-                              type="button"
-                              class="btn btn-default btn-sm"
-                              title="Edit">
-                              <i class="fa fa-eye"></i>
-                            </button>
-                            <button
-                              type="button"
-                              class="btn btn-info"
-                              title="Edit">
-                              <i class="fa fa-edit"></i>
-                            </button>
-                            <button
-                              type="button"
-                              class="btn btn-danger btn-sm js-sweetalert"
-                              data-type="confirm"
-                              title="Delete">
-                              <i class="fa fa-trash-o"></i>
-                            </button>
-                          </td>
-                        </tr>
-                        <tr>
-                          <td>Le titre de l'article selon le blablabla</td>
-                          <td>31 Mai 2024 06:51:51</td>
-                          <td>Ressource</td>
-                          <td>11900</td>
-                          <td>1597</td>
-                          <td>
-                            <button
-                              type="button"
-                              class="btn btn-default btn-sm"
-                              title="Edit">
-                              <i class="fa fa-eye"></i>
-                            </button>
-                            <button
-                              type="button"
-                              class="btn btn-info"
-                              title="Edit">
-                              <i class="fa fa-edit"></i>
-                            </button>
-                            <button
-                              type="button"
-                              class="btn btn-danger btn-sm js-sweetalert"
-                              data-type="confirm"
-                              title="Delete">
-                              <i class="fa fa-trash-o"></i>
-                            </button>
-                          </td>
-                        </tr>
-                      </tbody>
-                    </table>
-                    <ul class="pagination pagination-primary">
-                      <li class="page-item">
-                        <a class="page-link" href="javascript:void(0);"
-                          >Previous</a
-                        >
-                      </li>
-                      <li class="page-item active">
-                        <a class="page-link" href="javascript:void(0);">1</a>
-                      </li>
-                      <li class="page-item">
-                        <a class="page-link" href="javascript:void(0);">2</a>
-                      </li>
-                      <li class="page-item">
-                        <a class="page-link" href="javascript:void(0);">3</a>
-                      </li>
-                      <li class="page-item">
-                        <a class="page-link" href="javascript:void(0);">Next</a>
-                      </li>
-                    </ul>
-                  </div>
-                </div>
               </div>
             </div>
-          </div> -->
-
-          <div class="col-lg-12">
-            <div class="card">
-              <div class="header">
-                <h2>
-                  Historique d'articles<small
-                    >Une historique complète des article dans JSD Grand
-                    Lac</small
+          </nav>
+        
+          <div id="left-sidebar" class="sidebar">
+            <div class="navbar-brand">
+              <a href="index.html"
+                ><img
+                  src="favicon.ico"
+                  alt="JSD Grand Lac Logo"
+                  class="img-fluid logo" /><span style="color: #000"
+                  >JSD Grand Lac</span
+                ></a
+              >
+              <button
+                type="button"
+                class="btn-toggle-offcanvas btn btn-sm btn-default float-right">
+                <i class="lnr lnr-menu fa fa-chevron-circle-left"></i>
+              </button>
+            </div>
+            <div class="sidebar-scroll">
+              <div class="user-account">
+                <div class="user_div">
+                  <img
+                    src="../assets/images/user.png"
+                    class="user-photo"
+                    alt="User Profile Picture" />
+                </div>
+                <div class="dropdown">
+                  <span>Bienvenue,</span>
+                  <a
+                    href="javascript:void(0);"
+                    class="dropdown-toggle user-name"
+                    data-toggle="dropdown"
+                    ><strong>Administrateur</strong></a
                   >
-                </h2>
-                <ul
-                  class="header-dropdown dropdown dropdown-animated scale-left">
-                  <li>
-                    <a
-                      href="javascript:void(0);"
-                      data-toggle="cardloading"
-                      data-loading-effect="pulse"
-                      ><i class="icon-refresh"></i
-                    ></a>
+                  <ul class="dropdown-menu dropdown-menu-right account">
+                    <li>
+                      <a href="javascript:void(0);"
+                        ><i class="icon-settings"></i>Settings</a
+                      >
+                    </li>
+                    <li class="divider"></li>
+                    <li>
+                      <a href="page-login.html"
+                        ><i class="icon-power"></i>Deconnexion</a
+                      >
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <nav id="left-sidebar-nav" class="sidebar-nav">
+                <ul id="main-menu" class="metismenu">
+                  <li class="active">
+                    <a href="index.html"
+                      ><i class="icon-home"></i><span>Dashboard</span></a
+                    >
                   </li>
                   <li>
-                    <a href="javascript:void(0);" class="full-screen"
-                      ><i class="icon-size-fullscreen"></i
-                    ></a>
-                  </li>
-                  <li class="dropdown">
-                    <a
-                      href="javascript:void(0);"
-                      class="dropdown-toggle"
-                      data-toggle="dropdown"
-                      role="button"
-                      aria-haspopup="true"
-                      aria-expanded="false"></a>
-                    <ul class="dropdown-menu">
-                      <li>
-                        <a href="javascript:void(0);"
-                          >Télécharger l'historique</a
-                        >
-                      </li>
+                    <a href="#Blog" class="has-arrow"
+                      ><i class="icon-globe"></i><span>Blog</span></a
+                    >
+                    <ul>
+                      <li><a href="blog-post.html">Nouvel article</a></li>
+                      <li><a href="blog-list.html">Liste Blog</a></li>
+                      <li><a href="blog-details.html">Details Blog</a></li>
                     </ul>
                   </li>
                 </ul>
+              </nav>
+            </div>
+          </div>
+        
+          <div id="main-content">
+            <div class="block-header">
+              <div class="row clearfix">
+                <div class="col-md-6 col-sm-12">
+                  <h2>Dashboard</h2>
+                </div>
+                <div class="col-md-6 col-sm-12 text-right">
+                  <ul class="breadcrumb">
+                    <li class="breadcrumb-item">
+                      <a href="index.html"><i class="icon-home"></i></a>
+                    </li>
+                    <li class="breadcrumb-item active">Dashboard</li>
+                  </ul>
+                  <a href="blog-post.html" class="btn btn-sm btn-primary" title=""
+                    >Nouvel article</a
+                  >
+                </div>
               </div>
-              <div class="body">
-                <div class="table-responsive">
-                  <div
-                    id="DataTables_Table_1_wrapper"
-                    class="dataTables_wrapper dt-bootstrap4">
-                    <div class="dt-buttons"></div>
-                    <div
-                      id="DataTables_Table_1_filter"
-                      class="dataTables_filter">
+            </div>
+          
+            <div class="container-fluid">
+              <div class="row clearfix">
+                <div class="col-lg-12">
+                  <div class="card text-center">
+                    <div class="body">
+                      <div class="row clearfix">
+                        <div class="col-lg-3 col-md-3 col-6">
+                          <div class="body">
+                            <i class="fa fa-dollar fa-2x"></i>
+                            <h4>2,365</h4>
+                            <span>Total donation</span>
+                          </div>
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-6">
+                          <div class="body">
+                            <i class="fa fa-comments fa-2x"></i>
+                            <h4>65</h4>
+                            <span>Commentaires</span>
+                          </div>
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-6">
+                          <div class="body">
+                            <i class="fa fa-book fa-2x"></i>
+                            <h4>365</h4>
+                            <span>Articles</span>
+                          </div>
+                        </div>
+                        <div class="col-lg-3 col-md-3 col-6">
+                          <div class="body">
+                            <i class="fa fa-thumbs-o-up fa-2x"></i>
+                            <h4>2,055</h4>
+                            <span>Likes</span>
+                          </div>
+                        </div>
+                      </div>
                     </div>
-                    <table
-                      class="table table-hover dataTable js-exportable"
-                      id="DataTables_Table_1"
-                      role="grid"
-                      aria-describedby="DataTables_Table_1_info">
-                      <thead>
-                        <tr role="row">
-                          <th
-                            class="sorting"
-                            tabindex="0"
-                            aria-controls="DataTables_Table_1"
-                            rowspan="1"
-                            colspan="1"
-                            aria-label="Name: activate to sort column ascending"
-                            style="width: 150.344px">
-                            Name
-                          </th>
-                          <th
-                            class="sorting"
-                            tabindex="0"
-                            aria-controls="DataTables_Table_1"
-                            rowspan="1"
-                            colspan="1"
-                            aria-label="Position: activate to sort column ascending"
-                            style="width: 246.031px">
-                            Position
-                          </th>
-                          <th
-                            class="sorting_desc"
-                            tabindex="0"
-                            aria-controls="DataTables_Table_1"
-                            rowspan="1"
-                            colspan="1"
-                            aria-label="Office: activate to sort column ascending"
-                            aria-sort="descending"
-                            style="width: 106.719px">
-                            Office
-                          </th>
-                          <th
-                            class="sorting"
-                            tabindex="0"
-                            aria-controls="DataTables_Table_1"
-                            rowspan="1"
-                            colspan="1"
-                            aria-label="Age: activate to sort column ascending"
-                            style="width: 47.3906px">
-                            Age
-                          </th>
-                          <th
-                            class="sorting"
-                            tabindex="0"
-                            aria-controls="DataTables_Table_1"
-                            rowspan="1"
-                            colspan="1"
-                            aria-label="Start date: activate to sort column ascending"
-                            style="width: 105.344px">
-                            Start date
-                          </th>
-                          <th
-                            class="sorting"
-                            tabindex="0"
-                            aria-controls="DataTables_Table_1"
-                            rowspan="1"
-                            colspan="1"
-                            aria-label="Salary: activate to sort column ascending"
-                            style="width: 83.1719px">
-                            Salary
-                          </th>
-                        </tr>
-                      </thead>
-                      <tfoot>
-                        <tr>
-                          <th rowspan="1" colspan="1">Name</th>
-                          <th rowspan="1" colspan="1">Position</th>
-                          <th rowspan="1" colspan="1">Office</th>
-                          <th rowspan="1" colspan="1">Age</th>
-                          <th rowspan="1" colspan="1">Start date</th>
-                          <th rowspan="1" colspan="1">Salary</th>
-                        </tr>
-                      </tfoot>
-                      <tbody>
-                        <tr role="row" class="odd">
-                          <td class="">Hermione Butler</td>
-                          <td class="">Regional Director</td>
-                          <td class="sorting_1">London</td>
-                          <td>47</td>
-                          <td>2011/03/21</td>
-                          <td>$356,250</td>
-                        </tr>
-                        <tr role="row" class="even">
-                          <td class="">Jena Gaines</td>
-                          <td class="">Office Manager</td>
-                          <td class="sorting_1">London</td>
-                          <td>30</td>
-                          <td>2008/12/19</td>
-                          <td>$90,560</td>
-                        </tr>
-                        <tr role="row" class="odd">
-                          <td class="">Lael Greer</td>
-                          <td class="">Systems Administrator</td>
-                          <td class="sorting_1">London</td>
-                          <td>21</td>
-                          <td>2009/02/27</td>
-                          <td>$103,500</td>
-                        </tr>
-                        <tr role="row" class="even">
-                          <td class="">Michael Silva</td>
-                          <td class="">Marketing Designer</td>
-                          <td class="sorting_1">London</td>
-                          <td>66</td>
-                          <td>2012/11/27</td>
-                          <td>$198,500</td>
-                        </tr>
-                        <tr role="row" class="odd">
-                          <td class="">Prescott Bartlett</td>
-                          <td class="">Technical Author</td>
-                          <td class="sorting_1">London</td>
-                          <td>27</td>
-                          <td>2011/05/07</td>
-                          <td>$145,000</td>
-                        </tr>
-                        <tr role="row" class="even">
-                          <td class="">Suki Burks</td>
-                          <td class="">Developer</td>
-                          <td class="sorting_1">London</td>
-                          <td>53</td>
-                          <td>2009/10/22</td>
-                          <td>$114,500</td>
-                        </tr>
-                        <tr role="row" class="odd">
-                          <td class="">Tatyana Fitzpatrick</td>
-                          <td class="">Regional Director</td>
-                          <td class="sorting_1">London</td>
-                          <td>19</td>
-                          <td>2010/03/17</td>
-                          <td>$385,750</td>
-                        </tr>
-                        <tr role="row" class="even">
-                          <td class="">Timothy Mooney</td>
-                          <td class="">Office Manager</td>
-                          <td class="sorting_1">London</td>
-                          <td>37</td>
-                          <td>2008/12/11</td>
-                          <td>$136,200</td>
-                        </tr>
-                        <tr role="row" class="odd">
-                          <td class="">Cedric Kelly</td>
-                          <td class="">Senior Javascript Developer</td>
-                          <td class="sorting_1">Edinburgh</td>
-                          <td>22</td>
-                          <td>2012/03/29</td>
-                          <td>$433,060</td>
-                        </tr>
-                        <tr role="row" class="even">
-                          <td class="">Dai Rios</td>
-                          <td class="">Personnel Lead</td>
-                          <td class="sorting_1">Edinburgh</td>
-                          <td>35</td>
-                          <td>2012/09/26</td>
-                          <td>$217,500</td>
-                        </tr>
-                      </tbody>
-                    </table>
-                    <div
-                      class="dataTables_info"
-                      id="DataTables_Table_1_info"
-                      role="status"
-                      aria-live="polite"></div>
-                    <div
-                      class="dataTables_paginate paging_simple_numbers"
-                      id="DataTables_Table_1_paginate">
-                      <ul class="pagination"></ul>
+                  </div>
+                </div>
+              </div>
+            
+              <div class="col-lg-12">
+                <div class="card">
+                  <div class="header">
+                    <h2>
+                      Historique d'articles<small
+                        >Une historique complète des article dans JSD Grand
+                        Lac</small
+                      >
+                    </h2>
+                    <ul
+                      class="header-dropdown dropdown dropdown-animated scale-left">
+                      <li>
+                        <a
+                          href="javascript:void(0);"
+                          data-toggle="cardloading"
+                          data-loading-effect="pulse"
+                          ><i class="icon-refresh"></i
+                        ></a>
+                      </li>
+                      <li>
+                        <a href="javascript:void(0);" class="full-screen"
+                          ><i class="icon-size-fullscreen"></i
+                        ></a>
+                      </li>
+                      <li class="dropdown">
+                        <a
+                          href="javascript:void(0);"
+                          class="dropdown-toggle"
+                          data-toggle="dropdown"
+                          role="button"
+                          aria-haspopup="true"
+                          aria-expanded="false"></a>
+                        <ul class="dropdown-menu">
+                          <li>
+                            <a href="javascript:void(0);"
+                              >Télécharger l'historique</a
+                            >
+                          </li>
+                        </ul>
+                      </li>
+                    </ul>
+                  </div>
+                  <div class="body">
+                    <div class="table-responsive">
+                      <div
+                        id="DataTables_Table_1_wrapper"
+                        class="dataTables_wrapper dt-bootstrap4">
+                        <div class="dt-buttons"></div>
+                        <div
+                          id="DataTables_Table_1_filter"
+                          class="dataTables_filter">
+                        </div>
+                        <table
+                          class="table table-hover dataTable js-exportable"
+                          id="DataTables_Table_1"
+                          role="grid"
+                          aria-describedby="DataTables_Table_1_info">
+                          <thead>
+                            <tr role="row">
+                              <th
+                                class="sorting"
+                                tabindex="0"
+                                aria-controls="DataTables_Table_1"
+                                rowspan="1"
+                                colspan="1"
+                                aria-label="Name: activate to sort column ascending"
+                                style="width: 150.344px">
+                                Name
+                              </th>
+                              <th
+                                class="sorting"
+                                tabindex="0"
+                                aria-controls="DataTables_Table_1"
+                                rowspan="1"
+                                colspan="1"
+                                aria-label="Position: activate to sort column ascending"
+                                style="width: 246.031px">
+                                Position
+                              </th>
+                              <th
+                                class="sorting_desc"
+                                tabindex="0"
+                                aria-controls="DataTables_Table_1"
+                                rowspan="1"
+                                colspan="1"
+                                aria-label="Office: activate to sort column ascending"
+                                aria-sort="descending"
+                                style="width: 106.719px">
+                                Office
+                              </th>
+                              <th
+                                class="sorting"
+                                tabindex="0"
+                                aria-controls="DataTables_Table_1"
+                                rowspan="1"
+                                colspan="1"
+                                aria-label="Age: activate to sort column ascending"
+                                style="width: 47.3906px">
+                                Age
+                              </th>
+                              <th
+                                class="sorting"
+                                tabindex="0"
+                                aria-controls="DataTables_Table_1"
+                                rowspan="1"
+                                colspan="1"
+                                aria-label="Start date: activate to sort column ascending"
+                                style="width: 105.344px">
+                                Start date
+                              </th>
+                              <th
+                                class="sorting"
+                                tabindex="0"
+                                aria-controls="DataTables_Table_1"
+                                rowspan="1"
+                                colspan="1"
+                                aria-label="Salary: activate to sort column ascending"
+                                style="width: 83.1719px">
+                                Salary
+                              </th>
+                            </tr>
+                          </thead>
+                          <tfoot>
+                            <tr>
+                              <th rowspan="1" colspan="1">Name</th>
+                              <th rowspan="1" colspan="1">Position</th>
+                              <th rowspan="1" colspan="1">Office</th>
+                              <th rowspan="1" colspan="1">Age</th>
+                              <th rowspan="1" colspan="1">Start date</th>
+                              <th rowspan="1" colspan="1">Salary</th>
+                            </tr>
+                          </tfoot>
+                          <tbody>
+                            <tr role="row" class="odd">
+                              <td class="">Hermione Butler</td>
+                              <td class="">Regional Director</td>
+                              <td class="sorting_1">London</td>
+                              <td>47</td>
+                              <td>2011/03/21</td>
+                              <td>$356,250</td>
+                            </tr>
+                            <tr role="row" class="even">
+                              <td class="">Jena Gaines</td>
+                              <td class="">Office Manager</td>
+                              <td class="sorting_1">London</td>
+                              <td>30</td>
+                              <td>2008/12/19</td>
+                              <td>$90,560</td>
+                            </tr>
+                            <tr role="row" class="odd">
+                              <td class="">Lael Greer</td>
+                              <td class="">Systems Administrator</td>
+                              <td class="sorting_1">London</td>
+                              <td>21</td>
+                              <td>2009/02/27</td>
+                              <td>$103,500</td>
+                            </tr>
+                            <tr role="row" class="even">
+                              <td class="">Michael Silva</td>
+                              <td class="">Marketing Designer</td>
+                              <td class="sorting_1">London</td>
+                              <td>66</td>
+                              <td>2012/11/27</td>
+                              <td>$198,500</td>
+                            </tr>
+                            <tr role="row" class="odd">
+                              <td class="">Prescott Bartlett</td>
+                              <td class="">Technical Author</td>
+                              <td class="sorting_1">London</td>
+                              <td>27</td>
+                              <td>2011/05/07</td>
+                              <td>$145,000</td>
+                            </tr>
+                            <tr role="row" class="even">
+                              <td class="">Suki Burks</td>
+                              <td class="">Developer</td>
+                              <td class="sorting_1">London</td>
+                              <td>53</td>
+                              <td>2009/10/22</td>
+                              <td>$114,500</td>
+                            </tr>
+                            <tr role="row" class="odd">
+                              <td class="">Tatyana Fitzpatrick</td>
+                              <td class="">Regional Director</td>
+                              <td class="sorting_1">London</td>
+                              <td>19</td>
+                              <td>2010/03/17</td>
+                              <td>$385,750</td>
+                            </tr>
+                            <tr role="row" class="even">
+                              <td class="">Timothy Mooney</td>
+                              <td class="">Office Manager</td>
+                              <td class="sorting_1">London</td>
+                              <td>37</td>
+                              <td>2008/12/11</td>
+                              <td>$136,200</td>
+                            </tr>
+                            <tr role="row" class="odd">
+                              <td class="">Cedric Kelly</td>
+                              <td class="">Senior Javascript Developer</td>
+                              <td class="sorting_1">Edinburgh</td>
+                              <td>22</td>
+                              <td>2012/03/29</td>
+                              <td>$433,060</td>
+                            </tr>
+                            <tr role="row" class="even">
+                              <td class="">Dai Rios</td>
+                              <td class="">Personnel Lead</td>
+                              <td class="sorting_1">Edinburgh</td>
+                              <td>35</td>
+                              <td>2012/09/26</td>
+                              <td>$217,500</td>
+                            </tr>
+                          </tbody>
+                        </table>
+                        <div
+                          class="dataTables_info"
+                          id="DataTables_Table_1_info"
+                          role="status"
+                          aria-live="polite"></div>
+                        <div
+                          class="dataTables_paginate paging_simple_numbers"
+                          id="DataTables_Table_1_paginate">
+                          <ul class="pagination"></ul>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -827,8 +477,8 @@
             </div>
           </div>
         </div>
-      </div>
-    </div>
-    
-  </body>
+        
+        {% block scripts %} {% endblock %}
+
+    </body>
 </html>
