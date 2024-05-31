@@ -1,8 +1,9 @@
 
+{% extends 'main/base.html' %}
 
-
+{% block head %}
 <head>
-    <title>JSD Grand Lac | Home</title>
+    <title>JSD Grand Lac | {% bloc title %}{% endblock %}</title>
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
     <meta
@@ -12,26 +13,17 @@
       name="description"
       content="JSD Grand Lac Bootstrap 4x Admin Template" />
     <meta name="author" content="Herton, www.herton.pro, www.codegrowthalive.com" />
-    <link rel="icon" href="favicon.ico" type="image/x-icon" />
+    <link rel="icon" href="{% static 'favicon.ico' %}" type="image/x-icon" />
     <!-- VENDOR CSS -->
-    <link
-      rel="stylesheet"
-      href="../assets/vendor/bootstrap/css/bootstrap.min.css" />
-    <link
-      rel="stylesheet"
-      href="../assets/vendor/font-awesome/css/font-awesome.min.css" />
-    <link rel="stylesheet" href="../assets/vendor/charts-c3/plugin.css" />
-    <link
-      rel="stylesheet"
-      href="../assets/vendor/bootstrap-progressbar/css/bootstrap-progressbar-3.3.4.min.css" />
-    <link
-      rel="stylesheet"
-      href="../assets/vendor/chartist/css/chartist.min.css" />
-    <link
-      rel="stylesheet"
-      href="../assets/vendor/chartist-plugin-tooltip/chartist-plugin-tooltip.css" />
-    <link rel="stylesheet" href="../assets/vendor/toastr/toastr.min.css" />
+    <link rel="stylesheet" href="{% static 'vendor/bootstrap/css/bootstrap.min.css' %}" />
+    <link rel="stylesheet" href="{% static 'vendor/font-awesome/css/font-awesome.min.css' %}" />
+    <link rel="stylesheet" href="{% static 'vendor/charts-c3/plugin.css' %}" />
+    <link rel="stylesheet" href="{% static 'vendor/bootstrap-progressbar/css/bootstrap-progressbar-3.3.4.min.css' %}" />
+    <link rel="stylesheet" href="{% static 'vendor/chartist/css/chartist.min.css' %}" />
+    <link rel="stylesheet" href="{% static 'vendor/chartist-plugin-tooltip/chartist-plugin-tooltip.css' %}" />
+    <link rel="stylesheet" href="{% static 'vendor/toastr/toastr.min.css' %}" />
     <!-- MAIN CSS -->
-    <link rel="stylesheet" href="assets/css/main.css" />
-    <link rel="stylesheet" href="assets/css/color_skins.css" />
+    <link rel="stylesheet" href="{% static 'css/main.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/color_skins.css' %}" />
 </head>
+{% endblock %}
