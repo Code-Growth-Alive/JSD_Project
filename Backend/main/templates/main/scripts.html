@@ -1,15 +1,19 @@
-<script src="assets/bundles/libscripts.bundle.js"></script>
-<script src="assets/bundles/vendorscripts.bundle.js"></script>
-<script src="assets/bundles/c3.bundle.js"></script>
-<script src="assets/bundles/chartist.bundle.js"></script>
-<script src="../assets/vendor/toastr/toastr.js"></script>
-<script src="assets/bundles/mainscripts.bundle.js"></script>
-<script src="assets/js/index.js"></script>
-<script src="assets/bundles/datatablescripts.bundle.js"></script>
-<script src="../assets/vendor/jquery-datatable/buttons/dataTables.buttons.min.js"></script>
-<script src="../assets/vendor/jquery-datatable/buttons/buttons.bootstrap4.min.js"></script>
-<script src="../assets/vendor/jquery-datatable/buttons/buttons.colVis.min.js"></script>
-<script src="../assets/vendor/jquery-datatable/buttons/buttons.html5.min.js"></script>
-<script src="../assets/vendor/jquery-datatable/buttons/buttons.print.min.js"></script>
-<script src="../assets/vendor/sweetalert/sweetalert.min.js"></script>
-<script src="assets/js/pages/tables/jquery-datatable.js"></script>
+{% extends 'main/base.html' %}
+
+{% block scripts %}
+<script src="{% static 'bundles/libscripts.bundle.js' %}"></script>
+<script src="{% static 'bundles/vendorscripts.bundle.js' %}"></script>
+<script src="{% static 'bundles/c3.bundle.js' %}"></script>
+<script src="{% static 'bundles/chartist.bundle.js' %}"></script>
+<script src="{% static 'vendor/toastr/toastr.js' %}"></script>
+<script src="{% static 'bundles/mainscripts.bundle.js' %}"></script>
+<script src="{% static 'js/index.js' %}"></script>
+<script src="{% static 'bundles/datatablescripts.bundle.js' %}"></script>
+<script src="{% static 'vendor/jquery-datatable/buttons/dataTables.buttons.min.js' %}"></script>
+<script src="{% static 'vendor/jquery-datatable/buttons/buttons.bootstrap4.min.js' %}"></script>
+<script src="{% static 'vendor/jquery-datatable/buttons/buttons.colVis.min.js' %}"></script>
+<script src="{% static 'vendor/jquery-datatable/buttons/buttons.html5.min.js' %}"></script>
+<script src="{% static 'vendor/jquery-datatable/buttons/buttons.print.min.js' %}"></script>
+<script src="{% static 'vendor/sweetalert/sweetalert.min.js' %}"></script>
+<script src="{% static 'js/pages/tables/jquery-datatable.js' %}"></script>
+{% endblock %}
