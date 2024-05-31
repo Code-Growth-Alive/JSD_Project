@@ -1,0 +1,58 @@
+from django.db import models
+import re
+from django.utils.translation import gettext_lazy as _
+
+def string_to_slug(text):
+  
+  text = text.lower()
+  text = re.sub(r"[^\w\-]+", "", text)  
+  words = text.strip().split()
+  slug = "-".join(words)
+
+  return slug
+
+class Article(models.Model):
+    title = models.CharField(max_length=256)
+    content = models.TextField()
+    likes = models.IntegerField(default=0)
+    thumbnail = models.ImageField(blank=True, null=True, upload_to='articles')
+    document = models.FileField(blank=True, null=True, upload_to='articles')
+    catégories = models.CharField(max_length=256, choices=[('Ressource', 'Ressource'), ('Enquête', 'Enquête'), ('Etude', 'Etude') , ('Rapport', 'Rapport')])
+    created_at = models.DateTimeField(_('created_at'), auto_now_add=True)
+    last_updated = models.DateTimeField(_('last_updated'), auto_now=True, null=True)
+    views = models.IntegerField(default=0)
+    
+    def __str__(self):
+        return self.title
+
+    def total_likes(self):
+        return self.likes.count()
+
+    def get_absolute_url(self):
+        return f"/{string_to_slug(self.title)}/"  # Use f-string for string formatting
+
+    def get_comment_count(self):
+        return self.comments.count()
+
+    def get_comments(self):
+        return self.comments.all()
+
+    def add_view(self):
+        self.views += 1
+        self.save()
+
+    class Meta:
+        ordering = ('-created_at',)
+        
+        
+class Comment(models.Model):
+    post = models.ForeignKey(Article, related_name='comments', on_delete=models.CASCADE)
+    content = models.TextField()
+    name = models.CharField(max_length=80)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.post.title} - {self.name}"
+
+    class Meta:
+        ordering = ('-created_at',)
