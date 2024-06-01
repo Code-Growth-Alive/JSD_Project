@@ -13,11 +13,16 @@ def admin_view(request):
     likes = 0
     for article in articles:
         likes += article.likes
+        
+    comments_number = Comment.objects.all().count()
+    articles_number = Article.objects.all().count()
     
     context = {
         'articles': articles,
         'comments': comments,
-        'likes': likes
+        'likes': likes,
+        'comments_number': comments_number,
+        'articles_number': articles_number,
     }
     
     return render(request, 'main/admin.html', context)
