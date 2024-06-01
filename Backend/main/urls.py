@@ -8,5 +8,5 @@ urlpatterns = [
     path('blog/', include('blog.urls')),
     path('user/', include('user.urls')),
     path('', home, name='home'),
-    path('admin_view/', admin_view, name='admin_view'),
+    path('admin_jsd/', admin_view, name='admin'),
 ]

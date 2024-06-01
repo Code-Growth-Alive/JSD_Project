@@ -18,7 +18,7 @@ def generate_password_code():
 
 def logout_user(request):
     logout(request)
-    return redirect("home")
+    return redirect("admin")
 
 def login_user(request):
     title = 'Login'
@@ -33,7 +33,7 @@ def login_user(request):
             if next_url:
                 return HttpResponseRedirect(next_url)
             else:
-                return redirect('home')
+                return redirect('admin')
         else:
             error = "Le mot de passe ou le nom d'utilisateur est incorrect"
 
@@ -75,7 +75,7 @@ def change_password(request):
             else:
                 error = "Ce n'est pas votre mot de passe !"
         else:
-            error = 'Utiliser le même mot de passe que le nouveau pour confirmer !'
+            error = 'Les deux mots de passe doivent être le même !'
             
     context = {'error': error, 'title': title, 'submitted':submitted}
     
@@ -86,7 +86,7 @@ def forget_password(request):
     title = 'Forget Password'
     submitted = False
     error = ''
-    
+    """
     if request.method == 'POST':
         email = request.POST.get("email")
         try:
@@ -107,5 +107,7 @@ def forget_password(request):
             return render(request, 'user/connexion.html', {'error': error, 'submitted': submitted,  'title': title})
         except User.DoesNotExist:
             error = "L'e-mail n'est pas correct."
+            
+    """
         
     return render(request, 'user/connexion.html', {'error': error, 'submitted': submitted, 'title': title})
