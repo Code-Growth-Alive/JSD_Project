@@ -82,3 +82,10 @@ def create_article(request):
         document = request.FILES['document']
         Article.objects.create(title=title, content=content, categories=categories, thumbnail=thumbnail, document=document)
     return render(request, 'main/articles.html', {'articles': Article.objects.all()})
+
+def popular_articles(request):
+    articles = Article.objects.order_by('-views')[:3]
+    return render(request, 'main/articles.html', {'articles': articles})
+
+def share_article():
+    pass
