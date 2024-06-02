@@ -91,7 +91,11 @@ def create_article(request):
         thumbnail = request.FILES['thumbnail']
         document = request.FILES['document']
         Article.objects.create(title=title, content=content, categories=categories, thumbnail=thumbnail, document=document)
-    return render(request, 'main/articles.html', {'articles': Article.objects.all()})
+    next_url = request.GET.get('next', None)
+    if next_url:
+        return HttpResponseRedirect(next_url)
+    else:
+        return redirect('articles')
 
 def popular_articles(request):
     articles = Article.objects.order_by('-views')[:3]
