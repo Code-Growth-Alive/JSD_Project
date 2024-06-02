@@ -70,7 +70,11 @@ def edit_article(request, id):
         article.content = request.POST['content']
         article.categories = request.POST['categories']
         article.save()
-    return render(request, 'main/article.html', {'article': article})
+    next_url = request.GET.get('next', None)
+    if next_url:
+        return HttpResponseRedirect(next_url)
+    else:
+        return redirect(reverse('article', kwargs={'id': id}))
 
 def delete_article(request, id):
     article = Article.objects.get(id=id)
