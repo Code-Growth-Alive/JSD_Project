@@ -240,9 +240,13 @@
                     {% for article in articles %}
                     <tr role="row" class="odd">
                       <td class="sorting_1">{{ article.title }}</td>
-                      <td class="sorting_1">{{ artivle.categorie }}</td>
+                      <td class="sorting_1">{{ article.categories }}</td>
                       <td class="">{{ article.likes }}</td>
-                      <td>{{ article.comments }}</td>
+                      {% if article.get_comments_count %}
+                      <td>{{ article.get_comments_count }}</td>
+                      {% else %}
+                      <td>0</td>
+                      {% endif %}
                       <td>{{ article.created_at.date }}</td>
                     </tr>
                     {% empty %}
