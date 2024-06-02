@@ -109,7 +109,7 @@
       <nav id="left-sidebar-nav" class="sidebar-nav">
         <ul id="main-menu" class="metismenu">
           <li class="active">
-            <a href="{% url 'home' %}"><i class="icon-home"></i><span>Dashboard</span></a>
+            <a href="{% url 'admin' %}"><i class="icon-home"></i><span>Dashboard</span></a>
           </li>
           <li>
             <a href="#Blog" class="has-arrow"><i class="icon-globe"></i><span>Blog</span></a>
@@ -133,7 +133,7 @@
         <div class="col-md-6 col-sm-12 text-right">
           <ul class="breadcrumb">
             <li class="breadcrumb-item">
-              <a href="{% url 'home' %}"><i class="icon-home"></i></a>
+              <a href="{% url 'admin' %}"><i class="icon-home"></i></a>
             </li>
             <li class="breadcrumb-item active">Dashboard</li>
           </ul>
@@ -232,7 +232,7 @@
                       <th rowspan="1" colspan="1">Titre</th>
                       <th rowspan="1" colspan="1">Catégories</th>
                       <th rowspan="1" colspan="1">Likes</th>
-                      <th rowspan="1" colspan="1">Comments</th>
+                      <th rowspan="1" colspan="1">Commentaires</th>
                       <th rowspan="1" colspan="1">Pub. date</th>
                     </tr>
                   </tfoot>
@@ -242,8 +242,8 @@
                       <td class="sorting_1">{{ article.title }}</td>
                       <td class="sorting_1">{{ article.categories }}</td>
                       <td class="">{{ article.likes }}</td>
-                      {% if article.get_comments_count %}
-                      <td>{{ article.get_comments_count }}</td>
+                      {% if article.get_comment_count %}
+                      <td>{{ article.get_comment_count }}</td>
                       {% else %}
                       <td>0</td>
                       {% endif %}
