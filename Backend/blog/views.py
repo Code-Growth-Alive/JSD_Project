@@ -5,7 +5,7 @@ from django.contrib.auth.decorators import login_required
 from django.http import HttpResponseRedirect
 
 def home(request):
-    return render(request, 'main/admin.html')
+    return render(request, 'blog/admin.html')
 
 @login_required
 def admin_view(request):
@@ -27,11 +27,11 @@ def admin_view(request):
         'articles_number': articles_number,
     }
     
-    return render(request, 'main/admin.html', context)
+    return render(request, 'admin/main.html', context)
 
 def articles(request):
     articles = Article.objects.all()
-    return render(request, 'main/articles.html', {'articles': articles})
+    return render(request, 'blog/articles.html', {'articles': articles})
 
 def article(request, id):
     article = Article.objects.get(id=id)
@@ -41,7 +41,7 @@ def article(request, id):
         'article': article,
         'comments': comments,
     }
-    return render(request, 'main/article.html', context)
+    return render(request, 'blog/article.html', context)
 
 def add_comment(request, id):
     article = Article.objects.get(id=id)
@@ -49,7 +49,7 @@ def add_comment(request, id):
         name = request.POST['name']
         content = request.POST['content']
         Comment.objects.create(name=name, content=content, post=article)
-    return render(request, 'main/article.html', {'article': article})
+    return render(request, 'blog/article.html', {'article': article})
 
 def like_article(request, id):
     article = Article.objects.get(id=id)
@@ -97,9 +97,31 @@ def create_article(request):
     else:
         return redirect('articles')
 
-def popular_articles(request):
-    articles = Article.objects.order_by('-views')[:3]
-    return render(request, 'main/articles.html', {'articles': articles})
+def admin_articles_categories(request, category):
+    articles = Article.objects.filter(categories=category)
+    title = 'Categorie: ' + category
+    context = {
+        'articles': articles,
+        'title': title,
+    }
+    return render(request, 'admin/blog.html', context)
 
 def share_article():
     pass
+
+def admin_blog_view(request):
+    title = 'Articles'
+    articles = Article.objects.all()
+    popular_articles = Article.objects.order_by('-views')[:3]
+    categories = Article.objects.values_list('categories', flat=True).distinct()
+    
+    context = {
+        'articles': articles,
+        'title': title,
+        'popular_articles': popular_articles,
+        'categories': categories,
+    }
+    
+    return render(request, 'admin/blog.html', context)
+    
+    
