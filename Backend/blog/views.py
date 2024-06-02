@@ -1,6 +1,8 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
+from django.urls import reverse
 from .models import Article, Comment
 from django.contrib.auth.decorators import login_required
+from django.http import HttpResponseRedirect
 
 def home(request):
     return render(request, 'main/admin.html')
@@ -34,6 +36,7 @@ def articles(request):
 def article(request, id):
     article = Article.objects.get(id=id)
     comments = article.comments.all()
+    article.add_view()
     context = {
         'article': article,
         'comments': comments,
@@ -52,12 +55,13 @@ def like_article(request, id):
     article = Article.objects.get(id=id)
     article.likes += 1
     article.save()
-    return render(request, 'main/article.html', {'article': article})
-
-def add_view(request, id):
-    article = Article.objects.get(id=id)
-    article.add_view()
-    return render(request, 'main/article.html', {'article': article})
+    next_url = request.GET.get('next', None)
+    if next_url:
+        return HttpResponseRedirect(next_url)
+    else:
+        return redirect(reverse('article', kwargs={'id': id}))
+   
+    
 
 def edit_article(request, id):
     article = Article.objects.get(id=id)
