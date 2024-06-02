@@ -59,10 +59,8 @@ def like_article(request, id):
     if next_url:
         return HttpResponseRedirect(next_url)
     else:
-        return redirect(reverse('article', kwargs={'id': id}))
-   
+        return redirect(reverse('article', kwargs={'id': id}))   
     
-
 def edit_article(request, id):
     article = Article.objects.get(id=id)
     if request.method == 'POST':
@@ -79,7 +77,11 @@ def edit_article(request, id):
 def delete_article(request, id):
     article = Article.objects.get(id=id)
     article.delete()
-    return render(request, 'main/articles.html', {'articles': Article.objects.all()})
+    next_url = request.GET.get('next', None)
+    if next_url:
+        return HttpResponseRedirect(next_url)
+    else:
+        return redirect('articles')
 
 def create_article(request):
     if request.method == 'POST':
