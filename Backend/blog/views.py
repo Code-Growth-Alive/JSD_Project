@@ -26,3 +26,59 @@ def admin_view(request):
     }
     
     return render(request, 'main/admin.html', context)
+
+def articles(request):
+    articles = Article.objects.all()
+    return render(request, 'main/articles.html', {'articles': articles})
+
+def article(request, id):
+    article = Article.objects.get(id=id)
+    comments = article.comments.all()
+    context = {
+        'article': article,
+        'comments': comments,
+    }
+    return render(request, 'main/article.html', context)
+
+def add_comment(request, id):
+    article = Article.objects.get(id=id)
+    if request.method == 'POST':
+        name = request.POST['name']
+        content = request.POST['content']
+        Comment.objects.create(name=name, content=content, post=article)
+    return render(request, 'main/article.html', {'article': article})
+
+def like_article(request, id):
+    article = Article.objects.get(id=id)
+    article.likes += 1
+    article.save()
+    return render(request, 'main/article.html', {'article': article})
+
+def add_view(request, id):
+    article = Article.objects.get(id=id)
+    article.add_view()
+    return render(request, 'main/article.html', {'article': article})
+
+def edit_article(request, id):
+    article = Article.objects.get(id=id)
+    if request.method == 'POST':
+        article.title = request.POST['title']
+        article.content = request.POST['content']
+        article.categories = request.POST['categories']
+        article.save()
+    return render(request, 'main/article.html', {'article': article})
+
+def delete_article(request, id):
+    article = Article.objects.get(id=id)
+    article.delete()
+    return render(request, 'main/articles.html', {'articles': Article.objects.all()})
+
+def create_article(request):
+    if request.method == 'POST':
+        title = request.POST['title']
+        content = request.POST['content']
+        categories = request.POST['categories']
+        thumbnail = request.FILES['thumbnail']
+        document = request.FILES['document']
+        Article.objects.create(title=title, content=content, categories=categories, thumbnail=thumbnail, document=document)
+    return render(request, 'main/articles.html', {'articles': Article.objects.all()})
