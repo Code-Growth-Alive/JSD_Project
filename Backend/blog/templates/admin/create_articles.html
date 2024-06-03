@@ -1,0 +1,79 @@
+{% extends "admin/main.html" %}
+
+{% load static %}
+
+{% block title %}Admin-Blog{% endblock %}
+
+{% block main %}
+
+<div id="main-content">
+    <div class="block-header">
+      <div class="row clearfix">
+        <div class="col-md-6 col-sm-12">
+          <h2>Nouvel article</h2>
+        </div>
+        <div class="col-md-6 col-sm-12 text-right">
+          <ul class="breadcrumb">
+            <li class="breadcrumb-item">
+              <a href="index.html"><i class="icon-home"></i></a>
+            </li>
+            <li class="breadcrumb-item">
+              <a href="blog-dashboard.html">Blog</a>
+            </li>
+            <li class="breadcrumb-item active">Créer un article</li>
+          </ul>
+          <a href="blog-post.html" class="btn btn-sm btn-primary">Nouvel article</a>
+        </div>
+      </div>
+    </div>
+    <form class="container-fluid" method=POST>
+      <div class="row clearfix">
+        <div class="card">
+          <div class="col-lg-12">
+            <div class="body">
+              <div class="card">
+                <div class="header">
+                  <h2>
+                    Image principale à mettre sur l'article <small>Seul les formats jpg et png sont autorisés</small>
+                  </h2>
+                </div>
+                <div class="body">
+                  <input type="file" class="dropify" data-allowed-file-extensions="jpg png" name="thumbnail"/>
+                </div>
+              </div>
+              <div class="form-group">
+                <input type="text" class="form-control" placeholder="Entrez le titre de votre article" name="title"/>
+              </div>
+              <div class="form-group">
+                <select class="form-control show-tick" name="categories">
+                  <option>
+                    Selectionnez la catégorie de votre article
+                  </option>
+                  <option>Ressource</option>
+                  <option>Enquête</option>
+                  <option>Etude</option>
+                  <option>Rapport</option>
+                </select>
+              </div>
+              <div class="summernote" name="content">
+                <h3 class="m-b-0">Bonjour,</h3>
+                <h4 class="m-t-0">Nous sommes JSD Grand Lac</h4>
+                <p name></p>
+              </div>
+              <div class="card mt-5">
+                <div class="header">
+                  <h2>Uploadez les documents qui peuvent être télécharger par les lecteurs <small>Seul le format pdf est autorisé</small></h2>
+                </div>
+                <div class="body">
+                  <input type="file" class="dropify" data-allowed-file-extensions="pdf" name="document"/>
+                </div>
+              </div>
+              <button type="button" class="btn btn-block btn-primary m-t-20"> Publier</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+
+{% endblock %}

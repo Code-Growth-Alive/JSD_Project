@@ -85,17 +85,13 @@ def delete_article(request, id):
 
 def create_article(request):
     if request.method == 'POST':
-        title = request.POST['title']
+        title_p = request.POST['title']
         content = request.POST['content']
         categories = request.POST['categories']
         thumbnail = request.FILES['thumbnail']
         document = request.FILES['document']
-        Article.objects.create(title=title, content=content, categories=categories, thumbnail=thumbnail, document=document)
-    next_url = request.GET.get('next', None)
-    if next_url:
-        return HttpResponseRedirect(next_url)
-    else:
-        return redirect('articles')
+        Article.objects.create(title=title_p, content=content, categories=categories, thumbnail=thumbnail, document=document)
+    return render(request, 'blog/create_article.html')
 
 def admin_articles_categories(request, category):
     articles = Article.objects.filter(categories=category)
