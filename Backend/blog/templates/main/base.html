@@ -68,25 +68,32 @@
 
       <script>
         jQuery(document).ready(function () {
-          $(".summernote").summernote({
-            height: 350, // set editor height
-            minHeight: null, // set minimum height of editor
-            maxHeight: null, // set maximum height of editor
-            focus: false, // set focus to editable area after initializing summernote
-            popover: { image: [], link: [], air: [] },
-          });
-    
-          $(".inline-editor").summernote({
-            airMode: true,
-          });
+            $(".summernote").summernote({
+                height: 350, // set editor height
+                minHeight: null, // set minimum height of editor
+                maxHeight: null, // set maximum height of editor
+                focus: true, // set focus to editable area after initializing summernote
+                popover: { image: [], link: [], air: [] },
+            });
+
+            $(".inline-editor").summernote({
+                airMode: true,
+            });
+
+            // Update the hidden input field with the content of the Summernote editor before form submission
+            $('form').on('submit', function() {
+                var content = $('.summernote').summernote('code');
+                $('#content').val(content);
+            });
         });
-    
-        (window.edit = function () {
-          $(".click2edit").summernote();
-        }),
-          (window.save = function () {
+
+        window.edit = function () {
+            $(".click2edit").summernote();
+        };
+
+        window.save = function () {
             $(".click2edit").summernote("destroy");
-          });
-    </script>
+        };
+      </script>
     </body>
 </html>

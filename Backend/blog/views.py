@@ -84,7 +84,7 @@ def delete_article(request, id):
         return redirect('articles')
 
 def create_article(request):
-    title = 'Créer Article'
+    title = 'Create'
     submitted = False
     if request.method == 'POST':
         title_p = request.POST['title']
@@ -98,7 +98,7 @@ def create_article(request):
         if next_url:
             return HttpResponseRedirect(next_url)
         else:
-            return redirect('admin_blog')
+            return render(request, 'admin/create_article.html', {'title': title, 'sumitted': submitted})
     return render(request, 'admin/create_article.html', {'title': title, 'sumitted': submitted})
 
 def admin_articles_categories(request, category):
