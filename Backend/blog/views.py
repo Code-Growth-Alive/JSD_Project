@@ -81,7 +81,7 @@ def delete_article(request, id):
     if next_url:
         return HttpResponseRedirect(next_url)
     else:
-        return redirect('articles')
+        return redirect('admin_blog')
 
 def create_article(request):
     title = 'Create'
@@ -98,7 +98,7 @@ def create_article(request):
         if next_url:
             return HttpResponseRedirect(next_url)
         else:
-            return render(request, 'admin/create_article.html', {'title': title, 'sumitted': submitted})
+            return redirect('admin_blog')
     return render(request, 'admin/create_article.html', {'title': title, 'sumitted': submitted})
 
 def admin_articles_categories(request, category):
