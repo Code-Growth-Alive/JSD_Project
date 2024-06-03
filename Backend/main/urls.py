@@ -1,4 +1,6 @@
 from django.contrib import admin
+from django.conf import settings
+from django.conf.urls.static import static
 from django.urls import path, include
 from blog.views import home, admin_view, admin_blog_view, admin_articles_categories, edit_article, delete_article, create_article, admin_article
 
@@ -15,3 +17,5 @@ urlpatterns = [
     path('admin/create_article/', create_article, name='create_article'),
     path('admin/article/<int:id>/', admin_article, name='admin_article')
 ]
+
+urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

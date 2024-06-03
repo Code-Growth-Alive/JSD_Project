@@ -124,7 +124,11 @@
                                     <p class="m-b-0">{{ art.title }}</p>
                                     <span>{{ art.created_at.date }}</span>
                                     <div class="img-post">
-                                        <img src="{% static 'images/blog/blog-page-2.jpg' %}" alt="Awesome Image">                                        
+                                        {% if art.thumbnail %}
+                                            <img class="img-fluid" src="{{ art.thumbnail.url }}" alt="img">
+                                        {% else %}
+                                            <img class="img-fluid" src="{% static 'images/blog/blog-page-1.jpg' %}" alt="img">
+                                        {% endif %}                                        
                                     </div>                                            
                                 </div>
                                 {% endfor %}
