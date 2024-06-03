@@ -99,7 +99,7 @@ def create_article(request):
             return HttpResponseRedirect(next_url)
         else:
             return redirect('admin_blog')
-    return render(request, 'blog/create_article.html', {'title': title, 'sumitted': submitted})
+    return render(request, 'admin/create_article.html', {'title': title, 'sumitted': submitted})
 
 def admin_articles_categories(request, category):
     articles = Article.objects.filter(categories=category)
