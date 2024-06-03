@@ -138,12 +138,14 @@ def admin_articles_categories(request, category):
     return render(request, 'admin/blog.html', context)
 
 def admin_article(request, id):
+    title = 'Article'
     article = Article.objects.get(id=id)
     comments = article.comments.all()
     article.add_view()
     context = {
         'article': article,
         'comments': comments,
+        'title': title,
     }
     return render(request, 'admin/blog.html', context)
 

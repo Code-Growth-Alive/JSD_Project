@@ -43,8 +43,8 @@
                             <p class="date">
                                 <small>{{ article.created_at.date }}</small>
                             </p>
-                            <p class="text">{{ article.content|safe|truncatechars:200 }}</p>
-                            <a class="btn btn-primary" href="">READ MORE</a>
+                            <p class="text">{{ article.content|truncatechars:200 }}</p>
+                            <a class="btn btn-primary" href="{% url 'admin_article' article.id %}">LIRE PLUS</a>
                         </div>
                     </div>                        
                 </div>
@@ -76,20 +76,13 @@
                 </div>
                 <div class="card">
                     <div class="header">
-                        <h2>Categories Clouds</h2>
+                        <h2>Catégories</h2>
                     </div>
                     <div class="body widget">
                         <ul class="list-unstyled categories-clouds m-b-0">
-                            <li><a href="javascript:void(0);">eCommerce</a></li>
-                            <li><a href="javascript:void(0);">Microsoft Technologies</a></li>
-                            <li><a href="javascript:void(0);">Creative UX</a></li>
-                            <li><a href="javascript:void(0);">Wordpress</a></li>
-                            <li><a href="javascript:void(0);">Angular JS</a></li>
-                            <li><a href="javascript:void(0);">Enterprise Mobility</a></li>
-                            <li><a href="javascript:void(0);">Website Design</a></li>
-                            <li><a href="javascript:void(0);">HTML5</a></li>
-                            <li><a href="javascript:void(0);">Infographics</a></li>
-                            <li><a href="javascript:void(0);">Wordpress Development</a></li>
+                            {% for cat in categories %}
+                            <li><a href="javascript:void(0);">{{ cat }}</a></li>
+                            {% endfor %}
                         </ul>
                     </div>
                 </div>
@@ -154,7 +147,7 @@
 
     </div>
 </div>
-{% else %}
+{% elif title == 'Article' %}
 <div id="main-content">
     <div class="block-header">
         <div class="row clearfix">
