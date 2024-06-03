@@ -27,7 +27,7 @@ def admin_view(request):
         'articles_number': articles_number,
     }
     
-    return render(request, 'admin/main.html', context)
+    return render(request, 'admin/home.html', context)
 
 def articles(request):
     articles = Article.objects.all()
