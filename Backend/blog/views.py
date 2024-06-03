@@ -120,8 +120,8 @@ def admin_blog_view(request):
     popular_articles = Article.objects.order_by('-views')[:3]
     categories = Article.objects.values_list('categories', flat=True).distinct()
 
-    # Pagination
-    paginator = Paginator(articles_list, 10)  # Show 10 articles per page
+    
+    paginator = Paginator(articles_list, 10)  
     page = request.GET.get('page')
     
     try:
