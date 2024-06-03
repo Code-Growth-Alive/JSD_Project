@@ -5,6 +5,7 @@
 {% block title %}Admin-Blog{% endblock %}
 
 {% block main %}
+{% if title == 'Articles' %}
 <div id="main-content">
     <div class="block-header">
         <div class="row clearfix">
@@ -26,20 +27,24 @@
             <div class="col-lg-8 col-md-12 left-box">
                 {% for article in articles %}
                 <div class="card single_post2">
+                    {% if article.thumbnail %}
+                    <img class="img-fluid" src="{{ article.thumbnail.url }}" alt="img">
+                    {% else %}
                     <img class="img-fluid" src="{% static 'images/blog/blog-page-1.jpg' %}" alt="img">
+                    {% endif %}
                     <div class="body">                    
                         <div class="content">
                             <div class="actions_sidebar">
                                 <a href=""><i class="icon-share"></i></a>
-                                <a><i class="icon-heart"></i> <span>{{ article.total_likes }}</span></a>
+                                <a><i class="icon-heart"></i> <span>{{ article.likes }}</span></a>
                                 <a><i class="icon-bubble"></i> <span>{{ article.get_comment_count }}</span></a>
                             </div>
-                            <h4 class="title">All photographs are accurate</h4>
+                            <h4 class="title">{{ article.title }}</h4>
                             <p class="date">
-                                <small>Jun 15, 2018</small>
+                                <small>{{ article.created_at.date }}</small>
                             </p>
-                            <p class="text">It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal</p>
-                            <a class="btn btn-primary" href="javascript:void(0)">READ MORE</a>
+                            <p class="text">{{ article.content|safe|truncatechars:200 }}</p>
+                            <a class="btn btn-primary" href="">READ MORE</a>
                         </div>
                     </div>                        
                 </div>
@@ -149,4 +154,203 @@
 
     </div>
 </div>
+{% else %}
+<div id="main-content">
+    <div class="block-header">
+        <div class="row clearfix">
+            <div class="col-md-6 col-sm-12">
+                <h2>Blog Details</h2>
+            </div>            
+            <div class="col-md-6 col-sm-12 text-right">
+                <ul class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="index.html"><i class="icon-home"></i></a></li>
+                    <li class="breadcrumb-item"><a href="blog-dashboard.html">Blog</a></li>
+                    <li class="breadcrumb-item active">Blog Details</li>
+                </ul>
+                <a href="javascript:void(0);" class="btn btn-sm btn-primary" title="">Create New</a>
+            </div>
+        </div>
+    </div>
+    <div class="container-fluid">
+        <div class="row clearfix">
+            <div class="col-lg-8 col-md-12 left-box">
+                <div class="card single_post2">
+                    <img class="img-fluid" src="../assets/images/blog/blog-page-1.jpg" alt="img">
+                    <div class="body">                    
+                        <div class="content">
+                            <div class="actions_sidebar">
+                                <a href="javascript:void(0)"><i class="icon-share"></i></a>
+                                <a href="javascript:void(0)"><i class="icon-heart"></i> <span>5</span></a>
+                                <a href="javascript:void(0)"><i class="icon-bubble"></i> <span>8</span></a>
+                            </div>
+                            <h4 class="title">All photographs are accurate</h4>
+                            <p class="date">
+                                <small>Jun 15, 2018</small>
+                            </p>
+                            <p class="text">t is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using 'Content here, content here', making it look like readable English. Many desktop publishing packages and web page editors now use Lorem Ipsum as their default model text, and a search for 'lorem ipsum' will uncover many web sites still in their infancy. </p>
+                        </div>
+                    </div>                        
+                </div>
+                <div class="card">
+                    <div class="header">
+                        <h2>Comments 3</h2>
+                    </div>
+                    <div class="body">
+                        <ul class="comment-reply list-unstyled">
+                            <li class="row clearfix">
+                                <div class="icon-box col-md-2 col-4"><img class="img-fluid img-thumbnail" src="../assets/images/sm/avatar2.jpg" alt="Awesome Image"></div>
+                                <div class="text-box col-md-10 col-8 p-l-0 p-r0">
+                                    <h5 class="m-b-0">Gigi Hadid </h5>
+                                    <p>Why are there so many tutorials on how to decouple WordPress? how fast and easy it is to get it running (and keep it running!) and its massive ecosystem. </p>
+                                    <ul class="list-inline">
+                                        <li><a href="javascript:void(0);">Mar 09 2018</a></li>
+                                        <li><a href="javascript:void(0);">Reply</a></li>
+                                    </ul>
+                                </div>
+                            </li>
+                            <li class="row clearfix">
+                                <div class="icon-box col-md-2 col-4"><img class="img-fluid img-thumbnail" src="../assets/images/sm/avatar3.jpg" alt="Awesome Image"></div>
+                                <div class="text-box col-md-10 col-8 p-l-0 p-r0">
+                                    <h5 class="m-b-0">Christian Louboutin</h5>
+                                    <p>Great tutorial but few issues with it? If i try open post i get following errors. Please can you help me?</p>
+                                    <ul class="list-inline">
+                                        <li><a href="javascript:void(0);">Mar 12 2018</a></li>
+                                        <li><a href="javascript:void(0);">Reply</a></li>
+                                    </ul>
+                                </div>
+                            </li>
+                            <li class="row clearfix">
+                                <div class="icon-box col-md-2 col-4"><img class="img-fluid img-thumbnail" src="../assets/images/sm/avatar4.jpg" alt="Awesome Image"></div>
+                                <div class="text-box col-md-10 col-8 p-l-0 p-r0">
+                                    <h5 class="m-b-0">Kendall Jenner</h5>
+                                    <p>Very nice and informative article. In all the years I've done small and side-projects as a freelancer, I've ran into a few problems here and there.</p>
+                                    <ul class="list-inline">
+                                        <li><a href="javascript:void(0);">Mar 20 2018</a></li>
+                                        <li><a href="javascript:void(0);">Reply</a></li>
+                                    </ul>
+                                </div>
+                            </li>
+                        </ul>                                        
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="header">
+                        <h2>Leave a reply <small>Your email address will not be published. Required fields are marked*</small></h2>
+                    </div>
+                    <div class="body">
+                        <div class="comment-form">
+                            <form class="row clearfix">
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <input type="text" class="form-control" placeholder="Your Name">
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <input type="text" class="form-control" placeholder="Email Address">
+                                    </div>
+                                </div>
+                                <div class="col-sm-12">
+                                    <div class="form-group">
+                                        <textarea rows="4" class="form-control no-resize" placeholder="Please type what you want..."></textarea>
+                                    </div>
+                                    <button type="submit" class="btn btn-block btn-primary">SUBMIT</button>
+                                </div>                                
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-12 right-box">
+                <div class="card">
+                    <div class="body search">
+                        <div class="input-group m-b-0">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text"><i class="icon-magnifier"></i></span>
+                            </div>
+                            <input type="text" class="form-control" placeholder="Search...">                                    
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="header">
+                        <h2>Categories Clouds</h2>
+                    </div>
+                    <div class="body widget">
+                        <ul class="list-unstyled categories-clouds m-b-0">
+                            <li><a href="javascript:void(0);">eCommerce</a></li>
+                            <li><a href="javascript:void(0);">Microsoft Technologies</a></li>
+                            <li><a href="javascript:void(0);">Creative UX</a></li>
+                            <li><a href="javascript:void(0);">Wordpress</a></li>
+                            <li><a href="javascript:void(0);">Angular JS</a></li>
+                            <li><a href="javascript:void(0);">Enterprise Mobility</a></li>
+                            <li><a href="javascript:void(0);">Website Design</a></li>
+                            <li><a href="javascript:void(0);">HTML5</a></li>
+                            <li><a href="javascript:void(0);">Infographics</a></li>
+                            <li><a href="javascript:void(0);">Wordpress Development</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="header">
+                        <h2>Popular Posts</h2>                        
+                    </div>
+                    <div class="body widget popular-post">
+                        <div class="row clearfix">
+                            <div class="col-lg-12">
+                                <div class="single_post">
+                                    <p class="m-b-0">Apple Introduces Search Ads Basic</p>
+                                    <span>jun 22, 2018</span>
+                                    <div class="img-post">
+                                        <img src="../assets/images/blog/blog-page-2.jpg" alt="Awesome Image">                                        
+                                    </div>                                            
+                                </div>
+                                <div class="single_post">
+                                    <p class="m-b-0">new rules, more cars, more races</p>
+                                    <span>jun 8, 2018</span>
+                                    <div class="img-post">
+                                        <img src="../assets/images/blog/blog-page-3.jpg" alt="Awesome Image">                                            
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="header">
+                        <h2>Instagram Post</h2>
+                    </div>
+                    <div class="body widget">
+                        <ul class="list-unstyled instagram-plugin m-b-0">
+                            <li><a href="javascript:void(0);"><img src="../assets/images/blog/05-img.jpg" alt="image description"></a></li>
+                            <li><a href="javascript:void(0);"><img src="../assets/images/blog/06-img.jpg" alt="image description"></a></li>
+                            <li><a href="javascript:void(0);"><img src="../assets/images/blog/07-img.jpg" alt="image description"></a></li>
+                            <li><a href="javascript:void(0);"><img src="../assets/images/blog/08-img.jpg" alt="image description"></a></li>
+                            <li><a href="javascript:void(0);"><img src="../assets/images/blog/09-img.jpg" alt="image description"></a></li>
+                            <li><a href="javascript:void(0);"><img src="../assets/images/blog/10-img.jpg" alt="image description"></a></li>
+                            <li><a href="javascript:void(0);"><img src="../assets/images/blog/11-img.jpg" alt="image description"></a></li>
+                            <li><a href="javascript:void(0);"><img src="../assets/images/blog/12-img.jpg" alt="image description"></a></li>
+                            <li><a href="javascript:void(0);"><img src="../assets/images/blog/13-img.jpg" alt="image description"></a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="header">
+                        <h2>Email Newsletter <small>Get our products/news earlier than others, let’s get in touch.</small></h2>
+                    </div>
+                    <div class="body widget newsletter">                        
+                        <div class="input-group">
+                            <input type="text" class="form-control" placeholder="Enter Email">
+                            <div class="input-group-append">
+                                <span class="input-group-text"><i class="icon-paper-plane"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endif %}
 {% endblock %}

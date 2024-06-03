@@ -1,6 +1,6 @@
 from django.contrib import admin
 from django.urls import path, include
-from blog.views import home, admin_view, admin_blog_view, admin_articles_categories, edit_article, delete_article, create_article
+from blog.views import home, admin_view, admin_blog_view, admin_articles_categories, edit_article, delete_article, create_article, admin_article
 
 urlpatterns = [
     # path('admin_django/', admin.site.urls),
@@ -13,4 +13,6 @@ urlpatterns = [
     path('admin/articles_categories/', admin_articles_categories, name='admin_articles_categories'),path('article/<int:id>/edit/', edit_article, name='edit_article'),
     path('admin/delete_article/<int:id>/', delete_article, name='delete_article'),
     path('admin/create_article/', create_article, name='create_article'),
+    path('admin/articles_categories/', admin_articles_categories, name='admin_articles_categories'),
+    path('admin/article/<int:id>/', admin_article, name='admin_article')
 ]

@@ -88,7 +88,7 @@ def create_article(request):
     submitted = False
     if request.method == 'POST':
         title_p = request.POST['title']
-        content = request.POST['content']
+        content = html_to_text(request.POST['content'])
         categories = request.POST['categories']
         thumbnail = request.FILES['thumbnail']
         document = request.FILES['document']
@@ -127,5 +127,31 @@ def admin_blog_view(request):
     }
     
     return render(request, 'admin/blog.html', context)
+
+def admin_articles_categories(request, category):
+    articles = Article.objects.filter(categories=category)
+    title = 'Categorie'
+    context = {
+        'articles': articles,
+        'title': title,
+    }
+    return render(request, 'admin/blog.html', context)
+
+def admin_article(request, id):
+    article = Article.objects.get(id=id)
+    comments = article.comments.all()
+    article.add_view()
+    context = {
+        'article': article,
+        'comments': comments,
+    }
+    return render(request, 'admin/blog.html', context)
+
     
-    
+def html_to_text(html):
+    from bs4 import BeautifulSoup
+    soup = BeautifulSoup(html, 'lxml')
+
+    # Extract plain text
+    text = soup.get_text(separator='\n')
+    return text
