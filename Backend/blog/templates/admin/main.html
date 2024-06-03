@@ -23,31 +23,25 @@
           <li class="dropdown dropdown-animated scale-right">
             <a href="javascript:void(0);" class="dropdown-toggle icon-menu" data-toggle="dropdown"><i class="icon-grid"></i></a>
             <ul class="dropdown-menu menu-icon app_menu">
-                    <li></li>
-                    <li>
-                      <a class="#">
-                        <i class="icon-globe"></i>
-                        <span>Blog</span>
-                      </a>
-                    </li>
-                    <li>
-                      <a class="#">
-                        <i class="icon-globe"></i>
-                        <span>New Post</span>
-                      </a>
-                    </li>
-                    <li>
-                      <a class="#">
-                        <i class="icon-globe"></i>
-                        <span>Liste Blog</span>
-                      </a>
-                    </li>
-                    <li>
-                      <a class="#">
-                        <i class="icon-globe"></i>
-                        <span>Detail Blog</span>
-                      </a>
-                    </li>
+              <li></li>
+              <li>
+                <a class="#">
+                  <i class="icon-globe"></i>
+                  <span>Blog</span>
+                </a>
+              </li>
+              <li>
+                <a class="#">
+                  <i class="icon-globe"></i>
+                  <span>Nouvel Article</span>
+                </a>
+              </li>
+              <li>
+                <a class="#">
+                  <i class="icon-globe"></i>
+                  <span>Liste Articles</span>
+                </a>
+              </li>
             </ul>
           </li>
         </ul>
@@ -105,7 +99,6 @@
             <ul>
               <li><a href="blog-post.html">Nouvel article</a></li>
               <li><a href="blog-list.html">Liste Blog</a></li>
-              <li><a href="blog-details.html">Details Blog</a></li>
             </ul>
           </li>
         </ul>
@@ -113,156 +106,8 @@
     </div>
   </div>
 
-  <div id="main-content">
-    <div class="block-header">
-      <div class="row clearfix">
-        <div class="col-md-6 col-sm-12">
-                <h2>Dashboard</h2>
-        </div>
-        <div class="col-md-6 col-sm-12 text-right">
-          <ul class="breadcrumb">
-            <li class="breadcrumb-item">
-              <a href="{% url 'admin' %}"><i class="icon-home"></i></a>
-            </li>
-            <li class="breadcrumb-item active">Dashboard</li>
-          </ul>
-          <a href="blog-post.html" class="btn btn-sm btn-primary" title="">Nouvel article</a>
-        </div>
-      </div>
-    </div>
+  {% block main %} {% endblock %}
   
-    <div class="container-fluid">
-      <div class="row clearfix">
-        <div class="col-lg-12">
-          <div class="card text-center">
-            <div class="body">
-              <div class="row clearfix">
-                <div class="col-lg-3 col-md-3 col-6">
-                  <div class="body">
-                    <i class="fa fa-dollar fa-2x"></i>
-                    <h4>0.00 </h4>
-                    <span>Total donation</span>
-                  </div>
-                </div>
-                <div class="col-lg-3 col-md-3 col-6">
-                  <div class="body">
-                    <i class="fa fa-comments fa-2x"></i>
-                    {% if comments_number != 0 %}
-                    <h4>{{ comments_number }}</h4>
-                    {% else %}
-                    <h4>0</h4>
-                    {% endif %}
-                    <span>Commentaires</span>
-                  </div>
-                </div>
-                <div class="col-lg-3 col-md-3 col-6">
-                  <div class="body">
-                    <i class="fa fa-book fa-2x"></i>
-                    {% if articles_number != 0 %}
-                    <h4>{{ articles_number }}</h4>
-                    {% else %}
-                    <h4>0</h4>
-                    {% endif %}
-                    <span>Articles</span>
-                  </div>
-                </div>
-                <div class="col-lg-3 col-md-3 col-6">
-                  <div class="body">
-                    <i class="fa fa-thumbs-o-up fa-2x"></i>
-                    <h4>{{ likes }}</h4>
-                    <span>Likes</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-          
-      <div class="col-lg-12">
-        <div class="card">
-          <div class="header">
-            <h2>Historique d'articles<small> Une historique complète des article dans JSD Grand Lac</small></h2>
-            <ul class="header-dropdown dropdown dropdown-animated scale-left">
-              <li>
-                <a href="javascript:void(0);" data-toggle="cardloading" data-loading-effect="pulse"><i class="icon-refresh"></i></a>
-              </li>
-              <li>
-                <a href="javascript:void(0);" class="full-screen"><i class="icon-size-fullscreen"></i></a>
-              </li>
-              <li class="dropdown">
-                <a href="javascript:void(0);" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"></a>
-                <ul class="dropdown-menu">
-                  <li>
-                    <a href="javascript:void(0);">Télécharger l'historique</a>
-                  </li>
-                </ul>
-              </li>
-            </ul>
-          </div>
-          <div class="body">
-            <div class="table-responsive">
-              <div id="DataTables_Table_1_wrapper" class="dataTables_wrapper dt-bootstrap4">
-                <div class="dt-buttons"></div>
-                <div id="DataTables_Table_1_filter" class="dataTables_filter">
-                </div>
-                <table class="table table-hover dataTable js-exportable" id="DataTables_Table_1" role="grid" aria-describedby="DataTables_Table_1_info">
-                  <thead>
-                    <tr role="row">
-                      <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Titre: activate to sort column ascending" style="width: 150.344px">Titre</th>
-                      <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Catégories: activate to sort column ascending" style="width: 246.031px">Catégories</th>
-                      <th class="sorting_desc" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Likes: activate to sort column ascending" aria-sort="descending" style="width: 106.719px">Likes</th>
-                      <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Commentaires: activate to sort column ascending" style="width: 47.3906px">Commentaires</th>
-                      <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Pub. date: activate to sort column ascending" style="width: 105.344px">Pub. date</th>
-                      <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Action: activate to sort column ascending" style="width: 105.344px">Action</th>
-                    </tr>
-                  </thead>
-                  <tfoot>
-                    <tr>
-                      <th rowspan="1" colspan="1">Titre</th>
-                      <th rowspan="1" colspan="1">Catégories</th>
-                      <th rowspan="1" colspan="1">Likes</th>
-                      <th rowspan="1" colspan="1">Commentaires</th>
-                      <th rowspan="1" colspan="1">Pub. date</th>
-                      <th rowspan="1" colspan="1">Action</th>
-                    </tr>
-                  </tfoot>
-                  <tbody>
-                    {% for article in articles %}
-                    <tr role="row" class="odd">
-                      <td class="sorting_1">{{ article.title }}</td>
-                      <td class="sorting_1">{{ article.categories }}</td>
-                      <td class="">{{ article.likes }}</td>
-                      {% if article.get_comment_count %}
-                      <td>{{ article.get_comment_count }}</td>
-                      {% else %}
-                      <td>0</td>
-                      {% endif %}
-                      <td>{{ article.created_at.date }}</td>
-                      <td>
-                        <a href="" class="btn btn-success btn-sm icon-eye"></a>
-                        <a href="" class="btn btn-primary btn-sm icon-note"></a>
-                        <a href="" class="btn btn-danger btn-sm icon-trash"></a>
-                      </td>
-                    </tr>
-                    {% empty %}
-                    <tr>
-                      <td colspan="7">Aucun article disponible</td>
-                    </tr>
-                    {% endfor %}
-                  </tbody>
-                </table>
-                <div class="dataTables_info" id="DataTables_Table_1_info" role="status" aria-live="polite"></div>
-                <div class="dataTables_paginate paging_simple_numbers" id="DataTables_Table_1_paginate">
-                  <ul class="pagination"></ul>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
 </div>
 
 {% endblock %}
