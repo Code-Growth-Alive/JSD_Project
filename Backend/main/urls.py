@@ -13,6 +13,5 @@ urlpatterns = [
     path('admin/articles_categories/', admin_articles_categories, name='admin_articles_categories'),path('article/<int:id>/edit/', edit_article, name='edit_article'),
     path('admin/delete_article/<int:id>/', delete_article, name='delete_article'),
     path('admin/create_article/', create_article, name='create_article'),
-    path('admin/articles_categories/', admin_articles_categories, name='admin_articles_categories'),
     path('admin/article/<int:id>/', admin_article, name='admin_article')
 ]

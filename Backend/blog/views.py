@@ -1,4 +1,5 @@
 from django.shortcuts import render, redirect
+from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 from django.urls import reverse
 from .models import Article, Comment
 from django.contrib.auth.decorators import login_required
@@ -115,26 +116,28 @@ def share_article():
 
 def admin_blog_view(request):
     title = 'Articles'
-    articles = Article.objects.all()
+    articles_list = Article.objects.all()
     popular_articles = Article.objects.order_by('-views')[:3]
     categories = Article.objects.values_list('categories', flat=True).distinct()
+
+    # Pagination
+    paginator = Paginator(articles_list, 10)  # Show 10 articles per page
+    page = request.GET.get('page')
     
+    try:
+        articles = paginator.page(page)
+    except PageNotAnInteger:
+        articles = paginator.page(1)
+    except EmptyPage:
+        articles = paginator.page(paginator.num_pages)
+
     context = {
         'articles': articles,
         'title': title,
         'popular_articles': popular_articles,
         'categories': categories,
     }
-    
-    return render(request, 'admin/blog.html', context)
 
-def admin_articles_categories(request, category):
-    articles = Article.objects.filter(categories=category)
-    title = 'Categorie'
-    context = {
-        'articles': articles,
-        'title': title,
-    }
     return render(request, 'admin/blog.html', context)
 
 def admin_article(request, id):
