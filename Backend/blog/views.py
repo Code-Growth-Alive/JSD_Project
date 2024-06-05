@@ -5,6 +5,8 @@ from .models import Article, Comment
 from django.contrib.auth.decorators import login_required
 from django.http import HttpResponseRedirect
 
+categories = Article.objects.values_list('categories', flat=True).distinct()
+
 def home(request):
     return render(request, 'blog/admin.html')
 
@@ -26,6 +28,7 @@ def admin_view(request):
         'likes': likes,
         'comments_number': comments_number,
         'articles_number': articles_number,
+        'categories': categories,
     }
     
     return render(request, 'admin/home.html', context)
@@ -104,10 +107,13 @@ def create_article(request):
 
 def admin_articles_categories(request, category):
     articles = Article.objects.filter(categories=category)
+    popular_articles = Article.objects.order_by('-views')[:3]
     title = 'Articles'
     context = {
         'articles': articles,
         'title': title,
+        'categories': categories,
+        'popular_articles': popular_articles,
     }
     return render(request, 'admin/blog.html', context)
 

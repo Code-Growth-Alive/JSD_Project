@@ -97,21 +97,11 @@
           <li class="">
             <a href="{% url 'admin_blog' %}"><i class="icon-globe"></i><span>Publications</span></a>
           </li>
+          {% for cat in categories %}
           <li class="">
-            <a href="{% url 'admin_blog' %}"><i class="icon-globe"></i><span>Ressource</span></a>
+            <a href="{% url 'admin_articles_categories' cat %}"><i class="icon-doc"></i><span>{{ cat }}</span></a>
           </li>
-          <li class="">
-            <a href="{% url 'admin_blog' %}"><i class="icon-globe"></i><span>Enquête</span></a>
-          </li>
-          <li class="">
-            <a href="{% url 'admin_blog' %}"><i class="icon-globe"></i><span>Etude</span></a>
-          </li>
-          <li class="">
-            <a href="{% url 'admin_blog' %}"><i class="icon-globe"></i><span>Rapport</span></a>
-          </li>
-          <li class="">
-            <a href="{% url 'admin_blog' %}"><i class="icon-globe"></i><span>Intervention</span></a>
-          </li>
+          {% endfor %}
         </ul>
       </nav>
     </div>
