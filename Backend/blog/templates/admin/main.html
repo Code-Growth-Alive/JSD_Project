@@ -25,19 +25,19 @@
             <ul class="dropdown-menu menu-icon app_menu">
               <li></li>
               <li>
-                <a class="#">
+                <a class='#' href="{% url 'admin_blog' %}">
                   <i class="icon-globe"></i>
                   <span>Blog</span>
                 </a>
               </li>
               <li>
-                <a class="#">
+                <a class='#' href="{% url 'create_article' %}">
                   <i class="icon-globe"></i>
                   <span>Nouvel Article</span>
                 </a>
               </li>
               <li>
-                <a class="#">
+                <a class='#' href="{% url 'admin_blog' %}">
                   <i class="icon-globe"></i>
                   <span>Liste Articles</span>
                 </a>
@@ -97,8 +97,8 @@
           <li>
             <a href="#Blog" class="has-arrow"><i class="icon-globe"></i><span>Blog</span></a>
             <ul>
-              <li><a href="blog-post.html">Nouvel article</a></li>
-              <li><a href="blog-list.html">Liste Blog</a></li>
+              <li><a href="{% url 'create_article' %}">Nouvel article</a></li>
+              <li><a href="{% url 'admin_blog' %}">Liste Blog</a></li>
             </ul>
           </li>
         </ul>

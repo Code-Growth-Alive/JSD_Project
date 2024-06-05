@@ -104,7 +104,7 @@ def create_article(request):
 
 def admin_articles_categories(request, category):
     articles = Article.objects.filter(categories=category)
-    title = 'Categorie: ' + category
+    title = 'Articles'
     context = {
         'articles': articles,
         'title': title,
@@ -145,10 +145,14 @@ def admin_article(request, id):
     article = Article.objects.get(id=id)
     comments = article.comments.all()
     article.add_view()
+    popular_articles = Article.objects.order_by('-views')[:3]
+    categories = Article.objects.values_list('categories', flat=True).distinct()
     context = {
         'article': article,
         'comments': comments,
         'title': title,
+        'popular_articles': popular_articles,
+        'categories': categories,
     }
     return render(request, 'admin/blog.html', context)
 
