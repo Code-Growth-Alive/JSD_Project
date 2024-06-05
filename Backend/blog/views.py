@@ -1,4 +1,5 @@
 from django.shortcuts import render, redirect
+from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 from django.urls import reverse
 from .models import Article, Comment
 from django.contrib.auth.decorators import login_required
@@ -27,7 +28,7 @@ def admin_view(request):
         'articles_number': articles_number,
     }
     
-    return render(request, 'admin/main.html', context)
+    return render(request, 'admin/home.html', context)
 
 def articles(request):
     articles = Article.objects.all()
@@ -81,21 +82,25 @@ def delete_article(request, id):
     if next_url:
         return HttpResponseRedirect(next_url)
     else:
-        return redirect('articles')
+        return redirect('admin_blog')
 
 def create_article(request):
+    title = 'Create'
+    submitted = False
     if request.method == 'POST':
-        title = request.POST['title']
-        content = request.POST['content']
+        title_p = request.POST['title']
+        content = html_to_text(request.POST['content'])
         categories = request.POST['categories']
         thumbnail = request.FILES['thumbnail']
         document = request.FILES['document']
-        Article.objects.create(title=title, content=content, categories=categories, thumbnail=thumbnail, document=document)
-    next_url = request.GET.get('next', None)
-    if next_url:
-        return HttpResponseRedirect(next_url)
-    else:
-        return redirect('articles')
+        Article.objects.create(title=title_p, content=content, categories=categories, thumbnail=thumbnail, document=document)
+        submitted = True
+        next_url = request.GET.get('next', None)
+        if next_url:
+            return HttpResponseRedirect(next_url)
+        else:
+            return redirect('admin_blog')
+    return render(request, 'admin/create_article.html', {'title': title, 'sumitted': submitted})
 
 def admin_articles_categories(request, category):
     articles = Article.objects.filter(categories=category)
@@ -111,17 +116,47 @@ def share_article():
 
 def admin_blog_view(request):
     title = 'Articles'
-    articles = Article.objects.all()
+    articles_list = Article.objects.all()
     popular_articles = Article.objects.order_by('-views')[:3]
     categories = Article.objects.values_list('categories', flat=True).distinct()
+
     
+    paginator = Paginator(articles_list, 10)  
+    page = request.GET.get('page')
+    
+    try:
+        articles = paginator.page(page)
+    except PageNotAnInteger:
+        articles = paginator.page(1)
+    except EmptyPage:
+        articles = paginator.page(paginator.num_pages)
+
     context = {
         'articles': articles,
         'title': title,
         'popular_articles': popular_articles,
         'categories': categories,
     }
-    
+
     return render(request, 'admin/blog.html', context)
+
+def admin_article(request, id):
+    title = 'Article'
+    article = Article.objects.get(id=id)
+    comments = article.comments.all()
+    article.add_view()
+    context = {
+        'article': article,
+        'comments': comments,
+        'title': title,
+    }
+    return render(request, 'admin/blog.html', context)
+
     
-    
+def html_to_text(html):
+    from bs4 import BeautifulSoup
+    soup = BeautifulSoup(html, 'lxml')
+
+    # Extract plain text
+    text = soup.get_text(separator='\n')
+    return text
