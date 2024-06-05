@@ -17,7 +17,7 @@ class Article(models.Model):
     likes = models.IntegerField(default=0)
     thumbnail = models.ImageField(blank=True, null=True, upload_to='articles')
     document = models.FileField(blank=True, null=True, upload_to='articles')
-    categories = models.CharField(max_length=256, choices=[('Ressource', 'Ressource'), ('Enquête', 'Enquête'), ('Etude', 'Etude') , ('Rapport', 'Rapport')])
+    categories = models.CharField(max_length=256, choices=[('Ressource', 'Ressource'), ('Enquête', 'Enquête'), ('Etude', 'Etude'), ('Rapport', 'Rapport'), ('Intervention', 'Intervention')])
     created_at = models.DateTimeField(_('created_at'), auto_now_add=True)
     last_updated = models.DateTimeField(_('last_updated'), auto_now=True, null=True)
     views = models.IntegerField(default=0)

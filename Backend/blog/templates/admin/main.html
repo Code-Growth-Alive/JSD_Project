@@ -91,15 +91,26 @@
       </div>
       <nav id="left-sidebar-nav" class="sidebar-nav">
         <ul id="main-menu" class="metismenu">
-          <li class="active">
+          <li class="">
             <a href="{% url 'admin' %}"><i class="icon-home"></i><span>Dashboard</span></a>
           </li>
-          <li>
-            <a href="#Blog" class="has-arrow"><i class="icon-globe"></i><span>Blog</span></a>
-            <ul>
-              <li><a href="{% url 'create_article' %}">Nouvel article</a></li>
-              <li><a href="{% url 'admin_blog' %}">Liste Blog</a></li>
-            </ul>
+          <li class="">
+            <a href="{% url 'admin_blog' %}"><i class="icon-globe"></i><span>Publications</span></a>
+          </li>
+          <li class="">
+            <a href="{% url 'admin_blog' %}"><i class="icon-globe"></i><span>Ressource</span></a>
+          </li>
+          <li class="">
+            <a href="{% url 'admin_blog' %}"><i class="icon-globe"></i><span>Enquête</span></a>
+          </li>
+          <li class="">
+            <a href="{% url 'admin_blog' %}"><i class="icon-globe"></i><span>Etude</span></a>
+          </li>
+          <li class="">
+            <a href="{% url 'admin_blog' %}"><i class="icon-globe"></i><span>Rapport</span></a>
+          </li>
+          <li class="">
+            <a href="{% url 'admin_blog' %}"><i class="icon-globe"></i><span>Publications</span></a>
           </li>
         </ul>
       </nav>
