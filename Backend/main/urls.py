@@ -12,7 +12,7 @@ urlpatterns = [
     path('', home, name='home'),
     path('admin/', admin_view, name='admin'),
     path('admin/blog/', admin_blog_view, name='admin_blog'),
-    path('admin/articles_categories/', admin_articles_categories, name='admin_articles_categories'),path('article/<int:id>/edit/', edit_article, name='edit_article'),
+    path('admin/articles_categories/<str:category>/', admin_articles_categories, name='admin_articles_categories'),path('article/<int:id>/edit/', edit_article, name='edit_article'),
     path('admin/delete_article/<int:id>/', delete_article, name='delete_article'),
     path('admin/create_article/', create_article, name='create_article'),
     path('admin/article/<int:id>/', admin_article, name='admin_article')
