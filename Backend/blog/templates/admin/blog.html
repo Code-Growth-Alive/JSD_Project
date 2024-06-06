@@ -44,8 +44,9 @@
                                 <small>{{ article.created_at.date }}</small>
                             </p>
                             <p class="text">{{ article.content|truncatechars:200 }}</p>
-                            <a class="btn btn-primary" href="{% url 'admin_article' article.id %}">LIRE PLUS</a>
-                            <a class="btn btn-warning" href="{% url 'edit_article' article.id %}">MODIFIER</a>
+                            <a class="btn btn-primary icon-eye" href="{% url 'admin_article' article.id %}">LIRE PLUS</a>
+                            <a class="btn btn-warning icon-note" href="{% url 'edit_article' article.id %}"></a>
+                            <a class="btn btn-danger icon-trash" href="{% url 'delete_article' article.id %}"></a>
                         </div>
                     </div>                        
                 </div>
@@ -160,9 +161,9 @@
             <div class="col-lg-8 col-md-12 left-box">
                 <div class="card single_post2">
                     {% if article.thumbnail %}
-                    <img class="img-fluid" src="{{ article.thumbnail.url }}" alt="img">
+                    <img class="img-fluid" src="{{ article.thumbnail.url }}" alt="img" style="height: 200px; width: 100%; clip: rect(20% 0% 100% 0%);">
                     {% else %}
-                    <img class="img-fluid" src="{% static 'images/blog/blog-page-1.jpg' %}" alt="img">
+                    <img class="img-fluid" src="{% static 'images/blog/blog-page-1.jpg' %}" alt="img" style="height: 200px; width: 100%; clip: rect(20% 0% 100% 0%);">
                     {% endif %}
                     <div class="body">                    
                         <div class="content">
@@ -186,14 +187,16 @@
                     <div class="body">
                         <ul class="comment-reply list-unstyled">
                             {% for com in comments %}
-                            <li class="row clearfix">
-                                <div class="icon-box col-md-2 col-4"><img class="img-fluid img-thumbnail" src="../assets/images/sm/avatar2.jpg" alt="Awesome Image"></div>
-                                <div class="text-box col-md-10 col-8 p-l-0 p-r0">
-                                    <h5 class="m-b-0">{{ com.name }}</h5>
-                                    <p>{{ com.content }}</p>
-                                    <ul class="list-inline">
-                                        <li><a href="javascript:void(0);">{{ com.created_at }}</a></li>
-                                    </ul>
+                            <li class="list-item d-flex flex-row mb-3">
+                                <div class="icon-box align-self-center mr-3">
+                                  <i class="icon-paper-plane text-primary"></i>
+                                </div>
+                                <div class="text-box flex-grow-1">
+                                  <h5 class="m-b-0">{{ com.name }}</h5>
+                                  <p class="text-muted">{{ com.content }}</p>
+                                  <ul class="list-inline mb-0">
+                                    <li class="list-inline-item"><a href="javascript:void(0);">{{ com.created_at }}</a></li>
+                                  </ul>
                                 </div>
                             </li>
                             {% endfor %}
@@ -229,23 +232,19 @@
                         <h2>Publications les plus aimés</h2>                        
                     </div>
                     <div class="body widget popular-post">
-                        <div class="row clearfix">
-                            <div class="col-lg-12">
-                                {% for art in popular_articles %}
-                                <div class="single_post">
-                                    <p class="m-b-0">{{ art.title }}</p>
-                                    <span>{{ art.created_at.date }}</span>
-                                    <div class="img-post">
-                                        {% if art.thumbnail %}
-                                            <img class="img-fluid" src="{{ art.thumbnail.url }}" alt="img">
-                                        {% else %}
-                                            <img class="img-fluid" src="{% static 'images/blog/blog-page-1.jpg' %}" alt="img">
-                                        {% endif %}                                        
-                                    </div>                                            
-                                </div>
-                                {% endfor %}
+                        {% for art in popular_articles %}
+                        <a href="{% url 'admin_article' art.id %}" class="card mb-3">
+                            <div class="card-body d-flex flex-row">
+                              <div class="col-md-4">
+                                <img src="{{ art.thumbnail.url }}" alt="Article Image" class="img-fluid rounded">
+                              </div>
+                              <div class="col-md-8">
+                                <h6 class="card-title">{{ art.title|truncatechars:15 }}</h6>
+                                <p class="card-text text-muted">{{ art.created_at.date }}</p>
+                              </div>
                             </div>
-                        </div>
+                        </a>
+                        {% endfor %}
                     </div>
                 </div>
             </div>

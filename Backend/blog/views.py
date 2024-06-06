@@ -1,4 +1,4 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 from django.urls import reverse
 from .models import Article, Comment
@@ -65,18 +65,33 @@ def like_article(request, id):
     else:
         return redirect(reverse('article', kwargs={'id': id}))   
     
+
 def edit_article(request, id):
-    article = Article.objects.get(id=id)
+    title = 'Edit Article'
+    article = get_object_or_404(Article, pk=id)
+
     if request.method == 'POST':
-        article.title = request.POST['title']
-        article.content = request.POST['content']
-        article.categories = request.POST['categories']
+        new_title = request.POST.get('title')
+        new_content = html_to_text(request.POST['content'])
+        new_categories = request.POST.get('categories')
+        new_thumbnail = request.FILES.get('thumbnail')
+        new_document = request.FILES.get('document')
+        
+
+        article.title = new_title
+        article.content = new_content
+        article.categories = new_categories
+        if new_thumbnail:
+            article.thumbnail = new_thumbnail
+        if new_document:
+            article.document = new_document
+        
+
         article.save()
-    next_url = request.GET.get('next', None)
-    if next_url:
-        return HttpResponseRedirect(next_url)
-    else:
-        return redirect(reverse('article', kwargs={'id': id}))
+        return redirect('admin_article', id)  
+    
+    return render(request, 'admin/create_article.html', {'article': article, 'title': title})
+
 
 def delete_article(request, id):
     article = Article.objects.get(id=id)
