@@ -94,8 +94,14 @@ def edit_article(request, id):
 
 
 def delete_article(request, id):
-    article = Article.objects.get(id=id)
+    article = get_object_or_404(Article, id=id)
+    
+    # Delete the thumbnail if it exists
+    if article.thumbnail:
+        article.thumbnail.delete(save=False)
+    
     article.delete()
+    
     next_url = request.GET.get('next', None)
     if next_url:
         return HttpResponseRedirect(next_url)
