@@ -24,7 +24,8 @@
     </div>
     <div class="container-fluid">
         <div class="row clearfix">
-            <div class="col-lg-8 col-md-12 left-box" id="article-list">
+            <div class="col-lg-8 col-md-12 left-box" id="article-list"></div>
+            <div class="col-lg-8 col-md-12 left-box">
                 {% for article in articles %}
                 <div class="card single_post2">
                     {% if article.thumbnail %}
@@ -158,6 +159,7 @@
     </div>
     <div class="container-fluid">
         <div class="row clearfix">
+            <div class="col-lg-8 col-md-12 left-box" id="article-list"></div>
             <div class="col-lg-8 col-md-12 left-box">
                 <div class="card single_post2">
                     {% if article.thumbnail %}
@@ -214,7 +216,7 @@
                             <div class="input-group-prepend">
                                 <span class="input-group-text"><i class="icon-magnifier"></i></span>
                             </div>
-                            <input type="text" class="form-control" placeholder="Search...">                                    
+                            <input type="text" class="form-control" placeholder="Search..." id="search">                                    
                         </div>
                     </div>
                 </div>

@@ -2,7 +2,7 @@ from django.contrib import admin
 from django.conf import settings
 from django.conf.urls.static import static
 from django.urls import path, include
-from blog.views import home, admin_view, admin_blog_view, admin_articles_categories, edit_article, delete_article, create_article, admin_article
+from blog.views import home, admin_view, admin_blog_view, admin_articles_categories, edit_article, delete_article, create_article, admin_article, search_articles
 
 urlpatterns = [
     # path('admin_django/', admin.site.urls),
@@ -16,7 +16,9 @@ urlpatterns = [
     path('admin/edit_article/<int:id>', edit_article, name='edit_article'),
     path('admin/delete_article/<int:id>/', delete_article, name='delete_article'),
     path('admin/create_article/', create_article, name='create_article'),
-    path('admin/article/<int:id>/', admin_article, name='admin_article')
+    path('admin/article/<int:id>/', admin_article, name='admin_article'),
+    path('admin/search_articles/', search_articles, name='search_articles'),
+    
 ]
 
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

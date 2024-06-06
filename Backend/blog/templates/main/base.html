@@ -68,7 +68,6 @@
       <script src="{% static 'bundles/morrisscripts.bundle.js' %}"></script>
       <script src="{% static 'bundles/jvectormap.bundle.js' %}"></script>
       <script src="{% static 'js/widgets/infobox/infobox-1.js' %}"></script>
-      <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
       <script>
           $(document).ready(function() {
               $('#search').on('keyup', function() {
@@ -84,31 +83,18 @@
                               $.each(data.articles, function(index, article) {
                                   var article_html = `
                                       <div class="card single_post2">
-                                          ${article.thumbnail ? `<img class="img-fluid" src="${article.thumbnail}" alt="img" style="height: 200px; width: 100%; clip: rect(20% 0% 100% 0%);">` : `<img class="img-fluid" src="{% static 'images/blog/blog-page-1.jpg' %}" alt="img" style="height: 200px; width: 100%; clip: rect(20% 0% 100% 0%);">`}
                                           <div class="body">                    
-                                              <div class="content">
-                                                  <div class="actions_sidebar">
-                                                      <a href=""><i class="icon-share"></i></a>
-                                                      <a><i class="icon-heart"></i> <span>${article.likes}</span></a>
-                                                      <a><i class="icon-bubble"></i> <span>${article.get_comment_count}</span></a>
-                                                  </div>
-                                                  <h4 class="title">${article.title}</h4>
-                                                  <p class="date">
-                                                      <small>${article.created_at}</small>
-                                                  </p>
-                                                  <p class="text">${article.content.substring(0, 200)}</p>
-                                                  <a class="btn btn-primary icon-eye mx-2" href="{% url 'admin_article' ${article.id} %}"></a>
-                                                  <a class="btn btn-warning icon-note mx-1" href="{% url 'edit_article' ${article.id} %}"></a>
-                                                  <a class="btn btn-danger icon-trash mx-1" href="{% url 'delete_article' ${article.id} %}"></a>
-                                              </div>
+                                            <h4 class="title">${article.title}</h4>
+                                            <p class="date">
+                                                <small>${new Date(article.created_at).toLocaleDateString()}</small>
+                                            </p>
+                                            <p class="text">${article.content.substring(0, 200)}</p>
                                           </div>                        
                                       </div>
                                   `;
                                   $('#article-list').append(article_html);
                               });
-                          } else {
-                              $('#article-list').append('<div class="alert alert-warning"><p>Aucun article n\'est disponible</p></div>');
-                          }
+                          } 
                       }
                   });
               });

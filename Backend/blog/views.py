@@ -116,8 +116,8 @@ def create_article(request):
         title_p = request.POST['title']
         content = html_to_text(request.POST['content'])
         categories = request.POST['categories']
-        thumbnail = request.FILES['thumbnail']
-        document = request.FILES['document']
+        thumbnail = request.FILES.get('thumbnail', None)
+        document = request.FILES.get('document', None)
         Article.objects.create(title=title_p, content=content, categories=categories, thumbnail=thumbnail, document=document)
         submitted = True
         next_url = request.GET.get('next', None)
@@ -199,9 +199,8 @@ def search_articles(request):
         articles = Article.objects.filter(
             Q(title__icontains=query) |
             Q(content__icontains=query)
-        ).values('id', 'title', 'created_at', 'views')
+        )[:3]
+        articles = list(articles.values())
     else:
-        articles = Article.objects.all()
-    
-    articles = list(articles)  # Convert QuerySet to list
+        articles = ''
     return JsonResponse({'articles': articles})
