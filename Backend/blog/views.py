@@ -11,29 +11,6 @@ categories = Article.objects.values_list('categories', flat=True).distinct()
 def home(request):
     return render(request, 'blog/home.html')
 
-@login_required
-def admin_view(request):
-    
-    articles = Article.objects.all()
-    comments = Comment.objects.all()
-    likes = 0
-    for article in articles:
-        likes += article.likes
-        
-    comments_number = Comment.objects.all().count()
-    articles_number = Article.objects.all().count()
-    
-    context = {
-        'articles': articles,
-        'comments': comments,
-        'likes': likes,
-        'comments_number': comments_number,
-        'articles_number': articles_number,
-        'categories': categories,
-    }
-    
-    return render(request, 'admin/home.html', context)
-
 def articles(request):
     articles = Article.objects.all()
     return render(request, 'blog/articles.html', {'articles': articles})
@@ -65,7 +42,30 @@ def like_article(request, id):
         return HttpResponseRedirect(next_url)
     else:
         return redirect(reverse('article', kwargs={'id': id}))   
+
+# ---------------- admin -------------
+@login_required
+def admin_view(request):
     
+    articles = Article.objects.all()
+    comments = Comment.objects.all()
+    likes = 0
+    for article in articles:
+        likes += article.likes
+        
+    comments_number = Comment.objects.all().count()
+    articles_number = Article.objects.all().count()
+    
+    context = {
+        'articles': articles,
+        'comments': comments,
+        'likes': likes,
+        'comments_number': comments_number,
+        'articles_number': articles_number,
+        'categories': categories,
+    }
+    
+    return render(request, 'admin/home.html', context)
 
 def edit_article(request, id):
     title = 'Edit Article'
