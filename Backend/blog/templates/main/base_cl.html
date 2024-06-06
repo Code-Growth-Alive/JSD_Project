@@ -31,7 +31,7 @@
                 <div class="container">
                     <div class="row">
                         <div class="logo">
-                            <a href="index.html"><img src="{% static 'images/logo.png' %}" alt="JSD Grands lacs"></a>
+                            <a href="{% url 'home' %}"><img src="{% static 'images/logo.png' %}" alt="JSD Grands lacs"></a>
                         </div>
                         <div class="header-top-right">
                             <h5 class="top-event-heading">Urgence de donation <br>  Programme</h5>
@@ -46,7 +46,7 @@
 			<div class="mainmenu-area" id="menu-fixed">
 				<div class="container">
 					<div class="row">
-						<a href="index.html" class="logo-menu"><img src="{% static 'images/fixed-logo.png' %}" alt="Image Name" /></a>
+						<a href="{% url 'home' %}" class="logo-menu"><img src="{% static 'images/fixed-logo.png' %}" alt="Image Name" /></a>
 						<div class="nav-menu">
                             <nav class="navbar navbar-default">
                                 <!-- Brand and toggle get grouped for better mobile display -->
@@ -59,8 +59,6 @@
                                   </button>
                                 </div>
 
-                                <!-- Collect the nav links, forms, and other content for toggling -->
-                                <!-- Collect the nav links, forms, and other content for toggling -->
                                 <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
                                     <ul class="nav navbar-nav">
                                       <li class="active">
@@ -70,8 +68,8 @@
                                         <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"><span>À propos</span></a>
                                         <ul class="dropdown-menu">
                                           <li><a href="conserne.html">Conserne</a></li>
-                                          <li><a href="maintenance.html">Equipe</a></li>
-                                          <li><a href="maintenance.html">Rappors</a></li>
+                                          <li><a href="{% url 'maintenance' %}">Equipe</a></li>
+                                          <li><a href="{% url 'maintenance' %}">Rappors</a></li>
                                         </ul>
                                       </li>
                                       <li class="dropdown">
@@ -79,20 +77,20 @@
                                         <ul class="dropdown-menu">
                                           <li class="dropdown"><a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"><span>Project</span></a>
                                             <ul class="dropdown-menu">
-                                              <li><a href="maintenance.html">Project</a></li>
-                                              <li><a href="maintenance.html">About Page Two</a></li>
+                                              <li><a href="{% url 'maintenance' %}">Project</a></li>
+                                              <li><a href="{% url 'maintenance' %}">About Page Two</a></li>
                                             </ul>									
                                           </li>
                                           <li class="dropdown"><a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"><span>Intervantion</span></a>
                                             <ul class="dropdown-menu">
-                                              <li><a href="maintenance.html">Project List</a></li>
-                                              <li><a href="maintenance.html">Project Details</a></li>
+                                              <li><a href="{% url 'maintenance' %}">Project List</a></li>
+                                              <li><a href="{% url 'maintenance' %}">Project Details</a></li>
                                             </ul>										
                                           </li>
                                           <li class="dropdown"><a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"><span>Témoignages </span></a>
                                             <ul class="dropdown-menu">
-                                              <li><a href="maintenance.html">Team Members</a></li>
-                                              <li><a href="maintenance.html">Team Single</a></li>
+                                              <li><a href="{% url 'maintenance' %}">Team Members</a></li>
+                                              <li><a href="{% url 'maintenance' %}">Team Single</a></li>
                                             </ul>										
                                           </li>
                                         </ul>
@@ -100,22 +98,22 @@
                                       <li class="dropdown">
                                         <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"><span>Publications</span></a>
                                         <ul class="dropdown-menu">
-                                          <li><a href="maintenance.html">Ressources</a></li>
-                                          <li><a href="maintenance.html">Enquête</a></li>
-                                          <li><a href="maintenance.html">Rapport</a></li>
+                                          <li><a href="{% url 'maintenance' %}">Ressources</a></li>
+                                          <li><a href="{% url 'maintenance' %}">Enquête</a></li>
+                                          <li><a href="{% url 'maintenance' %}">Rapport</a></li>
                                         </ul>
                                       </li>				
                                       <li class="dropdown">
                                         <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"><span>Rejoindre</span></a>
                                         <ul class="dropdown-menu">
-                                          <li><a href="maintenance.html">Bénévole </a></li>
-                                          <li><a href="maintenance.html">Donataire</a></li>
-                                          <li><a href="maintenance.html">Appel au partenaires</a></li>
+                                          <li><a href="{% url 'maintenance' %}">Bénévole </a></li>
+                                          <li><a href="{% url 'maintenance' %}">Donataire</a></li>
+                                          <li><a href="{% url 'maintenance' %}">Appel au partenaires</a></li>
                                         </ul>
                                       </li>
-                                      <li><a href="maintenance.html"><span>Contact</span></a></li>
+                                      <li><a href="{% url 'maintenance' %}"><span>Contact</span></a></li>
                                     </ul>
-                                  </div><!-- /.navbar-collapse --><!-- /.navbar-collapse -->
+                                </div>
                             </nav>
 						</div>
 						<div class="mainmenu-right">
@@ -147,20 +145,25 @@
                     <div class="container">
                         <div class="row">
                             <div class="row">
-                                <div class="col-lg-3 col-md-6 col-sm-6">
+                                <div class="col-lg-3 col-mt-6 col-sm-6">
                                     <div class="f-widget">
                                         <div class="footer-logo">
-                                            <a href="index.html"><img src="{% static 'images/footer-logo.png' %}" alt="Image Name"></a>
+                                            <a href="{% url 'home' %}"><img src="{% static 'images/footer-logo.png' %}" alt="Image Name"></a>
                                         </div>
                                         <div class="footer-content">
                                             <p>Favoriser l’émergence communautaire socialement viable et stable à travers un appui intellectuel et technique de nature à favoriser l’éclosion du génie local. </p>
                                         </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 col-md-6 col-sm-6">
+                                    <div class="f-widget">
+                                        <h2>Contacts</h2>
                                         <div class="contact-info">
                                             <ul>
                                                 <li><i class="fa fa-home" aria-hidden="true"></i><span> Sud-kivu, RDC.</span></li>
                                                 <li><i class="fa fa-phone" aria-hidden="true"></i><span> +243 812263542</span></li>
                                                 <li><i class="fa fa-phone" aria-hidden="true"></i><span> +243 991539692</span></li>
-                                                <li><i class="fa fa-envelope-o" aria-hidden="true"></i><span> Contact@.jsdgrandslacs.org</span></li>
+                                                <li><i class="fa fa-envelope-o" aria-hidden="true"></i><span> Contact@jsdgrandslacs.org</span></li>
                                                 <li><i class="fa fa-globe" aria-hidden="true"></i><span> www.jsdgrandslacs.org</span></li>
                                             </ul>
                                         </div>
@@ -170,15 +173,6 @@
                                     <div class="f-widget">
                                         <h2>Latest News</h2>
                                         <ul class="latest-news">
-                                            <li>
-                                                <span class="small-thumbnail">
-                                                    <a href="#"><img src="{% static 'images/footer-latest-news-one.jpg' %}" alt="Image Name" /></a>
-                                                </span>
-                                                <div class="content">
-                                                    <a href="#" class="latest-news-title">Corem ipsum dolor them amectetuer adip...</a>
-                                                    <span class="post-date">04 February 2016</span>
-                                                </div>
-                                            </li>
                                             <li>
                                                 <span class="small-thumbnail">
                                                     <a href="#"><img src="{% static 'images/footer-latest-news-two.jpg' %}" alt="Image Name" /></a>
@@ -199,58 +193,7 @@
                                             </li>
                                         </ul>
                                     </div>
-                                </div>
-                                <div class="col-lg-3 col-md-6 col-sm-6">
-                                    <div class="f-widget">
-                                        <h2>Twitter Widget</h2>
-                                        <ul class="twitter-widget">
-                                            <li>
-                                                <div class="twitter-pic">
-                                                    <img src="{% static 'images/twitter-profile-pic-01.jpg' %}" alt="Twitter Profile Photo">
-                                                </div>
-                                                <div class="twitter-content">
-                                                    <p><a href="#">Robot Smith</a> @Behancs<a href="#">http://t.co/hVtABj5tZo</a></p>
-                                                    <span class="twitt-time">23 seconds ago</span>
-                                                </div>
-                                            </li>
-                                            <li>
-                                                <div class="twitter-pic">
-                                                    <img src="{% static 'images/twitter-profile-pic-02.jpg' %}" alt="Twitter Profile Photo">
-                                                </div>
-                                                <div class="twitter-content">
-                                                    <p><a href="#">Jhone Doe</a> @Behancs <a href="">http://t.co/hVtABj5tZo</a></p>
-                                                    <span class="twitt-time">8 months ago</span>
-                                                </div>
-                                            </li>
-                                            <li>
-                                                <div class="twitter-pic">
-                                                    <img src="{% static 'images/twitter-profile-pic-03.jpg' %}" alt="Twitter Profile Photo">
-                                                </div>
-                                                <div class="twitter-content">
-                                                    <p><a href="3">Smith Jhons</a> @Behancs   <a href="#">http://t.co/hVtABj5tZo</a></p>
-                                                    <span class="twitt-time">2 years ago</span>
-                                                </div>
-                                            </li>
-                                        </ul>
-                                    </div>
-                                </div>
-                                <div class="col-lg-3 col-md-6 col-sm-6">
-                                    <div class="f-widget">
-                                        <h2>Recent Photos</h2>
-                                        <div class="footer-instagram">
-                                        
-                                            <a href="#"><img src="{% static 'images/intagram-01.jpg' %}" alt="Instagram Photo" /></a>
-                                            <a href="#"><img src="{% static 'images/intagram-01.jpg' %}" alt="Instagram Photo" /></a>
-                                            <a href="#"><img src="{% static 'images/intagram-01.jpg' %}" alt="Instagram Photo" /></a>
-                                            <a href="#"><img src="{% static 'images/intagram-01.jpg' %}" alt="Instagram Photo" /></a>
-                                            <a href="#"><img src="{% static 'images/intagram-01.jpg' %}" alt="Instagram Photo" /></a>
-                                            <a href="#"><img src="{% static 'images/intagram-01.jpg' %}" alt="Instagram Photo" /></a>
-                                            <a href="#"><img src="{% static 'images/intagram-01.jpg' %}" alt="Instagram Photo" /></a>
-                                            <a href="#"><img src="{% static 'images/intagram-01.jpg' %}" alt="Image Name" /></a>
-                                            <a href="#"><img src="{% static 'images/intagram-01.jpg' %}" alt="Instagram Photo" /></a>
-                                        </div>
-                                    </div>
-                                </div>								
+                                </div>							
                             </div>
                         </div>
                     </div>

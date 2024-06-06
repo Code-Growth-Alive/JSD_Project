@@ -9,7 +9,12 @@ from django.http import HttpResponseRedirect, JsonResponse
 categories = Article.objects.values_list('categories', flat=True).distinct()
 
 def home(request):
-    return render(request, 'blog/home.html')
+    recent_articles = Article.objects.order_by('-created_at')[:3]
+    context = {
+        'recent_articles': recent_articles,
+        'categories': categories,
+    }
+    return render(request, 'blog/home.html', context)
 
 def articles(request):
     articles = Article.objects.all()
@@ -42,6 +47,10 @@ def like_article(request, id):
         return HttpResponseRedirect(next_url)
     else:
         return redirect(reverse('article', kwargs={'id': id}))   
+
+def maintenance(request):
+    return render(request, 'blog/maintenance.html')
+    
 
 # ---------------- admin -------------
 @login_required
