@@ -44,9 +44,9 @@
                                 <small>{{ article.created_at.date }}</small>
                             </p>
                             <p class="text">{{ article.content|truncatechars:200 }}</p>
-                            <a class="btn btn-primary icon-eye" href="{% url 'admin_article' article.id %}"></a>
-                            <a class="btn btn-warning icon-note" href="{% url 'edit_article' article.id %}"></a>
-                            <a class="btn btn-danger icon-trash" href="{% url 'delete_article' article.id %}"></a>
+                            <a class="btn btn-primary icon-eye mx-2" href="{% url 'admin_article' article.id %}"></a>
+                            <a class="btn btn-warning icon-note mx-1" href="{% url 'edit_article' article.id %}"></a>
+                            <a class="btn btn-danger icon-trashmx-1" href="{% url 'delete_article' article.id %}"></a>
                         </div>
                     </div>                        
                 </div>
@@ -177,6 +177,9 @@
                                 <small>{{ article.created_at.date }}</small>
                             </p>
                             <p class="text">{{ article.content }}</p>
+                            <a class="btn btn-primary icon-eye mx-2" href="{% url 'admin_article' article.id %}"></a>
+                            <a class="btn btn-warning icon-note mx-1" href="{% url 'edit_article' article.id %}"></a>
+                            <a class="btn btn-danger icon-trash mx-1" href="{% url 'delete_article' article.id %}"></a>
                         </div>
                     </div>                        
                 </div>
