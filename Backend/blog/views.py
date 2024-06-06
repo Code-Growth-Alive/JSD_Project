@@ -9,7 +9,7 @@ from django.http import HttpResponseRedirect, JsonResponse
 categories = Article.objects.values_list('categories', flat=True).distinct()
 
 def home(request):
-    return render(request, 'blog/admin.html')
+    return render(request, 'blog/home.html')
 
 @login_required
 def admin_view(request):
