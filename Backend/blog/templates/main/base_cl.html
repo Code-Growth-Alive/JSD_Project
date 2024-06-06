@@ -98,9 +98,9 @@
                                       <li class="dropdown">
                                         <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"><span>Publications</span></a>
                                         <ul class="dropdown-menu">
-                                          <li><a href="{% url 'maintenance' %}">Ressources</a></li>
-                                          <li><a href="{% url 'maintenance' %}">Enquête</a></li>
-                                          <li><a href="{% url 'maintenance' %}">Rapport</a></li>
+                                            {% for cat in categories %}
+                                            <li><a href="{% url 'maintenance' %}">{{cat}}</a></li>
+                                            {% endfor %}
                                         </ul>
                                       </li>				
                                       <li class="dropdown">
@@ -145,7 +145,7 @@
                     <div class="container">
                         <div class="row">
                             <div class="row">
-                                <div class="col-lg-3 col-mt-6 col-sm-6">
+                                <div class="col-lg-6 col-mt-6 col-sm-6">
                                     <div class="f-widget">
                                         <div class="footer-logo">
                                             <a href="{% url 'home' %}"><img src="{% static 'images/footer-logo.png' %}" alt="Image Name"></a>
@@ -162,36 +162,20 @@
                                             <ul>
                                                 <li><i class="fa fa-home" aria-hidden="true"></i><span> Sud-kivu, RDC.</span></li>
                                                 <li><i class="fa fa-phone" aria-hidden="true"></i><span> +243 812263542</span></li>
-                                                <li><i class="fa fa-phone" aria-hidden="true"></i><span> +243 991539692</span></li>
-                                                <li><i class="fa fa-envelope-o" aria-hidden="true"></i><span> Contact@jsdgrandslacs.org</span></li>
-                                                <li><i class="fa fa-globe" aria-hidden="true"></i><span> www.jsdgrandslacs.org</span></li>
                                             </ul>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="col-lg-3 col-md-6 col-sm-6">
                                     <div class="f-widget">
-                                        <h2>Latest News</h2>
-                                        <ul class="latest-news">
-                                            <li>
-                                                <span class="small-thumbnail">
-                                                    <a href="#"><img src="{% static 'images/footer-latest-news-two.jpg' %}" alt="Image Name" /></a>
-                                                </span>
-                                                <div class="content">
-                                                    <a href="#" class="latest-news-title">Mirum est notare quam littera gothica nunc...</a>
-                                                    <span class="post-date">04 February 2016</span>
-                                                </div>
-                                            </li>
-                                            <li>
-                                                <span class="small-thumbnail">
-                                                    <a href="#"><img src="{% static 'images/footer-latest-news-three.jpg' %}" alt="Image Name" /></a>
-                                                </span>
-                                                <div class="content">
-                                                    <a href="#" class="latest-news-title">Duis autem vel eum iriure dolor in hendrerit...</a>
-                                                    <span class="post-date">04 February 2016</span>
-                                                </div>
-                                            </li>
-                                        </ul>
+                                        <p>_</p>
+                                        <div class="contact-info">
+                                            <ul>
+                                                <li><i class="fa fa-phone" aria-hidden="true"></i><span> +243 991539692</span></li>
+                                                <li><i class="fa fa-envelope-o" aria-hidden="true"></i><span> Contact@jsdgrandslacs.org</span></li>
+                                                <li><i class="fa fa-globe" aria-hidden="true"></i><span> www.jsdgrandslacs.org</span></li>
+                                            </ul>
+                                        </div>
                                     </div>
                                 </div>							
                             </div>

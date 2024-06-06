@@ -7,12 +7,14 @@ from django.db.models import Q
 from django.http import HttpResponseRedirect, JsonResponse
 
 categories = Article.objects.values_list('categories', flat=True).distinct()
+footer_articles = Article.objects.order_by('-views')[:2]
 
 def home(request):
     recent_articles = Article.objects.order_by('-created_at')[:3]
     context = {
         'recent_articles': recent_articles,
         'categories': categories,
+        'footer_articles': footer_articles,
     }
     return render(request, 'blog/home.html', context)
 
