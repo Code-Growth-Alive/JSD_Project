@@ -3,7 +3,8 @@ from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 from django.urls import reverse
 from .models import Article, Comment
 from django.contrib.auth.decorators import login_required
-from django.http import HttpResponseRedirect
+from django.db.models import Q
+from django.http import HttpResponseRedirect, JsonResponse
 
 categories = Article.objects.values_list('categories', flat=True).distinct()
 
@@ -191,3 +192,16 @@ def html_to_text(html):
     # Extract plain text
     text = soup.get_text(separator='\n')
     return text
+
+def search_articles(request):
+    query = request.GET.get('q', '')
+    if query:
+        articles = Article.objects.filter(
+            Q(title__icontains=query) |
+            Q(content__icontains=query)
+        ).values('id', 'title', 'created_at', 'views')
+    else:
+        articles = Article.objects.all()
+    
+    articles = list(articles)  # Convert QuerySet to list
+    return JsonResponse({'articles': articles})
