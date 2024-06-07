@@ -1,5 +1,5 @@
 from django.urls import path
-from .views import admin_view, admin_blog_view, admin_articles_categories, edit_article, delete_article, create_article, admin_article
+from .views import admin_view, admin_blog_view, admin_articles_categories, edit_article, delete_article, create_article, admin_article, search_articles
 
 urlpatterns = [
     path('', admin_view, name='admin'),
@@ -9,4 +9,5 @@ urlpatterns = [
     path('delete_article/<int:id>/', delete_article, name='delete_article'),
     path('create_article/', create_article, name='create_article'),
     path('article/<int:id>/', admin_article, name='admin_article'),
+    path('search/', search_articles, name='search_articles'),
 ]

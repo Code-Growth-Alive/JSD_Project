@@ -94,6 +94,18 @@ def admin_articles_categories(request, category):
     articles = Article.objects.filter(categories=category)
     popular_articles = Article.objects.order_by('-views')[:3]
     title = 'Articles'
+    
+    paginator = Paginator(articles, 10)  
+    page = request.GET.get('page')
+    
+    try:
+        articles = paginator.page(page)
+    except PageNotAnInteger:
+        articles = paginator.page(1)
+    except EmptyPage:
+        articles = paginator.page(paginator.num_pages)
+
+    
     context = {
         'articles': articles,
         'title': title,
@@ -153,3 +165,15 @@ def html_to_text(html):
 
     text = soup.get_text(separator='\n')
     return text
+
+def search_articles(request):
+    query = request.GET.get('q', '')
+    if query:
+        articles = Article.objects.filter(
+            Q(title__icontains=query) |
+            Q(content__icontains=query)
+        )[:3]
+        articles = list(articles.values())
+    else:
+        articles = ''
+    return JsonResponse({'articles': articles})
