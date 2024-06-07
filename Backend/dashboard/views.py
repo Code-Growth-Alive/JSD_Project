@@ -31,6 +31,7 @@ def admin_view(request):
     
     return render(request, 'admin/home.html', context)
 
+@login_required
 def edit_article(request, id):
     title = 'Edit Article'
     article = get_object_or_404(Article, pk=id)
@@ -57,6 +58,7 @@ def edit_article(request, id):
     
     return render(request, 'admin/create_article.html', {'article': article, 'title': title})
 
+@login_required
 def delete_article(request, id):
     article = get_object_or_404(Article, id=id)
     
@@ -72,6 +74,7 @@ def delete_article(request, id):
     else:
         return redirect('admin_blog')
 
+@login_required
 def create_article(request):
     title = 'Create'
     submitted = False
@@ -90,6 +93,7 @@ def create_article(request):
             return redirect('admin_blog')
     return render(request, 'admin/create_article.html', {'title': title, 'sumitted': submitted})
 
+@login_required
 def admin_articles_categories(request, category):
     articles = Article.objects.filter(categories=category)
     popular_articles = Article.objects.order_by('-views')[:3]
@@ -114,9 +118,11 @@ def admin_articles_categories(request, category):
     }
     return render(request, 'admin/blog.html', context)
 
+@login_required
 def share_article():
     pass
 
+@login_required
 def admin_blog_view(request):
     title = 'Articles'
     articles_list = Article.objects.all()
@@ -143,6 +149,7 @@ def admin_blog_view(request):
 
     return render(request, 'admin/blog.html', context)
 
+@login_required
 def admin_article(request, id):
     title = 'Article'
     article = Article.objects.get(id=id)
@@ -158,6 +165,7 @@ def admin_article(request, id):
     }
     return render(request, 'admin/blog.html', context)
 
+@login_required
 def html_to_text(html):
     from bs4 import BeautifulSoup
     soup = BeautifulSoup(html, 'lxml')

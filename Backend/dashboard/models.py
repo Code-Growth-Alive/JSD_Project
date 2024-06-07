@@ -3,6 +3,7 @@ from django.db import models
 import re
 from django.utils.translation import gettext_lazy as _
 
+
 def string_to_slug(text):
   
   text = text.lower()

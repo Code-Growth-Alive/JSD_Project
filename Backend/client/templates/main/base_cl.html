@@ -48,84 +48,83 @@
 					<div class="row">
 						<a href="{% url 'home' %}" class="logo-menu"><img src="{% static 'images/fixed-logo.png' %}" alt="Image Name" /></a>
 						<div class="nav-menu">
-                            <nav class="navbar navbar-default">
-                                <!-- Brand and toggle get grouped for better mobile display -->
-                                <div class="navbar-header">
-                                  <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1" aria-expanded="false">
-                                    <span class="sr-only">Toggle navigation</span>
-                                    <span class="icon-bar-one bar-stick"></span>
-                                    <span class="icon-bar-two bar-stick"></span>
-                                    <span class="icon-bar-three bar-stick"></span>
-                                  </button>
-                                </div>
-
-                                <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
-                                    <ul class="nav navbar-nav">
-                                      <li class="active">
-                                        <a href="#"  role="button" aria-haspopup="true" aria-expanded="false"><span>Accueil</span></a>
-                                      </li>				
-                                      <li class="dropdown">
-                                        <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"><span>À propos</span></a>
-                                        <ul class="dropdown-menu">
-                                          <li><a href="conserne.html">Conserne</a></li>
-                                          <li><a href="{% url 'maintenance' %}">Equipe</a></li>
-                                          <li><a href="{% url 'maintenance' %}">Rappors</a></li>
-                                        </ul>
-                                      </li>
-                                      <li class="dropdown">
-                                        <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"><span>Actions</span></a>
-                                        <ul class="dropdown-menu">
-                                          <li class="dropdown"><a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"><span>Project</span></a>
-                                            <ul class="dropdown-menu">
-                                              <li><a href="{% url 'maintenance' %}">Project</a></li>
-                                              <li><a href="{% url 'maintenance' %}">About Page Two</a></li>
-                                            </ul>									
-                                          </li>
-                                          <li class="dropdown"><a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"><span>Intervantion</span></a>
-                                            <ul class="dropdown-menu">
-                                              <li><a href="{% url 'maintenance' %}">Project List</a></li>
-                                              <li><a href="{% url 'maintenance' %}">Project Details</a></li>
-                                            </ul>										
-                                          </li>
-                                          <li class="dropdown"><a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"><span>Témoignages </span></a>
-                                            <ul class="dropdown-menu">
-                                              <li><a href="{% url 'maintenance' %}">Team Members</a></li>
-                                              <li><a href="{% url 'maintenance' %}">Team Single</a></li>
-                                            </ul>										
-                                          </li>
-                                        </ul>
-                                      </li>								
-                                      <li class="dropdown">
-                                        <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"><span>Publications</span></a>
-                                        <ul class="dropdown-menu">
-                                            {% for cat in categories %}
-                                            <li><a href="{% url 'maintenance' %}">{{cat}}</a></li>
-                                            {% endfor %}
-                                        </ul>
-                                      </li>				
-                                      <li class="dropdown">
-                                        <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"><span>Rejoindre</span></a>
-                                        <ul class="dropdown-menu">
-                                          <li><a href="{% url 'maintenance' %}">Bénévole </a></li>
-                                          <li><a href="{% url 'maintenance' %}">Donataire</a></li>
-                                          <li><a href="{% url 'maintenance' %}">Appel au partenaires</a></li>
-                                        </ul>
-                                      </li>
-                                      <li><a href="{% url 'maintenance' %}"><span>Contact</span></a></li>
-                                    </ul>
-                                </div>
-                            </nav>
+              <nav class="navbar navbar-default">
+                  <!-- Brand and toggle get grouped for better mobile display -->
+                  <div class="navbar-header">
+                    <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1" aria-expanded="false">
+                      <span class="sr-only">Toggle navigation</span>
+                      <span class="icon-bar-one bar-stick"></span>
+                      <span class="icon-bar-two bar-stick"></span>
+                      <span class="icon-bar-three bar-stick"></span>
+                    </button>
+                  
+                  <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+                      <ul class="nav navbar-nav">
+                        <li class="active">
+                          <a href="{% url 'home' %}"  role="button" aria-haspopup="true" aria-expanded="false"><span>Accueil</span></a>
+                        </li>				
+                        <li class="dropdown">
+                          <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"><span>À propos</span></a>
+                          <ul class="dropdown-menu">
+                            <li><a href="{% url 'maintenance' %}">Conserne</a></li>
+                            <li><a href="{% url 'maintenance' %}">Equipe</a></li>
+                            <li><a href="{% url 'maintenance' %}">Rappors</a></li>
+                          </ul>
+                        </li>
+                        <li class="dropdown">
+                          <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"><span>Actions</span></a>
+                          <ul class="dropdown-menu">
+                            <li class="dropdown"><a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"><span>Project</span></a>
+                              <ul class="dropdown-menu">
+                                <li><a href="{% url 'maintenance' %}">Project</a></li>
+                                <li><a href="{% url 'maintenance' %}">About Page Two</a></li>
+                              </ul>									
+                            </li>
+                            <li class="dropdown"><a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"><span>Intervantion</span></a>
+                              <ul class="dropdown-menu">
+                                <li><a href="{% url 'maintenance' %}">Project List</a></li>
+                                <li><a href="{% url 'maintenance' %}">Project Details</a></li>
+                              </ul>										
+                            </li>
+                            <li class="dropdown"><a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"><span>Témoignages </span></a>
+                              <ul class="dropdown-menu">
+                                <li><a href="{% url 'maintenance' %}">Team Members</a></li>
+                                <li><a href="{% url 'maintenance' %}">Team Single</a></li>
+                              </ul>										
+                            </li>
+                          </ul>
+                        </li>								
+                        <li class="dropdown">
+                          <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"><span>Publications</span></a>
+                          <ul class="dropdown-menu">
+                              {% for cat in categories %}
+                              <li><a href="{% url 'maintenance' %}">{{cat}}</a></li>
+                              {% endfor %}
+                          </ul>
+                        </li>				
+                        <li class="dropdown">
+                          <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"><span>Rejoindre</span></a>
+                          <ul class="dropdown-menu">
+                            <li><a href="{% url 'maintenance' %}">Bénévole </a></li>
+                            <li><a href="{% url 'maintenance' %}">Donataire</a></li>
+                            <li><a href="{% url 'maintenance' %}">Appel au partenaires</a></li>
+                          </ul>
+                        </li>
+                        <li><a href="{% url 'maintenance' %}"><span>Contact</span></a></li>
+                      </ul>
+                  </div>
+              </nav>
 						</div>
 						<div class="mainmenu-right">
 						    <div class="mainmenu-icon">
-                                <div class="search-box">
-                                    <i class="fa fa-search first_click" aria-hidden="true"></i>
-                                    <i class="fa fa-times second_click" aria-hidden="true"></i>
-                                </div> 
+                  <div class="search-box">
+                      <i class="fa fa-search first_click" aria-hidden="true"></i>
+                      <i class="fa fa-times second_click" aria-hidden="true"></i>
+                  </div> 
 						    </div>
-                            <div class="donation">
-                                 <a href="#">Faire un don <i class="fa fa-heart" aria-hidden="true"></i></a>
-                            </div>
+                <div class="donation">
+                     <a href="#">Faire un don <i class="fa fa-heart" aria-hidden="true"></i></a>
+                </div>
 						</div>													
 						<div class="search-box-text">
 							<form action="#">

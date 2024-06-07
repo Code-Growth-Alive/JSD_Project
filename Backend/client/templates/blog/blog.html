@@ -1,0 +1,187 @@
+{% extends "main/base_cl.html" %}
+
+{% load static %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+
+<section class="breadcrumb-section">
+    <div class="section-overlay">
+        <div class="container">
+            <div class="breadcrumb-area">
+                <h2 class="breadcrumb-title">Publications</h2>
+                <ul class="breadcrumb-ul">
+                  <li><a href="{% url 'home' %}">Home</a></li>
+                  <li class="active-breadcrumb">Publications</li>
+                </ul>
+            </div>
+        </div>		        
+    </div>
+</section>
+<!-- End Breadcrumb Section -->
+<!-- All single causes -->
+<section class="section p-90 blog-list">
+    <div class="container">
+        <div class="row">
+            <div class="row">
+                <div class="col-md-8 col-sm-6 col-xs-12">
+                    {% for art in articles %}
+                    <div class="single-blog">
+                        <div class="single-blog-img">
+                            {% if art.thumbnail %}
+                            <a href="{% url 'article' art.id %}"><img src="{{ art.thumbnail.url }}" alt="Blog Image"></a>
+                            {% else %}
+                            <a href="{% url 'article' art.id %}"><img src="{% static 'images/blog-large-01.jpg' %}" alt="Blog Image"></a>
+                            {% endif %}
+                        </div>
+                        <div class="blog-content-box">
+                            <div class="blog-post-date">
+                                <span>{{ article.created_at|date:"d" }}</span>
+                                <span>{{ article.created_at|date:"b Y" }}</span>
+                            </div>
+                            <div class="blog-content">
+                                <h4><a href="{% url 'article' art.id %}">{{ art.title }}</a></h4>
+                                <div class="meta-post">
+                                    <span><a href="#">{{ art.get_comment_count }} Commentaires</a></span>
+                                    <span>{{ art.likes }} Likes</span>
+                                </div>
+                                <div class="excerpt">{{ art.content|truncatechars:300 }} </div>
+                                <br>
+                                <a href="{% url 'article' art.id %}" class="btn-two">Lire Plus</a>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                    <div class="row">
+                        <div class="pagination-div">
+                            <ul class="pagination">
+                                {% if articles.has_previous %}
+                                    <li><a href="?page={{ articles.previous_page_number }}" aria-label="Previous"><i class="fa fa-angle-left" aria-hidden="true"></i></a></li>
+                                {% else %}
+                                    <li class="disabled"><a href="#" aria-label="Previous"><i class="fa fa-angle-left" aria-hidden="true"></i></a></li>
+                                {% endif %}
+                
+                                {% for num in articles.paginator.page_range %}
+                                    {% if articles.number == num %}
+                                        <li class="active"><a href="#">{{ num }}</a></li>
+                                    {% elif num > articles.number|add:'-3' and num < articles.number|add:'3' %}
+                                        <li><a href="?page={{ num }}">{{ num }}</a></li>
+                                    {% endif %}
+                                {% endfor %}
+                
+                                {% if articles.has_next %}
+                                    <li><a href="?page={{ articles.next_page_number }}" aria-label="Next"><i class="fa fa-angle-right" aria-hidden="true"></i></a></li>
+                                {% else %}
+                                    <li class="disabled"><a href="#" aria-label="Next"><i class="fa fa-angle-right" aria-hidden="true"></i></a></li>
+                                {% endif %}
+                            </ul>
+                        </div>
+                    </div>                            
+                </div>
+                <div class="col-md-4 col-sm-6 col-xs-12">
+                    <div class="sidebar">
+                        <div class="widget">
+                            <h3>Catégories</h3>
+                            <div class="widget-content">
+                                <ul class="category">
+                                    {% for cat in categories %}
+                                    <li><a href="causes_page_one.html"><i class="fa fa-angle-double-right" aria-hidden="true"></i><span>{{ cat }}</span><span class="category-number">--</span></a></li>
+                                    {% empty %}
+                                    <p>Aucune catégorie</p>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="widget">
+                            <h3>Latest Campaigns</h3>
+                            <div class="widget-content">
+                                <div class="latest-champigns">
+                                    <div class="single-champign">
+                                        <div class="champign-img">
+                                            <a href="#"><img src="{% static 'images/latest-champign-01.jpg' %}" alt="Champign Image"></a>
+                                        </div>
+                                        <div class="champign-title">
+                                            <h4><a href="#">My Great Grandmather Story</a></h4>
+                                            <p><span>20</span> Days Left</p>
+                                        </div>
+                                    </div>
+                                    <div class="single-champign">
+                                        <div class="champign-img">
+                                            <a href="#"><img src="{% static 'images/latest-champign-02.jpg' %}" alt="Champign Image"></a>
+                                        </div>
+                                        <div class="champign-title">
+                                            <h4><a href="#">Civil and Political rights</a></h4>
+                                            <p><span>18</span> Days Left</p>
+                                        </div>
+                                    </div>
+                                    <div class="single-champign">
+                                        <div class="champign-img">
+                                            <a href="#"><img src="{% static 'images/latest-champign-03.jpg' %}" alt="Champign Image"></a>
+                                        </div>
+                                        <div class="champign-title">
+                                            <h4><a href="#">Build School For Children</a></h4>
+                                            <p><span>10</span> Days Left</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="widget">
+                            <h3>Recent Blog Post</h3>
+                            <div class="widget-content">
+                                <ul class="latest-news widget-recent-post">
+                                    <li>
+                                        <span class="small-thumbnail">
+                                            <a href="#"><img src="{% static 'images/footer-latest-news-one.jpg' %}" alt="Image Name" /></a>
+                                        </span>
+                                        <div class="content">
+                                            <a href="#" class="latest-news-title">Foulate revlunry a mihare awesome the theme.</a>
+                                            <span class="post-date">04 February 2016</span>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <span class="small-thumbnail">
+                                            <a href="#"><img src="{% static 'images/footer-latest-news-two.jpg' %}" alt="Image Name" /></a>
+                                        </span>
+                                        <div class="content">
+                                            <a href="#" class="latest-news-title">Foulate revlunry a mihare awesome the theme.</a>
+                                            <span class="post-date">04 February 2016</span>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <span class="small-thumbnail">
+                                            <a href="#"><img src="{% static 'images/footer-latest-news-three.jpg' %}" alt="Image Name" /></a>
+                                        </span>
+                                        <div class="content">
+                                            <a href="#" class="latest-news-title">Duis autem vel eum iriure dolor in hendrerit.</a>
+                                            <span class="post-date">04 February 2016</span>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="widget">
+                            <h3>Popular Tags</h3>
+                            <div class="widget-content">
+                                <div class="tag">
+                                    <a href="#" class="btn-two">Childreen</a>
+                                    <a href="#" class="btn-two">School</a>
+                                    <a href="#" class="btn-two">Shop</a>
+                                    <a href="#" class="btn-two">Water</a>
+                                    <a href="#" class="btn-two">Charity</a>
+                                    <a href="#" class="btn-two">Heaven</a>
+                                    <a href="#" class="btn-two">Blog</a>
+                                    <a href="#" class="btn-two">Content</a>
+                                    <a href="#" class="btn-two">Design</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>	 
+
+{% endblock %}

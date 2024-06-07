@@ -7,9 +7,9 @@ from django.http import HttpResponseRedirect, JsonResponse
 
 categories = Article.objects.values_list('categories', flat=True).distinct()
 footer_articles = Article.objects.order_by('-views')[:2]
+recent_articles = Article.objects.order_by('-created_at')[:3]
 
 def home(request):
-    recent_articles = Article.objects.order_by('-created_at')[:3]
     context = {
         'recent_articles': recent_articles,
         'categories': categories,
@@ -18,8 +18,38 @@ def home(request):
     return render(request, 'blog/home.html', context)
 
 def articles(request):
-    articles = Article.objects.all()
-    return render(request, 'blog/articles.html', {'articles': articles})
+    title = 'Articles'
+    
+    article_list = Article.objects.all()
+    paginator = Paginator(article_list, 10)  # Show 10 articles per page.
+
+    page_number = request.GET.get('page')
+    articles = paginator.get_page(page_number)
+    
+    context = {
+        'articles': articles,
+        'categories': categories,
+        'title': title,
+        'recent_articles': recent_articles,
+    }
+    
+    return render(request, 'blog/blog.html', context)
+
+def articles_categories(request, category):
+    title = 'Articles'
+    article_list = Article.objects.filter(categories=category)
+    paginator = Paginator(article_list, 10)  # Show 10 articles per page.
+
+    page_number = request.GET.get('page')
+    articles = paginator.get_page(page_number)
+    
+    context = {
+        'articles': articles,
+        'title': title,
+        'categories': categories,
+        'recent_articles': recent_articles,
+    }
+    return render(request, 'admin/blog.html', context)
 
 def article(request, id):
     article = Article.objects.get(id=id)
@@ -28,6 +58,8 @@ def article(request, id):
     context = {
         'article': article,
         'comments': comments,
+        'categories': categories,
+        'recent_articles': recent_articles,
     }
     return render(request, 'blog/article.html', context)
 

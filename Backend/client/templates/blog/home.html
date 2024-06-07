@@ -11,7 +11,7 @@
       <!-- Wrapper for slides -->
       <div class="carousel-inner" role="listbox">
         <div class="item active">
-           <div class="slider-overlay"></div>
+            <div class="slider-overlay"></div>
             <img src="{% static 'images/slide-two-1.jpg' %}" alt="Slider One Image">
             <div class="container">
                 <div class="row">
@@ -180,19 +180,19 @@
                     <div class="single-causes-box">
                         <div class="causes-img">
                             {% if art.thumbnail %}
-                            <a href="publication_single.html"><img src="{{ art.thumbnail.url }}" alt="Image de Publication"></a>
+                            <a href="{% url 'article' art.id %}"><img src="{{ art.thumbnail.url }}" alt="Image de Publication"></a>
                             {% else %}
-                            <a href="publication_single.html"><img src="{% static 'images/causes-01.jpg' %}" alt="Image de Publication"></a>
+                            <a href="{% url 'article' art.id %}"><img src="{% static 'images/causes-01.jpg' %}" alt="Image de Publication"></a>
                             {% endif %}
                         </div>
                         <div class="causes-content">
-                            <h4><a href="publication_single.html">{{ art.title }}</a></h4>
+                            <h4><a href="{% url 'article' art.id %}">{{ art.title }}</a></h4>
                             <div class="time-shedule">
                                 <span><i class="fa fa-clock-o" aria-hidden="true"></i>{{ art.created_at|timesince }}</span>
                                 <span><i class="fa fa-eye" aria-hidden="true"></i>{{ art.views }}</span>
                             </div>
                             <p>{{ art.content|truncatechars:150 }}</p>
-                            <a href="publication_single.html" class="btn-two">Lire la suite</a> 
+                            <a href="{% url 'article' art.id %}" class="btn-two">Lire la suite</a> 
                         </div>
                     </div>
                 </div>
@@ -201,7 +201,7 @@
                 {% endfor %}
             </div>
             <div class="load-all-element">
-                <a href="publication_grid.html" class="button">Voir toutes les publications</a>
+                <a href="{% url 'articles' %}" class="button">Voir toutes les publications</a>
             </div>
         </div>
     </div>
