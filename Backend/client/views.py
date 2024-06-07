@@ -49,11 +49,11 @@ def articles_categories(request, category):
         'categories': categories,
         'recent_articles': recent_articles,
     }
-    return render(request, 'admin/blog.html', context)
+    return render(request, 'blog/blog.html', context)
 
 def article(request, id):
     article = Article.objects.get(id=id)
-    comments = article.comments.all()
+    comments = article.get_comments()
     article.add_view()
     context = {
         'article': article,
@@ -61,15 +61,22 @@ def article(request, id):
         'categories': categories,
         'recent_articles': recent_articles,
     }
-    return render(request, 'blog/article.html', context)
+    return render(request, 'blog/blog.html', context)
 
 def add_comment(request, id):
-    article = Article.objects.get(id=id)
     if request.method == 'POST':
+        article = get_object_or_404(Article, id=id)
         name = request.POST['name']
         content = request.POST['content']
         Comment.objects.create(name=name, content=content, post=article)
-    return render(request, 'blog/article.html', {'article': article})
+        
+        next_url = request.GET.get('next', None)
+        if next_url:
+            return HttpResponseRedirect(next_url)
+        else:
+            return redirect(reverse('article', kwargs={'id': id}))
+    else:
+        return redirect(reverse('article', kwargs={'id': id}))
 
 def like_article(request, id):
     article = Article.objects.get(id=id)

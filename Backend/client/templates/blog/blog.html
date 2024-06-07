@@ -6,6 +6,7 @@
 
 {% block content %}
 
+{% if title == 'Articles' %}
 <section class="breadcrumb-section">
     <div class="section-overlay">
         <div class="container">
@@ -19,20 +20,19 @@
         </div>		        
     </div>
 </section>
-<!-- End Breadcrumb Section -->
-<!-- All single causes -->
+
 <section class="section p-90 blog-list">
     <div class="container">
         <div class="row">
             <div class="row">
                 <div class="col-md-8 col-sm-6 col-xs-12">
-                    {% for art in articles %}
+                    {% for article in articles %}
                     <div class="single-blog">
                         <div class="single-blog-img">
-                            {% if art.thumbnail %}
-                            <a href="{% url 'article' art.id %}"><img src="{{ art.thumbnail.url }}" alt="Blog Image"></a>
+                            {% if article.thumbnail %}
+                            <a href="{% url 'article' article.id %}"><img src="{{ article.thumbnail.url }}" alt="Blog Image"></a>
                             {% else %}
-                            <a href="{% url 'article' art.id %}"><img src="{% static 'images/blog-large-01.jpg' %}" alt="Blog Image"></a>
+                            <a href="{% url 'article' article.id %}"><img src="{% static 'images/blog-large-01.jpg' %}" alt="Blog Image"></a>
                             {% endif %}
                         </div>
                         <div class="blog-content-box">
@@ -41,14 +41,14 @@
                                 <span>{{ article.created_at|date:"b Y" }}</span>
                             </div>
                             <div class="blog-content">
-                                <h4><a href="{% url 'article' art.id %}">{{ art.title }}</a></h4>
+                                <h4><a href="{% url 'article' article.id %}">{{ article.title }}</a></h4>
                                 <div class="meta-post">
-                                    <span><a href="#">{{ art.get_comment_count }} Commentaires</a></span>
-                                    <span>{{ art.likes }} Likes</span>
+                                    <span><a href="#">{{ article.get_comment_count }} Commentaires</a></span>
+                                    <span>{{ article.likes }} Likes</span>
                                 </div>
-                                <div class="excerpt">{{ art.content|truncatechars:300 }} </div>
+                                <div class="excerpt">{{ article.content|truncatechars:300 }} </div>
                                 <br>
-                                <a href="{% url 'article' art.id %}" class="btn-two">Lire Plus</a>
+                                <a href="{% url 'article' article.id %}" class="btn-two">Lire Plus</a>
                             </div>
                         </div>
                     </div>
@@ -86,94 +86,46 @@
                             <div class="widget-content">
                                 <ul class="category">
                                     {% for cat in categories %}
-                                    <li><a href="{{ url 'articles_categories' cat }}"><i class="fa fa-angle-double-right" aria-hidden="true"></i><span>{{ cat }}</span><span class="category-number">--</span></a></li>
+                                    <li><a href="{% url 'articles_categories' cat %}"><i class="fa fa-angle-double-right" aria-hidden="true"></i><span>{{ cat }}</span><span class="category-number">--</span></a></li>
                                     {% empty %}
                                     <p>Aucune catégorie</p>
                                     {% endfor %}
                                 </ul>
                             </div>
                         </div>
+                        
                         <div class="widget">
-                            <h3>Latest Campaigns</h3>
-                            <div class="widget-content">
-                                <div class="latest-champigns">
-                                    <div class="single-champign">
-                                        <div class="champign-img">
-                                            <a href="#"><img src="{% static 'images/latest-champign-01.jpg' %}" alt="Champign Image"></a>
-                                        </div>
-                                        <div class="champign-title">
-                                            <h4><a href="#">My Great Grandmather Story</a></h4>
-                                            <p><span>20</span> Days Left</p>
-                                        </div>
-                                    </div>
-                                    <div class="single-champign">
-                                        <div class="champign-img">
-                                            <a href="#"><img src="{% static 'images/latest-champign-02.jpg' %}" alt="Champign Image"></a>
-                                        </div>
-                                        <div class="champign-title">
-                                            <h4><a href="#">Civil and Political rights</a></h4>
-                                            <p><span>18</span> Days Left</p>
-                                        </div>
-                                    </div>
-                                    <div class="single-champign">
-                                        <div class="champign-img">
-                                            <a href="#"><img src="{% static 'images/latest-champign-03.jpg' %}" alt="Champign Image"></a>
-                                        </div>
-                                        <div class="champign-title">
-                                            <h4><a href="#">Build School For Children</a></h4>
-                                            <p><span>10</span> Days Left</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="widget">
-                            <h3>Recent Blog Post</h3>
+                            <h3>Publications Recentes</h3>
                             <div class="widget-content">
                                 <ul class="latest-news widget-recent-post">
+                                    {% for article in recent_articles %}
                                     <li>
                                         <span class="small-thumbnail">
+                                            {% if article.thumbnail %}
+                                            <a href="#"><img src="{{ article.thumbnail.url }}" alt="Image Name" /></a>
+                                            {% else %}
                                             <a href="#"><img src="{% static 'images/footer-latest-news-one.jpg' %}" alt="Image Name" /></a>
+                                            {% endif %}
                                         </span>
                                         <div class="content">
-                                            <a href="#" class="latest-news-title">Foulate revlunry a mihare awesome the theme.</a>
-                                            <span class="post-date">04 February 2016</span>
+                                            <a href="#" class="latest-news-title">{{ article.title }}</a>
+                                            <br>
+                                            <span class="post-date">{{ article.created_at }}</span>
                                         </div>
                                     </li>
-                                    <li>
-                                        <span class="small-thumbnail">
-                                            <a href="#"><img src="{% static 'images/footer-latest-news-two.jpg' %}" alt="Image Name" /></a>
-                                        </span>
-                                        <div class="content">
-                                            <a href="#" class="latest-news-title">Foulate revlunry a mihare awesome the theme.</a>
-                                            <span class="post-date">04 February 2016</span>
-                                        </div>
-                                    </li>
-                                    <li>
-                                        <span class="small-thumbnail">
-                                            <a href="#"><img src="{% static 'images/footer-latest-news-three.jpg' %}" alt="Image Name" /></a>
-                                        </span>
-                                        <div class="content">
-                                            <a href="#" class="latest-news-title">Duis autem vel eum iriure dolor in hendrerit.</a>
-                                            <span class="post-date">04 February 2016</span>
-                                        </div>
-                                    </li>
+                                    {% endfor %}
                                 </ul>
                             </div>
                         </div>
                         <div class="widget">
-                            <h3>Popular Tags</h3>
+                            <h3>Catégories</h3>
                             <div class="widget-content">
                                 <div class="tag">
-                                    <a href="#" class="btn-two">Childreen</a>
-                                    <a href="#" class="btn-two">School</a>
-                                    <a href="#" class="btn-two">Shop</a>
-                                    <a href="#" class="btn-two">Water</a>
-                                    <a href="#" class="btn-two">Charity</a>
-                                    <a href="#" class="btn-two">Heaven</a>
-                                    <a href="#" class="btn-two">Blog</a>
-                                    <a href="#" class="btn-two">Content</a>
-                                    <a href="#" class="btn-two">Design</a>
+                                    {% for cat in categories %}
+                                    <a href="{% url 'articles_categories' cat %}" class="btn-two">{{ cat }}</a>
+                                    {% empty %}
+                                    <p>Aucune catégorie</p>
+                                    {% endfor %}
                                 </div>
                             </div>
                         </div>
@@ -183,5 +135,151 @@
         </div>
     </div>
 </section>	 
+{% else %}
+<section class="breadcrumb-section">
+    <div class="section-overlay">
+        <div class="container">
+            <div class="breadcrumb-area">
+                <h2 class="breadcrumb-title">Publications</h2>
+                <ul class="breadcrumb-ul">
+                  <li><a href="{% url 'home' %}">Home</a></li>
+                  <li><a href="{% url 'articles' %}">Publications</a></li>
+                  <li class="active-breadcrumb">{{ article.title|truncatechars:20 }}</li>
+                </ul>
+            </div>
+        </div>		        
+    </div>
+</section>
+<!-- End Breadcrumb Section -->
+<!-- All single causes -->
+<section class="section p-90">
+    <div class="container">
+        <div class="row">
+            <div class="row">
+                <div class="col-md-8 col-sm-6 col-xs-12">
+                    <div class="single-blog-page">
+                        <div class="single-blog-img">
+                            {% if article.thumbnail %}
+                            <a href="{% url 'article' article.id %}"><img src="{{ article.thumbnail.url }}" alt="Blog Image"></a>
+                            {% else %}
+                            <a href="{% url 'article' article.id %}"><img src="{% static 'images/blog-large-01.jpg' %}" alt="Blog Image"></a>
+                            {% endif %}
+                        </div>
+                        <div class="blog-content-box">
+                            <div class="blog-post-date">
+                                <span>{{ article.created_at|date:"d" }}</span>
+                                <span>{{ article.created_at|date:"b Y" }}</span>
+                            </div>
+                            <div class="blog-content">
+                                <h4><a href="{% url 'article' article.id %}">{{ article.title }}</a></h4>
+                                <div class="meta-post">
+                                    <span><a href="#">{{ article.get_comment_count }} Commentaires</a></span>
+                                    <span>{{ article.likes }} Likes</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="single-description">{{ article.content }}</div>
+                        <div class="tag-share">
+                            <div class="post-share">
+                                <i class="fa fa-share-alt" aria-hidden="true"></i>
+                                <span><a href="#">Facebook</a></span>
+                                <span><a href="#">Twitter</a></span>
+                                <span><a href="#">Instagram</a></span>
+                                <span><a href="#">Whatsapp</a></span>
+                            </div>
+                        </div>
+                        <div class="comment-box">
+                            <div class="comment-box-inner">
+                                <h4 class="border-title-h4">Commentaires</h4>
+                                <ul class="comment-list">
+                                    {% for comment in comments %}
+                                    <li class="comment">
+                                        <article class="comment-item">
+                                            <div class="comment-content">
+                                                <div class="comment-meta">
+                                                    <div class="user-name">
+                                                        <h5><a href="#">{{ comment.name }}</a></h5>
+                                                        <span>{{ comment.created_at }}</span>
+                                                    </div>
+                                                </div>
+                                                <p>{{ comment.content }}</p>
+                                            </div>
+                                        </article>
+                                    </li>
+                                    {% empty %}
+                                    <br>
+                                    <p>Pas des commmentaires !</p>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                            <div class="input-comment">
+                                <h4 class="border-title-h4">Commenter</h4>
+                                <form class="comment-form" method="POST" action="{% url 'add_comment' article.id %}">
+                                    {% csrf_token %} 
+                                    <input type="text" name="name" placeholder="Nom*" class="input" required/>
+                                    <textarea id="comment-reply" rows="7" placeholder="Commentaire*" name="content" required></textarea>
+                                    <button type="submit" class="button">Envoyer</button>
+                                </form>
+                            </div>
+                        </div> 
+                    </div>                         
+                </div>
+                <div class="col-md-4 col-sm-6 col-xs-12">
+                    <div class="sidebar">
+                        <div class="widget">
+                            <h3>Catégories</h3>
+                            <div class="widget-content">
+                                <ul class="category">
+                                    {% for cat in categories %}
+                                    <li><a href="{% url 'articles_categories' cat %}"><i class="fa fa-angle-double-right" aria-hidden="true"></i><span>{{ cat }}</span><span class="category-number">--</span></a></li>
+                                    {% empty %}
+                                    <p>Aucune catégorie</p>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="widget">
+                            <h3>Publications Recentes</h3>
+                            <div class="widget-content">
+                                <ul class="latest-news widget-recent-post">
+                                    {% for article in recent_articles %}
+                                    <li>
+                                        <span class="small-thumbnail">
+                                            {% if article.thumbnail %}
+                                            <a href="#"><img src="{{ article.thumbnail.url }}" alt="Image Name" /></a>
+                                            {% else %}
+                                            <a href="#"><img src="{% static 'images/footer-latest-news-one.jpg' %}" alt="Image Name" /></a>
+                                            {% endif %}
+                                        </span>
+                                        <div class="content">
+                                            <a href="#" class="latest-news-title">{{ article.title }}</a>
+                                            <br>
+                                            <span class="post-date">{{ article.created_at }}</span>
+                                        </div>
+                                    </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="widget">
+                            <h3>Catégories</h3>
+                            <div class="widget-content">
+                                <div class="tag">
+                                    {% for cat in categories %}
+                                    <a href="{% url 'articles_categories' cat %}" class="btn-two">{{ cat }}</a>
+                                    {% empty %}
+                                    <p>Aucune catégorie</p>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>	 
+{% endif %}
 
 {% endblock %}
