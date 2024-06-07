@@ -86,7 +86,7 @@
                             <div class="widget-content">
                                 <ul class="category">
                                     {% for cat in categories %}
-                                    <li><a href="causes_page_one.html"><i class="fa fa-angle-double-right" aria-hidden="true"></i><span>{{ cat }}</span><span class="category-number">--</span></a></li>
+                                    <li><a href="{{ url 'articles_categories' cat }}"><i class="fa fa-angle-double-right" aria-hidden="true"></i><span>{{ cat }}</span><span class="category-number">--</span></a></li>
                                     {% empty %}
                                     <p>Aucune catégorie</p>
                                     {% endfor %}
