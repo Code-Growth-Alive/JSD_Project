@@ -179,7 +179,11 @@
                 <div class="col-sm-4 col-xs-12">
                     <div class="single-causes-box">
                         <div class="causes-img">
+                            {% if art.thumbnail %}
                             <a href="publication_single.html"><img src="{{ art.thumbnail.url }}" alt="Image de Publication"></a>
+                            {% else %}
+                            <a href="publication_single.html"><img src="{% static 'images/causes-01.jpg' %}" alt="Image de Publication"></a>
+                            {% endif %}
                         </div>
                         <div class="causes-content">
                             <h4><a href="publication_single.html">{{ art.title }}</a></h4>

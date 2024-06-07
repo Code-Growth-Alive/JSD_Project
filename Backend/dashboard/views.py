@@ -147,7 +147,6 @@ def admin_article(request, id):
     title = 'Article'
     article = Article.objects.get(id=id)
     comments = article.comments.all()
-    article.add_view()
     popular_articles = Article.objects.order_by('-views')[:3]
     categories = Article.objects.values_list('categories', flat=True).distinct()
     context = {
