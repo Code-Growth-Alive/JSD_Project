@@ -102,3 +102,6 @@ def search_articles(request):
     else:
         articles = ''
     return JsonResponse({'articles': articles})
+
+def concerne(request):
+    return render(request, 'blog/concerne.html')
