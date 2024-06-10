@@ -203,5 +203,33 @@
         <script src="{% static 'js/jquery.flexslider.js' %}"></script>
         <script src="{% static 'js/jquery.nstSlider.min.js' %}"></script>
         <script src="{% static 'js/functions.js' %}"></script>
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                // Find the share button
+                var shareButton = document.getElementById('shareButton');
+        
+                // Check if the share button exists
+                if (shareButton) {
+                    // Add click event listener to the share button
+                    shareButton.addEventListener('click', function(event) {
+                        // Prevent the default behavior of the link
+                        event.preventDefault();
+        
+                        // Get the URL and title of the current page
+                        var url = window.location.href;
+                        var title = document.title;
+        
+                        // Construct the Facebook share URL with URL and title parameters
+                        var facebookShareUrl = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url) + '&t=' + encodeURIComponent(title);
+        
+                        // Open the Facebook share dialog in a new window
+                        window.open(facebookShareUrl, '_blank', 'width=600,height=400');
+                    });
+                }
+            });
+        </script>
+        
+        
+        
     </body>
 </html>
