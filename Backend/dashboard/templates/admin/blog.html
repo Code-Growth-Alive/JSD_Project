@@ -187,6 +187,18 @@
                                 <small>{{ article.created_at.date }}</small>
                             </p>
                             <p class="text">{{ article.content|safe }}</p>
+                            <hr>
+                            <div>
+                                {% if article.images.all %}
+                                    {% for image in article.images.all|slice:"1:" %}
+                                        <img class="img-fluid" src="{{ image.image.url }}" alt="img" style="height: 100px; width: 20%; object-fit: cover; border-radius:10px 10px 10px 10px;">
+                                    {% endfor %}
+                                {% else %}
+                                    <img class="img-fluid" src="{% static 'images/blog/blog-page-1.jpg' %}" alt="img" style="height: 100px; width: 20%; object-fit: cover; border-radius: 10px;">
+                                {% endif %}
+
+                            </div>
+                            <hr>
                             <a class="btn btn-primary icon-eye mx-2" href="{% url 'admin_article' article.id %}"></a>
                             <a class="btn btn-warning icon-note mx-1" href="{% url 'edit_article' article.id %}"></a>
                             <a class="btn btn-danger icon-trash mx-1" href="{% url 'delete_article' article.id %}"></a>
