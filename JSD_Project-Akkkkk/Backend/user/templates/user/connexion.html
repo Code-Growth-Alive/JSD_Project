@@ -1,0 +1,97 @@
+{% extends "main/base.html" %}
+
+{% load static %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+
+<div id="wrapper" class="auth-main">
+    <div class="container">
+        <div class="row clearfix">
+            <div class="col-12">
+                <nav class="navbar navbar-expand-lg">
+                  <a class="navbar-brand" href="javascript:void(0);"><img src="{% static 'images/icon-light.svg' %}" width="30" height="30" class="d-inline-block align-top mr-2" alt=""/>Herton Content Management</a>
+                </nav>
+            </div>
+            <div class="col-lg-8">
+                <div class="auth_detail">
+                    <h2 class="text-monospace">Espace <br/>d'administration
+                        <div id="carouselExampleControls" class="carousel vert slide" data-ride="carousel" data-interval="1500">
+                            <div class="carousel-inner">
+                                <div class="carousel-item active">de JSD Grand Lac</div>
+                                <div class="carousel-item">des publications</div>
+                                <div class="carousel-item">des donations</div>
+                                <div class="carousel-item">des commentaires</div>
+                            </div>
+                        </div>
+                    </h2>
+                    <p>Nous serons heureux de vous revoir une nouvelle fois dans notre système interne.</p>
+                </div>
+            </div>
+            {% if title == 'Login' %}
+            <div class="col-lg-4">
+                <div class="card">
+                    <div class="header">
+                        <p class="lead">Connexion en tant qu'admin</p>
+                    </div>
+                    <div class="body">
+                        <form class="form-auth-small" method=POST>
+                            {% csrf_token %}
+                            <div class="form-group"> 
+                                <label for="signin-username" class="control-label sr-only">Nom d'utilisateur</label>
+                                <input type="text" class="form-control" id="signin-username" placeholder="Nom d'utilisateur" name="username"/>
+                            </div>
+                            <div class="form-group">
+                                <label for="signin-password" class="control-label sr-only">Mot de passe</label>
+                                <input type="password" class="form-control" id="signin-password" placeholder="Mot de passe" name="password"/>
+                            </div>
+                            
+                            <p class="text-danger">{{ error }}</p>
+                            <button type="submit" class="btn btn-primary btn-lg btn-block">CONNEXION</button>
+                            <div class="bottom">
+                              <span class="helper-text m-b-10"><i class="fa fa-lock"></i><a href="{% url 'forget_password' %}">   Mot de passe oublié ?</a></span>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            {% elif title == 'Change Password' %}
+            <div class="col-lg-4">
+                <div class="card">
+                    <div class="header">
+                        <p class="lead">Modifier le mot de passe</p>
+                    </div>
+                    <div class="body">
+                        <form class="form-auth-small" method=POST>
+                            {% csrf_token %}
+                            <div class="form-group"> 
+                                <label for="signin-username" class="control-label sr-only">Ancien mot de passe</label>
+                                <input type="password" class="form-control" id="signin-username" placeholder="Ancien mot de passe" name="old_password"/>
+                            </div>
+
+                            <div class="form-group"> 
+                                <label for="signin-username" class="control-label sr-only">Nouveau mot de passe</label>
+                                <input type="text" class="form-control" id="signin-username" placeholder="Nouveau mot de passe" name="new_password"/>
+                            </div>
+
+                            <div class="form-group"> 
+                                <label for="signin-username" class="control-label sr-only">Confirmer le mot de passe</label>
+                                <input type="text" class="form-control" id="signin-username" placeholder="Confirmer le mot de passe" name="confirm_password"/>
+                            </div>
+
+                            <p class="text-danger">{{ error }}</p>
+                            <button type="submit" class="btn btn-primary btn-lg btn-block">CHANGER</button>
+                            <div class="bottom">
+                              <span class="helper-text m-b-10"><i class="fa fa-lock"></i><a href="{% url 'forget_password' %}">   Mot de passe oublié ?</a></span>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+{% endblock %}

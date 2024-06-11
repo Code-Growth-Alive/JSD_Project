@@ -1,0 +1,105 @@
+{% extends "main/base.html" %}
+
+{% load static %}
+
+{% block title %}Admin{% endblock %}
+
+{% block content %}
+      
+<!-- Overlay For Sidebars -->
+<div class="overlay"></div>
+<div id="wrapper">
+  <nav class="navbar navbar-fixed-top">
+    <div class="container-fluid">
+      <div class="navbar-left">
+        <div class="navbar-btn">
+          <a href=""><img src="{% static 'images/icon-light.svg' %}" alt="JSD Grand Lac Logo" class="img-fluid logo"/></a>
+          <button type="button" class="btn-toggle-offcanvas">
+            <i class="lnr lnr-menu fa fa-bars"></i>
+          </button>
+        </div>
+        <a href="javascript:void(0);" class="icon-menu btn-toggle-fullwidth"><i class="fa fa-arrow-left"></i></a>
+        <ul class="nav navbar-nav">
+          <li class="dropdown dropdown-animated scale-right">
+            <a href="javascript:void(0);" class="dropdown-toggle icon-menu" data-toggle="dropdown"><i class="icon-grid"></i></a>
+            <ul class="dropdown-menu menu-icon app_menu">
+              <li></li>
+              <li>
+                <a class='#' href="{% url 'admin_blog' %}">
+                  <i class="icon-globe"></i>
+                  <span>Publications</span>
+                </a>
+              </li>
+              <li>
+                <a class='#' href="{% url 'create_article' %}">
+                  <i class="icon-globe"></i>
+                  <span>Nouvel Article</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    
+      <div class="navbar-right">
+        <form id="navbar-search" class="navbar-form search-form">
+          <input value="" class="form-control" placeholder="Recherchez ici..." type="text" />
+          <button type="button" class="btn btn-default">
+            <i class="icon-magnifier"></i>
+          </button>
+        </form>
+      
+        <div id="navbar-menu">
+          <ul class="nav navbar-nav">
+            <li>
+              <a href="{% url 'logout' %}" class="icon-menu"><i class="icon-power"></i></a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div id="left-sidebar" class="sidebar">
+    <div class="navbar-brand">
+      <a href="{% url 'home' %}"><span style="color: #000">JSD Grand Lac</span></a>
+      <button type="button" class="btn-toggle-offcanvas btn btn-sm btn-default float-right"> <i class="lnr lnr-menu fa fa-chevron-circle-left"></i></button>
+    </div>
+    <div class="sidebar-scroll">
+      <div class="user-account">
+        <div class="user_div">
+          <img src="{% static 'images/user.png' %}" class="user-photo" alt="User Profile Picture" />
+        </div>
+        <div class="dropdown">
+                <span>Bienvenue,</span>
+                <a href="javascript:void(0);" class="dropdown-toggle user-name" data-toggle="dropdown"><strong>{{ request.user.username }}</strong></a>
+                <ul class="dropdown-menu dropdown-menu-right account">
+                  <li>
+                    <a href="{% url 'logout' %}"><i class="icon-power"></i>Deconnexion</a>
+                  </li>
+                </ul>
+        </div>
+      </div>
+      <nav id="left-sidebar-nav" class="sidebar-nav">
+        <ul id="main-menu" class="metismenu">
+          <li class="">
+            <a href="{% url 'admin' %}"><i class="icon-home"></i><span>Dashboard</span></a>
+          </li>
+          <li class="">
+            <a href="{% url 'admin_blog' %}"><i class="icon-globe"></i><span>Publications</span></a>
+          </li>
+          {% for cat in categories %}
+          <li class="">
+            <a href="{% url 'admin_articles_categories' cat %}"><i class="icon-doc"></i><span>{{ cat }}</span></a>
+          </li>
+          {% endfor %}
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  {% block main %} {% endblock %}
+  
+</div>
+
+{% endblock %}
