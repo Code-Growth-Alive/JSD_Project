@@ -1,13 +1,16 @@
 from django import forms
-from django_summernote.widgets import SummernoteWidget, SummernoteInplaceWidget
-from .models import Article, Comment
+from .models import Article, ArticleImage
+from django_summernote.widgets import SummernoteWidget
 
 class ArticleForm(forms.ModelForm):
-    thumbnails = forms.FileField(widget=forms.ClearableFileInput(attrs={'multiple': True}), required=False)
-    
     class Meta:
         model = Article
-        fields = ['title', 'content', 'categories', 'thumbnails', 'document']
+        fields = ['title', 'content', 'categories', 'document']
         widgets = { 
             'content': SummernoteWidget(),
         }
+
+class ArticleImageForm(forms.ModelForm):
+    class Meta:
+        model = ArticleImage
+        fields = ['image']

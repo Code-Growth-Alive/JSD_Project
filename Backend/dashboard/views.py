@@ -1,6 +1,7 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
-from .models import Article, Comment
+from .models import Article, Comment, ArticleImage
+from .forms import ArticleForm
 from django.contrib.auth.decorators import login_required
 from django.db.models import Q
 from django.http import HttpResponseRedirect, JsonResponse
@@ -32,7 +33,31 @@ def admin_view(request):
     return render(request, 'admin/home.html', context)
 
 @login_required
-def edit_article(request, id):
+def edit_article(request, article_id):
+    title = 'Edit'
+    article = get_object_or_404(Article, pk=article_id)
+    
+    if request.method == 'POST':
+        form = ArticleForm(request.POST, request.FILES, instance=article)
+        
+        if form.is_valid():
+            article = form.save(commit=False)
+            article.content = html_to_text(form.cleaned_data['content'])
+            article.save()
+            
+            thumbnails = request.FILES.getlist('thumbnails')
+            if thumbnails:
+                for thumbnail in thumbnails:
+                    ArticleImage.objects.create(article=article, image=thumbnail)
+            
+            return redirect('admin_blog')
+    
+    else:
+        form = ArticleForm(instance=article)
+    
+    return render(request, 'admin/edit_article.html', {'title': title, 'form': form, 'article': article})
+
+"""def edit_article(request, id):
     title = 'Edit Article'
     article = get_object_or_404(Article, pk=id)
 
@@ -57,15 +82,11 @@ def edit_article(request, id):
         return redirect('admin_article', id)  
     
     return render(request, 'admin/create_article.html', {'article': article, 'title': title})
-
+"""
 @login_required
 def delete_article(request, id):
     article = get_object_or_404(Article, id=id)
-    
-    # Delete the thumbnail if it exists
-    if article.thumbnail:
-        article.thumbnail.delete(save=False)
-    
+
     article.delete()
     
     next_url = request.GET.get('next', None)
@@ -76,6 +97,33 @@ def delete_article(request, id):
 
 @login_required
 def create_article(request):
+    title = 'Create'
+    submitted = False
+    
+    if request.method == 'POST':
+        form = ArticleForm(request.POST, request.FILES)
+        
+        if form.is_valid():
+            article = form.save(commit=False)
+            article.save()
+            
+            thumbnails = request.FILES.getlist('thumbnails')
+            for thumbnail in thumbnails:
+                ArticleImage.objects.create(article=article, image=thumbnail)
+            
+            submitted = True
+            next_url = request.GET.get('next', None)
+            if next_url:
+                return HttpResponseRedirect(next_url)
+            else:
+                return redirect('admin_blog')
+    
+    else:
+        form = ArticleForm()
+    
+    return render(request, 'admin/create_article.html', {'title': title, 'form': form, 'submitted': submitted})
+
+"""def create_article(request):
     title = 'Create'
     submitted = False
     if request.method == 'POST':
@@ -91,7 +139,7 @@ def create_article(request):
             return HttpResponseRedirect(next_url)
         else:
             return redirect('admin_blog')
-    return render(request, 'admin/create_article.html', {'title': title, 'sumitted': submitted})
+    return render(request, 'admin/create_article.html', {'title': title, 'sumitted': submitted})"""
 
 @login_required
 def admin_articles_categories(request, category):
