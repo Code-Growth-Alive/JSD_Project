@@ -191,7 +191,7 @@
                                 <span><i class="fa fa-clock-o" aria-hidden="true"></i>{{ art.created_at|timesince }}</span>
                                 <span><i class="fa fa-eye" aria-hidden="true"></i>{{ art.views }}</span>
                             </div>
-                            <p>{{ art.content|truncatechars:150 }}</p>
+                            <p>{{ art.content|safe|truncatechars:150 }}</p>
                             <a href="{% url 'article' art.id %}" class="btn-two">Lire la suite</a> 
                         </div>
                     </div>

@@ -46,7 +46,7 @@
                                 </h2>
                             </div>
                             <div class="body">
-                                {{ form.thumbnails }}
+                              <input type="file" class="dropify" data-allowed-file-extensions="jpg png" name="thumbnails" multiple/>
                                 {% if form.thumbnails.errors %}
                                     <div class="alert alert-danger">
                                         {{ form.thumbnails.errors }}
@@ -89,7 +89,7 @@
                                 {% endif %}
                             </div>
                         </div>
-                        <button type="submit" class="btn btn-block btn-primary m-t-20">Modifier</button>
+                        <button type="submit" class="btn btn-block btn-primary m-t-20">Créer</button>
                     </div>
                 </div>
             </div>
@@ -135,47 +135,34 @@
                                 </h2>
                             </div>
                             <div class="body">
-                                {{ form.thumbnails }}
-                                {% if form.thumbnails.errors %}
-                                    <div class="alert alert-danger">
-                                        {{ form.thumbnails.errors }}
-                                    </div>
-                                {% endif %}
+                                <input type="file" class="dropify" data-allowed-file-extensions="jpg png" name="thumbnails" multiple/>
                             </div>
                         </div>
                         <div class="form-group">
-                            {{ form.title }}
-                            {% if form.title.errors %}
-                                <div class="alert alert-danger">
-                                    {{ form.title.errors }}
-                                </div>
-                            {% endif %}
+                            <input type="text" class="form-control" placeholder="Entrez le titre de votre article" name="title" value="{{ article.title }}"/>
                         </div>
                         <div class="form-group">
-                            {{ form.categories }}
-                            {% if form.categories.errors %}
-                                <div class="alert alert-danger">
-                                    {{ form.categories.errors }}
-                                </div>
-                            {% endif %}
+                            <select class="form-control show-tick" name="categories">
+                                <option>
+                                    Sélectionnez la catégorie de votre article
+                                </option>
+                                <option {% if article.categories == 'Ressource' %}selected{% endif %}>Ressource</option>
+                                <option {% if article.categories == 'Enquête' %}selected{% endif %}>Enquête</option>
+                                <option {% if article.categories == 'Étude' %}selected{% endif %}>Étude</option>
+                                <option {% if article.categories == 'Rapport' %}selected{% endif %}>Rapport</option>
+                                <option {% if article.categories == 'Intervention' %}selected{% endif %}>Intervention</option>
+                            </select>
                         </div>
-                        {{ form.content }}
-                        {% if form.content.errors %}
-                            <div class="alert alert-danger">
-                                {{ form.content.errors }}
-                            </div>
-                        {% endif %}
+                        <input type="hidden" name="content" id="content">
+                        <div class="summernote">
+                            {{ article.content }}
+                        </div>
                         <div class="card mt-5">
                             <div class="header">
                                 <h2>Uploadez les documents qui peuvent être téléchargés par les lecteurs <small>Seul le format pdf est autorisé</small></h2>
                             </div>
                             <div class="body">
-                                {{ form.document }}
-                                {% if form.document.errors %}
-                                    <div class="alert alert-danger">
-                                        {{ form.document.errors }}
-                                    </div>
-                                {% endif %}
+                                <input type="file" class="dropify" data-allowed-file-extensions="pdf" name="document"/>
                             </div>
                         </div>
                         <button type="submit" class="btn btn-block btn-primary m-t-20">Modifier</button>
@@ -183,8 +170,7 @@
                 </div>
             </div>
         </div>
-    </form>
-        
+      </form>    
   </div>
 {% endif %}
 {% endblock %}

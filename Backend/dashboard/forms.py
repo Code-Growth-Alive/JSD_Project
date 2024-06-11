@@ -8,9 +8,8 @@ class ArticleForm(forms.ModelForm):
         fields = ['title', 'content', 'categories', 'document']
         widgets = { 
             'content': SummernoteWidget(),
+            'title': forms.TextInput(attrs={'class': 'form-control'}),
+            'categories': forms.Select(attrs={'class': 'form-control'}),
+            'document': forms.FileInput(attrs={'type':"file", 'class':"dropify", 'data-allowed-file-extensions':"pdf", 'name':"document"}),
         }
 
-class ArticleImageForm(forms.ModelForm):
-    class Meta:
-        model = ArticleImage
-        fields = ['image']

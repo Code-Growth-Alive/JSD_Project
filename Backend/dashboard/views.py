@@ -47,6 +47,8 @@ def edit_article(request, article_id):
             
             thumbnails = request.FILES.getlist('thumbnails')
             if thumbnails:
+                # Optionally, clear existing images
+                ArticleImage.objects.filter(article=article).delete()
                 for thumbnail in thumbnails:
                     ArticleImage.objects.create(article=article, image=thumbnail)
             
@@ -56,6 +58,7 @@ def edit_article(request, article_id):
         form = ArticleForm(instance=article)
     
     return render(request, 'admin/edit_article.html', {'title': title, 'form': form, 'article': article})
+
 
 """def edit_article(request, id):
     title = 'Edit Article'
@@ -83,6 +86,7 @@ def edit_article(request, article_id):
     
     return render(request, 'admin/create_article.html', {'article': article, 'title': title})
 """
+
 @login_required
 def delete_article(request, id):
     article = get_object_or_404(Article, id=id)
@@ -105,6 +109,7 @@ def create_article(request):
         
         if form.is_valid():
             article = form.save(commit=False)
+            article.content = form.cleaned_data['content']
             article.save()
             
             thumbnails = request.FILES.getlist('thumbnails')
@@ -122,6 +127,7 @@ def create_article(request):
         form = ArticleForm()
     
     return render(request, 'admin/create_article.html', {'title': title, 'form': form, 'submitted': submitted})
+
 
 """def create_article(request):
     title = 'Create'
