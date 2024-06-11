@@ -1,7 +1,5 @@
 from django.db import models
-from django.db import models
 import re
-from django_summernote.admin import SummernoteModelAdmin
 from django.utils.translation import gettext_lazy as _
 
 
@@ -18,7 +16,6 @@ class Article(models.Model):
     title = models.CharField(max_length=256)
     content = models.TextField()
     likes = models.IntegerField(default=0)
-    thumbnail = models.ImageField(blank=True, null=True, upload_to='articles')
     document = models.FileField(blank=True, null=True, upload_to='articles')
     categories = models.CharField(max_length=256, choices=[('Ressource', 'Ressource'), ('Enquête', 'Enquête'), ('Etude', 'Etude'), ('Rapport', 'Rapport'), ('Intervention', 'Intervention')])
     created_at = models.DateTimeField(_('created_at'), auto_now_add=True)
@@ -44,7 +41,9 @@ class Article(models.Model):
     class Meta:
         ordering = ('-created_at',)
     
-
+class ArticleImage(models.Model):
+    article = models.ForeignKey(Article, related_name='images', on_delete=models.CASCADE)
+    image = models.ImageField(upload_to=f'thumbnails/{article}/')
         
 class Comment(models.Model):
     post = models.ForeignKey(Article, related_name='comments', on_delete=models.CASCADE)
