@@ -27,11 +27,13 @@
             <div class="col-lg-8 col-md-12 left-box">
                 <div class=""  id="article-list"></div>
                 {% for article in articles %}
-                <div class="card single_post2">
-                    {% if article.thumbnail %}
-                    <img class="img-fluid" src="{{ article.thumbnail.url }}" alt="img" style="height: 200px; width: 100%; clip: rect(20% 0% 100% 0%);">
+                    <div class="card single_post2">
+                    {% if article.images.all %}
+                        {% with article.images.first.image as first_image %}
+                            <img class="img-fluid" src="{{ first_image.url }}" alt="img" style="height: 200px; width: 100%; object-fit: cover;">
+                        {% endwith %}
                     {% else %}
-                    <img class="img-fluid" src="{% static 'images/blog/blog-page-1.jpg' %}" alt="img" style="height: 200px; width: 100%; clip: rect(20% 0% 100% 0%);">
+                        <img class="img-fluid" src="{% static 'images/blog/blog-page-1.jpg' %}" alt="img" style="height: 200px; width: 100%; object-fit: cover;">
                     {% endif %}
                     <div class="body">                    
                         <div class="content">
@@ -124,8 +126,10 @@
                         <a href="{% url 'admin_article' art.id %}" class="card mb-3">
                             <div class="card-body d-flex flex-row">
                               <div class="col-md-4">
-                                {% if art.thumbnail %}
-                                <img src="{{ art.thumbnail.url }}" alt="Article Image" class="img-fluid rounded">
+                                {% if art.images.all %}
+                                    {% with art.images.first.image as first_image %}
+                                        <img src="{{ first_image.url }}" alt="Article Image" class="img-fluid rounded">
+                                    {% endwith %}
                                 {% endif %}
                               </div>
                               <div class="col-md-8">
@@ -164,10 +168,12 @@
             <div class="col-lg-8 col-md-12 left-box">
                 <div class=""  id="article-list"></div>
                 <div class="card single_post2">
-                    {% if article.thumbnail %}
-                    <img class="img-fluid" src="{{ article.thumbnail.url }}" alt="img" style="height: 200px; width: 100%; clip: rect(20% 0% 100% 0%);">
+                    {% if article.images.all %}
+                        {% with article.images.first.image as first_image %}
+                            <img class="img-fluid" src="{{ first_image.url }}" alt="img" style="height: 200px; width: 100%; object-fit: cover;">
+                        {% endwith %}
                     {% else %}
-                    <img class="img-fluid" src="{% static 'images/blog/blog-page-1.jpg' %}" alt="img" style="height: 200px; width: 100%; clip: rect(20% 0% 100% 0%);">
+                        <img class="img-fluid" src="{% static 'images/blog/blog-page-1.jpg' %}" alt="img" style="height: 200px; width: 100%; object-fit: cover;">
                     {% endif %}
                     <div class="body">                    
                         <div class="content">
@@ -243,8 +249,10 @@
                         <a href="{% url 'admin_article' art.id %}" class="card mb-3">
                             <div class="card-body d-flex flex-row">
                               <div class="col-md-4">
-                                {% if art.thumbnail %}
-                                <img src="{{ art.thumbnail.url }}" alt="Article Image" class="img-fluid rounded">
+                                {% if art.images.all %}
+                                    {% with art.images.first.image as first_image %}
+                                        <img src="{{ first_image.url }}" alt="Article Image" class="img-fluid rounded">
+                                    {% endwith %}
                                 {% endif %}
                               </div>
                               <div class="col-md-8">

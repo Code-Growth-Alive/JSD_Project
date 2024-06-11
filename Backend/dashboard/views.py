@@ -12,7 +12,6 @@ categories = sorted(categories)
 # Create your views here.
 @login_required
 def admin_view(request):
-    
     articles = Article.objects.all()
     comments = Comment.objects.all()
     likes = 0
@@ -34,16 +33,16 @@ def admin_view(request):
     return render(request, 'admin/home.html', context)
 
 @login_required
-def edit_article(request, article_id):
+def edit_article(request, id):
     title = 'Edit'
-    article = get_object_or_404(Article, pk=article_id)
+    article = get_object_or_404(Article, pk=id)
     
     if request.method == 'POST':
         form = ArticleForm(request.POST, request.FILES, instance=article)
         
         if form.is_valid():
             article = form.save(commit=False)
-            article.content = html_to_text(form.cleaned_data['content'])
+            article.content = form.cleaned_data['content']
             article.save()
             
             thumbnails = request.FILES.getlist('thumbnails')
@@ -58,7 +57,7 @@ def edit_article(request, article_id):
     else:
         form = ArticleForm(instance=article)
     
-    return render(request, 'admin/edit_article.html', {'title': title, 'form': form, 'article': article})
+    return render(request, 'admin/create_article.html', {'title': title, 'form': form, 'article': article})
 
 
 """def edit_article(request, id):
@@ -152,6 +151,7 @@ def create_article(request):
 def admin_articles_categories(request, category):
     articles = Article.objects.filter(categories=category)
     popular_articles = Article.objects.order_by('-views')[:3]
+    
     title = 'Articles'
     
     paginator = Paginator(articles, 10)  
@@ -182,8 +182,6 @@ def admin_blog_view(request):
     title = 'Articles'
     articles_list = Article.objects.all()
     popular_articles = Article.objects.order_by('-views')[:3]
-    categories = Article.objects.values_list('categories', flat=True).distinct()
-
     
     paginator = Paginator(articles_list, 10)  
     page = request.GET.get('page')
@@ -210,7 +208,8 @@ def admin_article(request, id):
     article = Article.objects.get(id=id)
     comments = article.comments.all()
     popular_articles = Article.objects.order_by('-views')[:3]
-    categories = Article.objects.values_list('categories', flat=True).distinct()
+    
+    
     context = {
         'article': article,
         'comments': comments,
