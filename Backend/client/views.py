@@ -5,7 +5,9 @@ from dashboard.models import Article, Comment
 from django.db.models import Q
 from django.http import HttpResponseRedirect, JsonResponse
 
-categories = ('Ressource', 'Enquête', 'Etude', 'Rapport', 'Intervention')
+categories = set(Article.objects.values_list('categories', flat=True))
+categories = sorted(categories)
+
 footer_articles = Article.objects.order_by('-views')[:2]
 recent_articles = Article.objects.order_by('-created_at')[:3]
 
