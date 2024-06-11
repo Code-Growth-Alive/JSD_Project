@@ -2,7 +2,7 @@
 
 {% load static %}
 
-{% block title %}Admin-Blog{% endblock %}
+{% block title %}Admin-Projets{% endblock %}
 
 {% block main %}
 {% if title == 'Articles' %}
@@ -10,15 +10,14 @@
     <div class="block-header">
         <div class="row clearfix">
             <div class="col-md-6 col-sm-12">
-                <h2>Publications</h2>
+                <h2>Projets</h2>
             </div>            
             <div class="col-md-6 col-sm-12 text-right">
                 <ul class="breadcrumb">
                     <li class="breadcrumb-item"><a href="{% url 'admin' %}"><i class="icon-home"></i></a></li>
-                    <li class="breadcrumb-item"><a href="{% url 'admin_blog' %}">Blog</a></li>
-                    <li class="breadcrumb-item active">Publications</li>
+                    <li class="breadcrumb-item"><a href="{% url 'admin_projets' %}">Projets</a></li>
                 </ul>
-                <a href="{% url 'create_article' %}" class="btn btn-sm btn-primary" title="">Nouvel article</a>
+                <a href="{% url 'create_projet' %}" class="btn btn-sm btn-primary" title="">Nouveau Projet</a>
             </div>
         </div>
     </div>
@@ -33,7 +32,7 @@
                             <img class="img-fluid" src="{{ first_image.url }}" alt="img" style="height: 200px; width: 100%; object-fit: cover;">
                         {% endwith %}
                     {% else %}
-                        <img class="img-fluid" src="{% static 'images/blog/blog-page-1.jpg' %}" alt="img" style="height: 200px; width: 100%; object-fit: cover;">
+                        <img class="img-fluid" src="{% static 'images/projet/projet-page-1.jpg' %}" alt="img" style="height: 200px; width: 100%; object-fit: cover;">
                     {% endif %}
                     <div class="body">                    
                         <div class="content">
@@ -156,7 +155,7 @@
             <div class="col-md-6 col-sm-12 text-right">
                 <ul class="breadcrumb">
                     <li class="breadcrumb-item"><a href="{% url 'admin' %}"><i class="icon-home"></i></a></li>
-                    <li class="breadcrumb-item"><a href="{% url 'admin_blog' %}">Blog</a></li>
+                    <li class="breadcrumb-item"><a href="{% url 'admin_projets' %}">projet</a></li>
                     <li class="breadcrumb-item active">{{ article.title|truncatechars:10 }} ...</li>
                 </ul>
                 <a href="{% url 'create_article' %}" class="btn btn-sm btn-primary" title="">Nouvel article</a>
@@ -173,7 +172,7 @@
                             <img class="img-fluid" src="{{ first_image.url }}" alt="img" style="height: 200px; width: 100%; object-fit: cover;">
                         {% endwith %}
                     {% else %}
-                        <img class="img-fluid" src="{% static 'images/blog/blog-page-1.jpg' %}" alt="img" style="height: 200px; width: 100%; object-fit: cover;">
+                        <img class="img-fluid" src="{% static 'images/projet/projet-page-1.jpg' %}" alt="img" style="height: 200px; width: 100%; object-fit: cover;">
                     {% endif %}
                     <div class="body">                    
                         <div class="content">
@@ -194,7 +193,7 @@
                                         <img class="img-fluid" src="{{ image.image.url }}" alt="img" style="height: 100px; width: 20%; object-fit: cover; border-radius:10px 10px 10px 10px;">
                                     {% endfor %}
                                 {% else %}
-                                    <img class="img-fluid" src="{% static 'images/blog/blog-page-1.jpg' %}" alt="img" style="height: 100px; width: 20%; object-fit: cover; border-radius: 10px;">
+                                    <img class="img-fluid" src="{% static 'images/projet/projet-page-1.jpg' %}" alt="img" style="height: 100px; width: 20%; object-fit: cover; border-radius: 10px;">
                                 {% endif %}
                             </div>
                             <hr>
