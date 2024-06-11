@@ -29,10 +29,12 @@
                     {% for article in articles %}
                     <div class="single-blog">
                         <div class="single-blog-img">
-                            {% if article.thumbnail %}
-                            <a href="{% url 'article' article.id %}"><img src="{{ article.thumbnail.url }}" alt="Blog Image"></a>
+                            {% if article.images.all %}
+                                {% with article.images.first.image as first_image %}
+                                <a href="{% url 'article' article.id %}"><img src="{{ first_image.url }}"></a>
+                                {% endwith %}
                             {% else %}
-                            <a href="{% url 'article' article.id %}"><img src="{% static 'images/blog-large-01.jpg' %}" alt="Blog Image"></a>
+                            <a href="{% url 'article' article.id %}"><img src="{% static 'images/causes-01.jpg' %}"></a>
                             {% endif %}
                         </div>
                         <div class="blog-content-box">
@@ -103,14 +105,14 @@
                                     {% for article in recent_articles %}
                                     <li>
                                         <span class="small-thumbnail">
-                                            {% if article.thumbnail %}
-                                            <a href="#"><img src="{{ article.thumbnail.url }}" alt="Image Name" /></a>
-                                            {% else %}
-                                            <a href="#"><img src="{% static 'images/footer-latest-news-one.jpg' %}" alt="Image Name" /></a>
+                                            {% if article.images.all %}
+                                                {% with article.images.first.image as first_image %}
+                                                    <img src="{{ first_image.url }} " style="height: 70px; width: 100%; object-fit: cover; border-radius:5px;">
+                                                {% endwith %}
                                             {% endif %}
                                         </span>
                                         <div class="content">
-                                            <a href="#" class="latest-news-title">{{ article.title }}</a>
+                                            <a href="{% url 'article' article.id %}" class="latest-news-title">{{ article.title }}</a>
                                             <br>
                                             <span class="post-date">{{ article.created_at }}</span>
                                         </div>
@@ -161,10 +163,12 @@
                 <div class="col-md-8 col-sm-6 col-xs-12">
                     <div class="single-blog-page">
                         <div class="single-blog-img">
-                            {% if article.thumbnail %}
-                            <a href="{% url 'article' article.id %}"><img src="{{ article.thumbnail.url }}" alt="Blog Image"></a>
+                            {% if article.images.all %}
+                                {% with article.images.first.image as first_image %}
+                                <a href="{% url 'article' article.id %}"><img src="{{ first_image.url }}" style="height: 400px; object-fit:cover;"></a>
+                                {% endwith %}
                             {% else %}
-                            <a href="{% url 'article' article.id %}"><img src="{% static 'images/blog-large-01.jpg' %}" alt="Blog Image"></a>
+                            <a href="{% url 'article' article.id %}"><img src="{% static 'images/causes-01.jpg' %}"></a>
                             {% endif %}
                         </div>
                         <div class="blog-content-box">
@@ -181,7 +185,17 @@
                             </div>
                         </div>
                         <div class="single-description">{{ article.content|safe }}</div>
+                        
                         <div class="tag-share">
+                            <div>
+                                {% if article.images.all %}
+                                    {% for image in article.images.all|slice:"1:" %}
+                                        <img class="img-fluid" src="{{ image.image.url }}" alt="img" style="height: 160px; width:30%; object-fit: cover; border-radius:10px;">
+                                    {% endfor %}
+                                {% else %}
+                                    <img class="img-fluid" src="{% static 'images/blog/blog-page-1.jpg' %}" alt="img" style="height: 100px; width: 20%; object-fit: cover; border-radius: 10px;">
+                                {% endif %}
+                            </div>
                             <div class="post-share">
                                 <i class="fa fa-share-alt" aria-hidden="true"></i>
                                 <span><a href="#" id="shareButton">Partager</a></span>
@@ -245,14 +259,14 @@
                                     {% for article in recent_articles %}
                                     <li>
                                         <span class="small-thumbnail">
-                                            {% if article.thumbnail %}
-                                            <a href="#"><img src="{{ article.thumbnail.url }}" alt="Image Name" /></a>
-                                            {% else %}
-                                            <a href="#"><img src="{% static 'images/footer-latest-news-one.jpg' %}" alt="Image Name" /></a>
+                                            {% if article.images.all %}
+                                                {% with article.images.first.image as first_image %}
+                                                    <img src="{{ first_image.url }} " style="height: 70px; width: 100%; object-fit: cover; border-radius:5px;">
+                                                {% endwith %}
                                             {% endif %}
                                         </span>
                                         <div class="content">
-                                            <a href="#" class="latest-news-title">{{ article.title }}</a>
+                                            <a href="{% url 'article' article.id %}" class="latest-news-title">{{ article.title }}</a>
                                             <br>
                                             <span class="post-date">{{ article.created_at }}</span>
                                         </div>

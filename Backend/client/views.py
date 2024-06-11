@@ -8,6 +8,8 @@ from django.http import HttpResponseRedirect, JsonResponse
 categories = set(Article.objects.values_list('categories', flat=True))
 categories = sorted(categories)
 
+
+
 footer_articles = Article.objects.order_by('-views')[:2]
 recent_articles = Article.objects.order_by('-created_at')[:3]
 
