@@ -1,7 +1,7 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
-from .models import Article, Comment, ArticleImage
-from .forms import ArticleForm
+from .models import Article, Comment, ArticleImage, Partenaire, Projet, ProjetImage
+from .forms import ArticleForm, ProjetForm
 from django.contrib.auth.decorators import login_required
 from django.db.models import Q
 from django.http import HttpResponseRedirect, JsonResponse
@@ -58,7 +58,6 @@ def edit_article(request, id):
         form = ArticleForm(instance=article)
     
     return render(request, 'admin/create_article.html', {'title': title, 'form': form, 'article': article})
-
 
 """def edit_article(request, id):
     title = 'Edit Article'
@@ -127,7 +126,6 @@ def create_article(request):
         form = ArticleForm()
     
     return render(request, 'admin/create_article.html', {'title': title, 'form': form, 'submitted': submitted})
-
 
 """def create_article(request):
     title = 'Create'
@@ -238,3 +236,78 @@ def search_articles(request):
     else:
         articles = ''
     return JsonResponse({'articles': articles})
+
+## starting with projets
+
+def admin_projets(request):
+    title = 'Projets'
+    projets = Projet.objects.all()
+    
+    paginator = Paginator(projets, 10)  
+    page = request.GET.get('page')
+    
+    try:
+        projets = paginator.page(page)
+    except PageNotAnInteger:
+        projets = paginator.page(1)
+    except EmptyPage:
+        projets = paginator.page(paginator.num_pages)
+
+    context = {
+        'projets': projets,
+        'title': title,
+    }
+
+    return render(request, 'admin/projets.html', context)
+
+def admin_projet(request, id):
+    title = 'Projet'
+    projet = Projet.objects.get(id=id)
+    
+    
+    context = {
+        'projet': projet,
+        'title': title,
+    }
+    return render(request, 'admin/projets.html', context)
+
+def delete_projet(request, id):
+    projet = get_object_or_404(Projet, id=id)
+
+    projet.delete()
+    
+    next_url = request.GET.get('next', None)
+    if next_url:
+        return HttpResponseRedirect(next_url)
+    else:
+        return redirect('admin_projets')
+    
+def create_projet(request):
+    title = 'Create_Projet'
+    submitted = False
+    
+    if request.method == 'POST':
+        form = ProjetForm(request.POST, request.FILES)
+        
+        if form.is_valid():
+            projet = form.save(commit=False)
+            projet.save()
+            
+            thumbnails = request.FILES.getlist('thumbnails')
+            for thumbnail in thumbnails:
+                ProjetImage.objects.create(projet=projet, image=thumbnail)
+            
+            submitted = True
+            next_url = request.GET.get('next', None)
+            if next_url:
+                return HttpResponseRedirect(next_url)
+            else:
+                return redirect('admin_projets')
+    
+    else:
+        form = ProjetForm()
+    
+    return render(request, 'admin/create_projet.html', {'title': title, 'form': form, 'submitted': submitted})
+
+def edit_projet(request):
+    pass
