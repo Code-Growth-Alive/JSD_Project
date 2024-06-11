@@ -1,6 +1,7 @@
 from django.db import models
 from django.db import models
 import re
+from django_summernote.admin import SummernoteModelAdmin
 from django.utils.translation import gettext_lazy as _
 
 
@@ -42,7 +43,8 @@ class Article(models.Model):
 
     class Meta:
         ordering = ('-created_at',)
-        
+    
+
         
 class Comment(models.Model):
     post = models.ForeignKey(Article, related_name='comments', on_delete=models.CASCADE)
@@ -55,3 +57,4 @@ class Comment(models.Model):
 
     class Meta:
         ordering = ('-created_at',)
+        

@@ -29,7 +29,8 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'user',
     'client',
-    'dashboard',    
+    'dashboard',
+    'django_summernote',
 ]
 
 MIDDLEWARE = [

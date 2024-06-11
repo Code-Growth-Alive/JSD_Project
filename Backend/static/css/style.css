@@ -323,7 +323,7 @@ a:focus {
     margin-bottom: 0;
 }
 /* Header Top event style */
-.header-top-right {}
+
 .header-top-right h5 {
     float: none;
     font-size: 16px;
@@ -465,9 +465,7 @@ body.down #menu-fixed.clone .donation a {
 .navbar-nav>li.dropdown.active>a span::before, .navbar-nav>li.dropdown.active>a span::after {
 	color: #fff;
 }
-.navbar-nav>li.dropdown:hover a span::after {
 
-}
 .navbar-nav>li.dropdown:hover>ul.dropdown-menu {
     top: 70px;
     left: 0;
@@ -525,9 +523,7 @@ body.down #menu-fixed.clone .donation a {
     border-color: #337ab7;
 }
 /* Multiple Menu style */
-.navbar-nav>li.dropdown>.dropdown-menu>li.dropdown>a  {
 
-}
 .navbar-nav>li.dropdown>.dropdown-menu li.dropdown>a span  {
 	display: block;
 }
@@ -642,9 +638,7 @@ body.down #menu-fixed.clone .donation a {
 	font-size: 14px;
     margin-right: 10px;
 }
-.chart-icon .cart-list li .cart-selected-product span.cart-select-quantity {
 
-}
 .chart-icon .cart-list li .cart-list-delate {
 	float: right;
 }
@@ -653,7 +647,7 @@ body.down #menu-fixed.clone .donation a {
     text-align: right;
     color: #3eb6ff;	
 }
-.cart-select-total {}
+
 .cart-select-total h3 {
     color: #000;
     font-weight: 400;
@@ -676,7 +670,7 @@ body.down #menu-fixed.clone .donation a {
 .cart-select-total a:hover{
 	background: #3eb6ff ;
 }
-.search-box-text {}
+
 #all-search {
     border: none;
     padding: 5px 18px;
@@ -832,10 +826,18 @@ body.down #header-style-two #menu-fixed.clone .mainmenu-icon {
     background: #000;
     opacity: .5;
 }
-.item img {
+/* .slider-section{
+    background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url(../images/slide-two-1.jpg);
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+    background-attachment: fixed;
+} */
+
+/* .item img {
     width: 100%;
     height: auto;
-}
+} */
 .slider-content {
     position: absolute;
     top: 50%;
@@ -2993,7 +2995,7 @@ Footer Section - Footer Bottom
 	display: block;
 	
 }
-.about-product {}
+
 .product-heading {
     margin-bottom: 14px;
 }
@@ -3227,7 +3229,6 @@ Footer Section - Footer Bottom
 22. Breadcrumb section
 ==================================*/
 .breadcrumb-section {
-    background: url(../../images/breadcumb.jpg);
     background-size: cover;
     background-repeat: no-repeat;
     background-position: top center;

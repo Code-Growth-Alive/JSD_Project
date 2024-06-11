@@ -35,7 +35,16 @@
     .carousel-control {
         opacity: .4;
     }
-    
+    /* .item{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+    .item img{
+        max-width: 100%;
+        height: auto;
+    } */
     
     
     
@@ -482,6 +491,9 @@
     .table-responsive {
         overflow-x: hidden;
     }
+    /* .slider-overlay{
+        min-height: 100vh;
+    } */
 }
 /*=========max-width: 767px==========*/
 
@@ -505,13 +517,15 @@
     }
     .logo-menu {
         position: absolute;
-        top: 0px;
+        top: 5px;
         left: 15px;
+        width: 60%;
         z-index: 1;
     }
     .navbar-header {
         position: absolute;
         right: 55px;
+        background-color: #3eb6ff;
     }
     .nav-menu {
         text-align: inherit;
@@ -533,7 +547,7 @@
         display: inherit;
     }  
     .navbar-collapse {
-        margin-top: 58px;
+        margin-top: 50px;
     } 
     .navbar-nav li ul {
         display: none;
@@ -616,7 +630,7 @@
     .navbar-collapse {
         margin-left: 0px;
         padding-left: 0;
-        max-height: 242px;
+        max-height: 272px;
     }
     .navbar-nav>li.dropdown a span {
         display: block;
@@ -793,7 +807,7 @@
     .recent-top-donators .donator-people {
         margin-left: auto;
         margin-right: auto;
--    }
+    }
     .post-tag {
         float: none;
         display: block;

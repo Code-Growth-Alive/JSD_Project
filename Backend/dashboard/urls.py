@@ -1,4 +1,4 @@
-from django.urls import path
+from django.urls import path, include
 from .views import admin_view, admin_blog_view, admin_articles_categories, edit_article, delete_article, create_article, admin_article, search_articles
 
 urlpatterns = [
