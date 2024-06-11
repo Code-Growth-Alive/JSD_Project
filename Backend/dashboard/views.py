@@ -337,3 +337,4 @@ def edit_projet(request, id):
         form = ProjetForm()
     
     return render(request, 'admin/create_projet.html', {'title': title, 'form': form, 'submitted': submitted})
+
