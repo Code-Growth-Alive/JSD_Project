@@ -309,5 +309,31 @@ def create_projet(request):
     
     return render(request, 'admin/create_projet.html', {'title': title, 'form': form, 'submitted': submitted})
 
-def edit_projet(request):
-    pass
+def edit_projet(request, id):
+    title = 'Create_Projet'
+    submitted = False
+    projet = get_object_or_404(Projet, pk=id)
+    
+    if request.method == 'POST':
+        form = ProjetForm(request.POST, request.FILES, instance=projet)
+        
+        if form.is_valid():
+            projet = form.save(commit=False)
+            projet.save()
+            
+            thumbnails = request.FILES.getlist('thumbnails')
+            for thumbnail in thumbnails:
+                ProjetImage.objects.filter(article=projet).delete()
+                for thumbnail in thumbnails:
+                    ProjetImage.objects.create(projet=projet, image=thumbnail)
+            submitted = True
+            next_url = request.GET.get('next', None)
+            if next_url:
+                return HttpResponseRedirect(next_url)
+            else:
+                return redirect('admin_projets')
+    
+    else:
+        form = ProjetForm()
+    
+    return render(request, 'admin/create_projet.html', {'title': title, 'form': form, 'submitted': submitted})

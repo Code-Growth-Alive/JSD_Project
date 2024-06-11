@@ -76,6 +76,7 @@ class Projet(models.Model):
     nom = models.CharField(max_length=256)
     description = models.TextField()
     bailleurs = models.ForeignKey(Partenaire, related_name='projets', on_delete=models.SET_NULL, null=True)
+    publication = models.ForeignKey(Article, related_name='projets', on_delete=models.SET_NULL, null=True)
     
     def __str__(self):
         return f'{self.nom} - {self.bailleurs}'

@@ -20,5 +20,5 @@ class ProjetForm(forms.ModelForm):
         widgets = {
             'description': SummernoteWidget(),
             'nom': forms.TextInput(attrs={'class': 'form-control'}),
-            'bailleurs': forms.MultiValueField(Partenaire)
+            'bailleurs': forms.MultiValueField(Partenaire.objects.all()),
         }
