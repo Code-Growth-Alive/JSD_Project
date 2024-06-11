@@ -6,7 +6,8 @@ from django.contrib.auth.decorators import login_required
 from django.db.models import Q
 from django.http import HttpResponseRedirect, JsonResponse
 
-categories = Article.objects.values_list('categories', flat=True).distinct()
+categories = set(Article.objects.values_list('categories', flat=True))
+categories = sorted(categories)
 
 # Create your views here.
 @login_required
