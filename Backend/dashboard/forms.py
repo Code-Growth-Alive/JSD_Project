@@ -16,10 +16,12 @@ class ArticleForm(forms.ModelForm):
 class ProjetForm(forms.ModelForm):
     class Meta:
         model = Projet
-        fields = ['nom', 'description', 'bailleurs', 'publication']
+        fields = ['nom', 'description', 'publication']
         widgets = {
             'description': SummernoteWidget(),
             'nom': forms.TextInput(attrs={'class': 'form-control'}),
-            'bailleurs': forms.MultiValueField(Partenaire.objects.all()),
-            'publicaations': Article.objects.filter(categories__in=['Rapport', 'Intervention'])
+            'publications': forms.ModelMultipleChoiceField(
+                queryset=Article.objects.filter(categories__in=['Rapport', 'Intervention']),
+                widget=forms.SelectMultiple(attrs={'class': 'form-control'})
+            )
         }
