@@ -190,10 +190,10 @@
                             <div>
                                 {% if article.images.all %}
                                     {% for image in article.images.all|slice:"1:" %}
-                                        <img class="img-fluid" src="{{ image.image.url }}" alt="img" style="height: 160px; width:30%; object-fit: cover; border-radius:10px;">
+                                        <img class=" picImg img-fluid" src="{{ image.image.url }}" alt="img" style="height: 160px; width:30%; object-fit: cover; border-radius:10px;">
                                     {% endfor %}
                                 {% else %}
-                                    <img class="img-fluid" src="{% static 'images/blog/blog-page-1.jpg' %}" alt="img" style="height: 100px; width: 20%; object-fit: cover; border-radius: 10px;">
+                                    <img class="img-fluid picImg" src="{% static 'images/blog/blog-page-1.jpg' %}" alt="img" style="height: 100px; width: 20%; object-fit: cover; border-radius: 10px;">
                                 {% endif %}
                             </div>
                             <div class="post-share">

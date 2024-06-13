@@ -222,9 +222,16 @@ a:focus {
     right: 20px;
     top: 8px;
 }
-.search-result-right button i {
-    
+
+.active_img {
+    position: fixed;
+    width: 80%;
+    height: 80%;
+    border-radius: 20px;
+    z-index: 1;
+    transform: scale(1.1);
 }
+
 .search-result-right .grid-icon {
     float: left;
 }
