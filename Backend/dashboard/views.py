@@ -346,7 +346,7 @@ def add_report(request):
     # Logique pour ajouter un rapport
     return HttpResponse("Ajouter un rapport")
 
-def delete_report(request, report_id):
+def delete_report(request, id):
     # Logique pour supprimer un rapport
     return HttpResponse("Supprimer le rapport")
 
@@ -354,9 +354,9 @@ def add_bailleur(request):
     # Logique pour ajouter un bailleur
     return HttpResponse("Ajouter le bailleur")
 
-def download_report(request, report_id):
+def download_report(request, id):
     # Logique pour télécharger un rapport
-    report = get_object_or_404(Article, id=report_id)
+    report = get_object_or_404(Article, id=id)
     filepath = report.file.path  # Assuming the report file is stored in a `file` field in `Article` model
     filename = os.path.basename(filepath)
     mime_type, _ = mimetypes.guess_type(filepath)

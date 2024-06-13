@@ -16,8 +16,8 @@ urlpatterns = [
     path('delete_projet/<int:id>/', delete_projet, name='delete_projet'),
     path('projets/', admin_projets, name='admin_projets'),
     path('add_report/', add_report, name='add_report'),
-    path('delete_report/<int:report_id>/', delete_report, name='delete_report'),
+    path('delete_report/<int:id>/', delete_report, name='delete_report'),
     path('add_bailleur/', add_bailleur, name='add_bailleur'),
-    path('download_report/<int:report_id>/', download_report, name='download_report'),
+    path('download_report/<int:id>/', download_report, name='download_report'),
     path('delete_bailleur/<int:bailleur_id>/', delete_bailleur, name='delete_bailleur'),
 ]
