@@ -1,7 +1,7 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 from django.urls import reverse
-from dashboard.models import Article, Comment
+from dashboard.models import Article, Comment, Projet, Partenaire, ArticleImage
 from django.db.models import Q
 from django.http import HttpResponseRedirect, JsonResponse
 
@@ -108,6 +108,53 @@ def search_articles(request):
     return JsonResponse({'articles': articles})
 
 def concerne(request):
-    return render(request, 'blog/concerne.html')
+    context = {
+        'categories': categories,
+    }
+    return render(request, 'blog/concerne.html', context)
 
+def about(request):
+    context = {
+        'categories': categories,
+    }
+    return render(request, 'blog/about.html', context)
 
+def contact(request):
+    return render(request, 'blog/contact.html')
+
+def privacy_policy(request):
+    return render(request, 'blog/privacy_policy.html')
+
+def error_404(request, exception):
+    return render(request, 'blog/404.html', status=404)
+
+def error_500(request):
+    return render(request, 'blog/500.html', status=500)
+
+def error_403(request, exception):
+    return render(request, 'blog/403.html', status=403)
+
+def projets(request):
+    title = 'Projets'
+    article_list = Projet.objects.all()
+    paginator = Paginator(article_list, 10)  # Show 10 articles per page.
+
+    page_number = request.GET.get('page')
+    articles = paginator.get_page(page_number)
+    
+    context = {
+        'projets': articles,
+        'title': title,
+        'categories': categories,
+    }
+    return render(request, 'blog/projets.html', context)
+
+def projet(request, id):
+    projet = Projet.objects.get(id=id)
+    bailleurs = Partenaire.objects.filter(projet=projet)
+    context = {
+        'projet': projet,
+        'bailleurs': bailleurs,
+        'categories': categories,
+    }
+    return render(request, 'blog/projets.html', context)

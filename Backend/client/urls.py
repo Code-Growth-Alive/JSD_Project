@@ -9,5 +9,9 @@ urlpatterns = [
     path('articles/category/<str:category>/', articles_categories, name='articles_categories'),
     path('maintenance/', maintenance, name='maintenance'),
     path('search', search_articles, name='search_articles'),
-    path('concerne/', concerne, name='concerne')
+    path('concerne/', concerne, name='concerne'),
+    path('contact/', contact, name='contact'),
+    path('about/', about, name='about'),
+    path('projet/<int:id>', projet, name='projet'),
+    path('projets/', projets, name='projets'),
 ]

@@ -15,7 +15,7 @@ __pycache__/
 *.egg-info/
 dist/
 build/
-
+db_sqlite3/
 env/
 
 

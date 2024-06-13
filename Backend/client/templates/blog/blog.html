@@ -31,10 +31,10 @@
                         <div class="single-blog-img">
                             {% if article.images.all %}
                                 {% with article.images.first.image as first_image %}
-                                <a href="{% url 'article' article.id %}"><img src="{{ first_image.url }}"></a>
+                                <a href="{% url 'article' article.id %}"><img src="{{ first_image.url }}" style="height: 500px; width: 100%; object-fit: cover;"></a>
                                 {% endwith %}
                             {% else %}
-                            <a href="{% url 'article' article.id %}"><img src="{% static 'images/causes-01.jpg' %}"></a>
+                            <a href="{% url 'article' article.id %}"><img src="{% static 'images/causes-01.jpg' %}" style="height: 500px; width: 100%; object-fit: cover;"></a>
                             {% endif %}
                         </div>
                         <div class="blog-content-box">
@@ -165,7 +165,7 @@
                         <div class="single-blog-img">
                             {% if article.images.all %}
                                 {% with article.images.first.image as first_image %}
-                                <a href="{% url 'article' article.id %}"><img src="{{ first_image.url }}" style="height: 400px; object-fit:cover;"></a>
+                                <a href="{% url 'article' article.id %}"><img src="{{ first_image.url }}" style="height: 400px; width: 100%; object-fit: cover;"></a>
                                 {% endwith %}
                             {% else %}
                             <a href="{% url 'article' article.id %}"><img src="{% static 'images/causes-01.jpg' %}"></a>
