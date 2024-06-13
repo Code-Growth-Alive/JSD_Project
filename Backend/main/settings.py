@@ -12,9 +12,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-1bmt-@@d)uf=0i=dho_5sq8oaw1$32ah31k)vltso6ni$1ounl'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
-ALLOWED_HOSTS = ['*']
+ALLOWED_HOSTS = ['https://jsdgrandslacs.org', 'jsdgrandslacs.org', '127.0.0.1']
 
 
 # Application definition
@@ -112,7 +112,7 @@ STATIC_URL = 'static/'
 
 
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
-MEDIA_URL = '/media/'
+MEDIA_URL = 'media/'
 
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
