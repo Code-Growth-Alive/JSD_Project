@@ -266,11 +266,13 @@ def admin_projets(request):
 def admin_projet(request, id):
     title = 'Projet'
     projet = Projet.objects.get(id=id)
+    bailleurs = projet.bailleurs
     
     
     context = {
         'projet': projet,
         'title': title,
+        'bailleurs':bailleurs,
     }
     return render(request, 'admin/projets.html', context)
 
@@ -341,7 +343,6 @@ def edit_projet(request, id):
     
     return render(request, 'admin/create.html', {'title': title, 'form': form, 'submitted': submitted})
 
-
 def add_report(request, id):
     
     
@@ -381,3 +382,5 @@ def delete_bailleur(request, bailleur_id):
     bailleur = get_object_or_404(Partenaire, id=bailleur_id)
     bailleur.delete()
     return redirect('home')
+
+

@@ -2,7 +2,7 @@
 
 {% load static %}
 
-{% block title %}Home{% endblock %}
+{% block title %}Blog{% endblock %}
 
 {% block content %}
 
@@ -13,7 +13,7 @@
             <div class="breadcrumb-area">
                 <h2 class="breadcrumb-title">Publications</h2>
                 <ul class="breadcrumb-ul">
-                  <li><a href="{% url 'home' %}">Home</a></li>
+                  <li><a href="{% url 'home' %}">Acceuil</a></li>
                   <li class="active-breadcrumb">Publications</li>
                 </ul>
             </div>
@@ -179,7 +179,7 @@
                             <div class="blog-content">
                                 <h4><a href="{% url 'article' article.id %}">{{ article.title }}</a></h4>
                                 <div class="meta-post">
-                                    <span><a href="#">{{ article.get_comment_count }} Commentaires</a></span>
+                                    <span>{{ article.get_comment_count }} Commentaires</span>
                                     <span>{{ article.likes }} Likes</span>
                                 </div>
                             </div>
@@ -197,6 +197,8 @@
                                 {% endif %}
                             </div>
                             <div class="post-share">
+                                <i class="fa fa-heart" aria-hidden="true"></i>
+                                <span><a href="{% url 'like_article' article.id %}">J'aime</a></span>
                                 <i class="fa fa-share-alt" aria-hidden="true"></i>
                                 <span><a href="#" id="shareButton">Partager</a></span>
                             </div>
@@ -234,6 +236,7 @@
                                     <button type="submit" class="button">Envoyer</button>
                                 </form>
                             </div>
+
                         </div> 
                     </div>                         
                 </div>

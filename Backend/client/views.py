@@ -109,3 +109,5 @@ def search_articles(request):
 
 def concerne(request):
     return render(request, 'blog/concerne.html')
+
+
