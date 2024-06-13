@@ -141,9 +141,8 @@
                                 {% endif %}
                             </div>
                             <hr>
-                            <a class="btn btn-primary icon-eye mx-2" href="{% url 'admin_projet' projet.id %}"></a>
                             <a class="btn btn-warning icon-note mx-1" href="{% url 'edit_projet' projet.id %}"></a>
-                            <a class="btn btn-danger icon-trash mx-1 js-sweetalert" data-type="cancel" data-id="{{ projet.id }}"></a>
+                            <a class="btn btn-danger icon-trash mx-1" href="{% url 'delete_projet' projet.id %}"></a>
                         </div>
                     </div>                        
                 </div>
@@ -187,9 +186,9 @@
                     </div>
                     <div class="body widget">
                         <div class="list-group">
-                            <a href="{% url 'add_report' %}" class="list-group-item list-group-item-action btn btn-primary">Ajouter un rapport</a>
-                            <a href="{% url 'delete_report' projet.id %}" class="list-group-item list-group-item-action btn btn-danger">Supprimer le rapport</a>
-                            <a href="{% url 'add_bailleur' %}" class="list-group-item list-group-item-action btn btn-success">Ajouter un bailleur</a>
+                            <a href="{% url 'maintenance' %}" class="list-group-item list-group-item-action btn btn-primary">Ajouter un rapport</a>
+                            <a href="{% url 'maintenance' %}" class="list-group-item list-group-item-action btn btn-danger">Supprimer le rapport</a>
+                            <a href="{% url 'maintenance' %}" class="list-group-item list-group-item-action btn btn-success">Ajouter un bailleur</a>
                         </div>
                     </div>
                 </div>

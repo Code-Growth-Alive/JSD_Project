@@ -134,6 +134,35 @@
             $(".click2edit").summernote("destroy");
         };
       </script>
+
+      <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.js-sweetalert').forEach(function(element) {
+                element.addEventListener('click', function(event) {
+                    event.preventDefault();  // Prevent the default action
+        
+                    const projectId = this.getAttribute('data-id');
+                    const deleteUrl = `{% url 'delete_projet' 0 %}`.replace('0', projectId);
+        
+                    Swal.fire({
+                        title: 'Êtes-vous sûr?',
+                        text: "Vous ne pourrez pas revenir en arrière!",
+                        icon: 'warning',
+                        showCancelButton: true,
+                        confirmButtonColor: '#3085d6',
+                        cancelButtonColor: '#d33',
+                        confirmButtonText: 'Oui, supprimez-le!',
+                        cancelButtonText: 'Annuler'
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            window.location.href = deleteUrl;
+                        }
+                    });
+                });
+            });
+        });
+      </script>
+        
       
     </body>
 </html>

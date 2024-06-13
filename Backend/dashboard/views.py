@@ -7,7 +7,7 @@ from .models import Article, Comment, ArticleImage, Partenaire, Projet, ProjetIm
 from .forms import ArticleForm, ProjetForm
 from django.contrib.auth.decorators import login_required
 from django.db.models import Q
-from django.http import HttpResponseRedirect, JsonResponse, HttpResponse
+from django.http import HttpResponseRedirect, JsonResponse, HttpResponse, Http404
 
 categories = set(Article.objects.values_list('categories', flat=True))
 categories = sorted(categories)
@@ -363,7 +363,7 @@ def add_bailleur(request):
             form.save()
             return redirect('home')
     else:
-        form = PartenaireForm()
+        form = 'PartenaireForm()'
     return render(request, 'add_bailleur.html', {'form': form})
 
 def download_report(request, id):
