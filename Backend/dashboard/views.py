@@ -342,22 +342,35 @@ def edit_projet(request, id):
     return render(request, 'admin/create.html', {'title': title, 'form': form, 'submitted': submitted})
 
 
-def add_report(request):
-    # Logique pour ajouter un rapport
-    return HttpResponse("Ajouter un rapport")
+def add_report(request, id):
+    
+    
+    next_url = request.GET.get('next', None)
+    if next_url:
+        return HttpResponseRedirect(next_url)
+    else:
+        return redirect('admin_projets')
 
 def delete_report(request, id):
-    # Logique pour supprimer un rapport
-    return HttpResponse("Supprimer le rapport")
+    report = get_object_or_404(Article, id=id)
+    report.delete()
+    return redirect('home')
 
 def add_bailleur(request):
-    # Logique pour ajouter un bailleur
-    return HttpResponse("Ajouter le bailleur")
+    if request.method == 'POST':
+        form = 'PartenaireForm(request.POST, request.FILES)'
+        if form.is_valid():
+            form.save()
+            return redirect('home')
+    else:
+        form = PartenaireForm()
+    return render(request, 'add_bailleur.html', {'form': form})
 
 def download_report(request, id):
-    # Logique pour télécharger un rapport
     report = get_object_or_404(Article, id=id)
-    filepath = report.file.path  # Assuming the report file is stored in a `file` field in `Article` model
+    if not report.document:
+        raise Http404("Document not found")
+    filepath = report.document.path
     filename = os.path.basename(filepath)
     mime_type, _ = mimetypes.guess_type(filepath)
     response = HttpResponse(open(filepath, 'rb'), content_type=mime_type)
@@ -365,7 +378,6 @@ def download_report(request, id):
     return response
 
 def delete_bailleur(request, bailleur_id):
-    # Logique pour supprimer un bailleur
     bailleur = get_object_or_404(Partenaire, id=bailleur_id)
     bailleur.delete()
-    return HttpResponse("Supprimer un bailleur")
+    return redirect('home')

@@ -143,7 +143,7 @@
                             <hr>
                             <a class="btn btn-primary icon-eye mx-2" href="{% url 'admin_projet' projet.id %}"></a>
                             <a class="btn btn-warning icon-note mx-1" href="{% url 'edit_projet' projet.id %}"></a>
-                            <a class="btn btn-danger icon-trash mx-1" href="{% url 'delete_projet' projet.id %}"></a>
+                            <a class="btn btn-danger icon-trash mx-1 js-sweetalert" data-type="cancel" data-id="{{ projet.id }}"></a>
                         </div>
                     </div>                        
                 </div>

@@ -75,7 +75,7 @@ class Projet(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     nom = models.CharField(max_length=256)
     description = models.TextField()
-    bailleurs = models.ForeignKey(Partenaire, related_name='projets', on_delete=models.SET_NULL, null=True, blank=True)
+    bailleurs = models.ForeignKey(Partenaire, related_name='projet', on_delete=models.SET_NULL, null=True, blank=True)
     publication = models.OneToOneField(Article, related_name='projet', on_delete=models.SET_NULL, null=True, blank=True)
     
     def __str__(self):
@@ -83,6 +83,10 @@ class Projet(models.Model):
     
     def get_absolute_url(self):
         return f"/{string_to_slug(self.nom)}/"
+    
+    def add_publication(self, id):
+        pub = Article.objects.get(id=id)
+        self.publication = pub
     
     class Meta:
         ordering = ('nom',)
