@@ -27,7 +27,7 @@
             <div class="col-lg-8 col-md-12 left-box">
                 <div class=""  id="article-list"></div>
                 {% for article in articles %}
-                    <div class="card single_post2">
+                <div class="card single_post2">
                     {% if article.images.all %}
                         {% with article.images.first.image as first_image %}
                             <img class="img-fluid" src="{{ first_image.url }}" alt="img" style="height: 200px; width: 100%; object-fit: cover;">

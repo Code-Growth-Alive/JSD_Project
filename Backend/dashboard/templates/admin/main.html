@@ -31,9 +31,9 @@
                 </a>
               </li>
               <li>
-                <a class='#' href="{% url 'admin_projets' %}">
+                <a class='#' href="{% url 'create_article' %}">
                   <i class="icon-globe"></i>
-                  <span>Projets</span>
+                  <span>Nouvel Article</span>
                 </a>
               </li>
             </ul>
@@ -86,10 +86,10 @@
             <a href="{% url 'admin' %}"><i class="icon-home"></i><span>Dashboard</span></a>
           </li>
           <li class="">
-            <a href="{% url 'admin_projets' %}"><i class="icon-rocket"></i><span>Projets</span></a>
+            <a href="{% url 'admin_blog' %}"><i class="icon-globe"></i><span>Publications</span></a>
           </li>
           <li class="">
-            <a href="{% url 'admin_blog' %}"><i class="icon-globe"></i><span>Publications</span></a>
+            <a href="{% url 'admin_projets' %}"><i class="icon-rocket"></i><span>Projets</span></a>
           </li>
           {% for cat in categories %}
           <li class="">

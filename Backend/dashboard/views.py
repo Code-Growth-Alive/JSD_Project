@@ -283,7 +283,7 @@ def delete_projet(request, id):
         return redirect('admin_projets')
     
 def create_projet(request):
-    title = 'Projet'
+    title = 'Create'
     submitted = False
     
     if request.method == 'POST':
@@ -310,7 +310,7 @@ def create_projet(request):
     return render(request, 'admin/create.html', {'title': title, 'form': form, 'submitted': submitted})
 
 def edit_projet(request, id):
-    title = 'Projet'
+    title = 'Edit'
     submitted = False
     projet = get_object_or_404(Projet, pk=id)
     

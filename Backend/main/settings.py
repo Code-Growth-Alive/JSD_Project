@@ -25,7 +25,6 @@ INSTALLED_APPS = [
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
-    'livesync',
     'django.contrib.staticfiles',
     'user',
     'client',
@@ -43,9 +42,6 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
-MIDDLEWARE_CLASSES = [
-    'livesync.core.middleware.DjangoLiveSyncMiddleware',
-]
 
 ROOT_URLCONF = 'main.urls'
 
@@ -156,6 +152,10 @@ SUMMERNOTE_CONFIG = {
             ['para', ['ul', 'ol', 'paragraph']],
             ['table', ['table']],
             ['view', ['fullscreen', 'codeview', 'help']],
+        ],
+        
+        'styleTags': [
+            'p', 'blockquote', 'pre', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6'
         ],
 
         # Or, explicitly set language/locale for editor
