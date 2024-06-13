@@ -1,10 +1,13 @@
+import os
+import mimetypes
+
 from django.shortcuts import render, redirect, get_object_or_404
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 from .models import Article, Comment, ArticleImage, Partenaire, Projet, ProjetImage
 from .forms import ArticleForm, ProjetForm
 from django.contrib.auth.decorators import login_required
 from django.db.models import Q
-from django.http import HttpResponseRedirect, JsonResponse
+from django.http import HttpResponseRedirect, JsonResponse, HttpResponse
 
 categories = set(Article.objects.values_list('categories', flat=True))
 categories = sorted(categories)
@@ -338,3 +341,31 @@ def edit_projet(request, id):
     
     return render(request, 'admin/create.html', {'title': title, 'form': form, 'submitted': submitted})
 
+
+def add_report(request):
+    # Logique pour ajouter un rapport
+    return HttpResponse("Ajouter un rapport")
+
+def delete_report(request, report_id):
+    # Logique pour supprimer un rapport
+    return HttpResponse("Supprimer le rapport")
+
+def add_bailleur(request):
+    # Logique pour ajouter un bailleur
+    return HttpResponse("Ajouter le bailleur")
+
+def download_report(request, report_id):
+    # Logique pour télécharger un rapport
+    report = get_object_or_404(Article, id=report_id)
+    filepath = report.file.path  # Assuming the report file is stored in a `file` field in `Article` model
+    filename = os.path.basename(filepath)
+    mime_type, _ = mimetypes.guess_type(filepath)
+    response = HttpResponse(open(filepath, 'rb'), content_type=mime_type)
+    response['Content-Disposition'] = f"attachment; filename={filename}"
+    return response
+
+def delete_bailleur(request, bailleur_id):
+    # Logique pour supprimer un bailleur
+    bailleur = get_object_or_404(Partenaire, id=bailleur_id)
+    bailleur.delete()
+    return HttpResponse("Supprimer un bailleur")
