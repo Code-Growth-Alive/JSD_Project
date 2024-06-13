@@ -75,8 +75,8 @@ class Projet(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     nom = models.CharField(max_length=256)
     description = models.TextField()
-    bailleurs = models.ForeignKey(Partenaire, related_name='projets', on_delete=models.SET_NULL, null=True)
-    publication = models.ForeignKey(Article, related_name='projets', on_delete=models.SET_NULL, null=True)
+    bailleurs = models.ForeignKey(Partenaire, related_name='projets', on_delete=models.SET_NULL, null=True, blank=True)
+    publication = models.OneToOneField(Article, related_name='projet', on_delete=models.SET_NULL, null=True, blank=True)
     
     def __str__(self):
         return f'{self.nom} - {self.bailleurs}'

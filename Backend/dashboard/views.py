@@ -312,7 +312,7 @@ def create_projet(request):
 def edit_projet(request, id):
     title = 'Edit'
     submitted = False
-    projet = get_object_or_404(Projet, pk=id)
+    projet = get_object_or_404(Projet, id=id)
     
     if request.method == 'POST':
         form = ProjetForm(request.POST, request.FILES, instance=projet)
@@ -334,7 +334,7 @@ def edit_projet(request, id):
                 return redirect('admin_projets')
     
     else:
-        form = ProjetForm()
+        form = ProjetForm(instance=projet)
     
     return render(request, 'admin/create.html', {'title': title, 'form': form, 'submitted': submitted})
 

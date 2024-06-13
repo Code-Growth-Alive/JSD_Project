@@ -192,6 +192,8 @@
                                 {% if article.images.all %}
                                     {% for image in article.images.all|slice:"1:" %}
                                         <img class="img-fluid" src="{{ image.image.url }}" alt="img" style="height: 100px; width: 20%; object-fit: cover; border-radius:10px 10px 10px 10px;">
+                                    {% empty %}
+                                        <p>Il n'y pas d'autres images.</p>
                                     {% endfor %}
                                 {% else %}
                                     <img class="img-fluid" src="{% static 'images/blog/blog-page-1.jpg' %}" alt="img" style="height: 100px; width: 20%; object-fit: cover; border-radius: 10px;">

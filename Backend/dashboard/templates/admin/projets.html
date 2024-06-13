@@ -23,7 +23,7 @@
     </div>
     <div class="container-fluid">
         <div class="row clearfix">
-            <div class="col-lg-8 col-md-12 left-box">
+            <div class="col-lg-12 col-md-12 left-box">
                 <div class=""  id="projet-list"></div>
                 {% for projet in projets %}
                 <div class="card single_post2">
@@ -87,55 +87,6 @@
                     {% endif %}
                 </ul>               
             </div>
-
-            <div class="col-lg-4 col-md-12 right-box">
-                <div class="card">
-                    <div class="body search">
-                        <div class="input-group m-b-0">
-                            <div class="input-group-prepend">
-                                <span class="input-group-text"><i class="icon-magnifier"></i></span>
-                            </div>
-                            <input type="text" class="form-control" placeholder="Search..." id="search">                                    
-                        </div>
-                    </div>
-                </div>
-                <div class="card">
-                    <div class="header">
-                        <h2>Catégories Disponibles</h2>
-                    </div>
-                    <div class="body widget">
-                        <ul class="list-unstyled categories-clouds m-b-0">
-                            {% for cat in categories %}
-                            <li><a href="">{{ cat }}</a></li>
-                            {% endfor %}
-                        </ul>
-                    </div>
-                </div>
-                <div class="card">
-                    <div class="header">
-                        <h2>Projets les plus aimés</h2>                        
-                    </div>
-                    <div class="body widget popular-post">
-                        {% for art in popular_projets %}
-                        <a href="{% url 'admin_projet' art.id %}" class="card mb-3">
-                            <div class="card-body d-flex flex-row">
-                              <div class="col-md-4">
-                                {% if art.images.all %}
-                                    {% with art.images.first.image as first_image %}
-                                        <img src="{{ first_image.url }}" alt="projet Image" class="img-fluid rounded">
-                                    {% endwith %}
-                                {% endif %}
-                              </div>
-                              <div class="col-md-8">
-                                <h6 class="card-title">{{ art.nom|truncatechars:15 }}</h6>
-                                <p class="card-text text-muted">{{ art.created_at.date }}</p>
-                              </div>
-                            </div>
-                        </a>
-                        {% endfor %}
-                    </div>
-                </div>
-            </div>
         </div>
 
     </div>
@@ -170,22 +121,20 @@
                         <img class="img-fluid" src="{% static 'images/projets/projets-page-1.jpg' %}" alt="img" style="height: 200px; width: 100%; object-fit: cover;">
                     {% endif %}
                     <div class="body">                    
-                        <div class="content">
-                            <div class="actions_sidebar">
-                                <a href=""><i class="icon-share"></i></a>
-                                <a><i class="icon-heart"></i> <span>{{ projet.likes }}</span></a>
-                                <a><i class="icon-bubble"></i> <span>{{ projet.get_comment_count }}</span></a>
-                            </div>
+                        <div class="content" style="padding: 0 !important;">
                             <h4 class="title">{{ projet.nom }}</h4>
                             <p class="date">
                                 <small>{{ projet.created_at.date }}</small>
                             </p>
                             <p class="text">{{ projet.description|safe }}</p>
+                            <p><a href="">Télécharger le rapport</a></p>
                             <hr>
                             <div>
                                 {% if projet.images.all %}
                                     {% for image in projet.images.all|slice:"1:" %}
                                         <img class="img-fluid" src="{{ image.image.url }}" alt="img" style="height: 100px; width: 20%; object-fit: cover; border-radius:10px 10px 10px 10px;">
+                                    {% empty %}
+                                    <p>Il n'y pas d'autres images</p>
                                     {% endfor %}
                                 {% else %}
                                     <img class="img-fluid" src="{% static 'images/projets/projets-page-1.jpg' %}" alt="img" style="height: 100px; width: 20%; object-fit: cover; border-radius: 10px;">
@@ -200,23 +149,22 @@
                 </div>
                 <div class="card">
                     <div class="header">
-                        <h2>Commentaires</h2>
+                        <h2>Bailleurs</h2>
                     </div>
                     <div class="body">
                         <ul class="comment-reply list-unstyled">
-                            {% for com in comments %}
+                            {% for com in bailleurs %}
                             <li class="list-item d-flex flex-row mb-3">
                                 <div class="icon-box align-self-center mr-3">
-                                  <i class="icon-paper-plane text-primary"></i>
+                                  {{ com.logo }}
                                 </div>
                                 <div class="text-box flex-grow-1">
                                   <h5 class="m-b-0">{{ com.name }}</h5>
                                   <p class="text-muted">{{ com.description }}</p>
-                                  <ul class="list-inline mb-0">
-                                    <li class="list-inline-item"><a href="javascript:void(0);">{{ com.created_at }}</a></li>
-                                  </ul>
                                 </div>
                             </li>
+                            {% empty %}
+                            Pas de bailleurs assignés à ce projet !
                             {% endfor %}
                         </ul>                                        
                     </div>
@@ -235,38 +183,15 @@
                 </div>
                 <div class="card">
                     <div class="header">
-                        <h2>Catégories Disponibles</h2>
+                        <h2>Actions Disponibles</h2>
                     </div>
                     <div class="body widget">
-                        <ul class="list-unstyled categories-clouds m-b-0">
-                            {% for cat in categories %}
-                            <li><a href="">{{ cat }}</a></li>
-                            {% endfor %}
-                        </ul>
-                    </div>
-                </div>
-                <div class="card">
-                    <div class="header">
-                        <h2>Projets les plus aimés</h2>                        
-                    </div>
-                    <div class="body widget popular-post">
-                        {% for art in popular_projets %}
-                        <a href="{% url 'admin_projet' art.id %}" class="card mb-3">
-                            <div class="card-body d-flex flex-row">
-                              <div class="col-md-4">
-                                {% if art.images.all %}
-                                    {% with art.images.first.image as first_image %}
-                                        <img src="{{ first_image.url }}" alt="projet Image" class="img-fluid rounded">
-                                    {% endwith %}
-                                {% endif %}
-                              </div>
-                              <div class="col-md-8">
-                                <h6 class="card-title">{{ art.nom|truncatechars:15 }}</h6>
-                                <p class="card-text text-muted">{{ art.created_at.date }}</p>
-                              </div>
-                            </div>
-                        </a>
-                        {% endfor %}
+                        <div class="list-group">
+                            <a href="" class="list-group-item list-group-item-action btn btn-primary">Ajouter un rapport</a>
+                            <a href="" class="list-group-item list-group-item-action btn btn-danger">Supprimer le rapport</a>
+                            <a href="" class="list-group-item list-group-item-action btn btn-success">Ajouter un bailleur</a>
+                            <a href="" class="list-group-item list-group-item-action btn btn-warning">Supprimer un bailleur</a>
+                        </div>
                     </div>
                 </div>
             </div>
