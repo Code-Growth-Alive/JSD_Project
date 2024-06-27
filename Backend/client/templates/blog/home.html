@@ -181,10 +181,10 @@
                         <div class="causes-img">
                             {% if art.images.all %}
                                 {% with art.images.first.image as first_image %}
-                                <a href="{% url 'article' art.id %}"><img src="{{ first_image.url }}"></a>
+                                <a href="{% url 'article' art.id %}"><img src="{{ first_image.url }}" style="width: 100%; height: 200px; object-fit: cover;"></a>
                                 {% endwith %}
                             {% else %}
-                            <a href="{% url 'article' art.id %}"><img src="{% static 'images/causes-01.jpg' %}"></a>
+                                <a href="{% url 'article' art.id %}"><img src="{% static 'images/causes-01.jpg' %}" style="width: 100%; height: 200px; object-fit: cover;"></a>
                             {% endif %}
                         </div>
                         <div class="causes-content">
@@ -197,7 +197,7 @@
                             <a href="{% url 'article' art.id %}" class="btn-two">Lire la suite</a> 
                         </div>
                     </div>
-                </div>
+                </div>                
                 {% empty %}
                 <p>Aucune publication n'est disponible pour le moment.</p>
                 {% endfor %}

@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Article, Comment
+from .models import Article, Comment, ArticleImage, Partenaire, Projet, ProjetImage
 from django_summernote.admin import SummernoteModelAdmin
 
 class PostAdmin(SummernoteModelAdmin):
@@ -14,3 +14,11 @@ admin.site.site_title = "HCM Admin Portal"
 admin.site.index_title = "Welcome to HCM Admin Portal"
 
 admin.site.register(Comment)
+
+admin.site.register(ArticleImage)
+
+admin.site.register(Partenaire)
+
+admin.site.register(Projet)
+
+admin.site.register(ProjetImage)

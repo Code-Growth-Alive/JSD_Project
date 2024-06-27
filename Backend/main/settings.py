@@ -12,9 +12,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-1bmt-@@d)uf=0i=dho_5sq8oaw1$32ah31k)vltso6ni$1ounl'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
+DEBUG = True
 
-ALLOWED_HOSTS = ['https://jsdgrandslacs.org', 'jsdgrandslacs.org', '127.0.0.1']
+ALLOWED_HOSTS = ['*']
 
 
 # Application definition
@@ -107,7 +107,6 @@ USE_TZ = True
 
 
 STATICFILES_DIRS = [os.path.join(BASE_DIR, "static/"),]
-STATIC_ROOT = os.path.join(BASE_DIR,'staticfiles')
 STATIC_URL = 'static/'
 
 
