@@ -1,8 +1,8 @@
-from django.shortcuts import render
-from django.http import JsonResponse
+from django.shortcuts import render, redirect, get_object_or_404
 from django.core.files.storage import FileSystemStorage
 from django.core.mail import send_mail
 from .models import JobOffer, JobSubmission
+from .forms import JobOfferForm, JobSubmissionForm
 
 def job_offers(request):
     offers = JobOffer.objects.all()
@@ -44,18 +44,18 @@ def job_offer_create(request):
         form = JobOfferForm(request.POST, request.FILES)
         if form.is_valid():
             form.save()
-            return redirect('job_offer_list')  # Redirect to a list view or any other page
+            return redirect('job_offer_list')  
     else:
         form = JobOfferForm()
     return render(request, 'job_offer_form.html', {'form': form})
 
-def job_offer_update(request, pk):
-    job_offer = get_object_or_404(JobOffer, pk=pk)
+def job_offer_update(request, id):
+    job_offer = get_object_or_404(JobOffer, id=id)
     if request.method == 'POST':
         form = JobOfferForm(request.POST, request.FILES, instance=job_offer)
         if form.is_valid():
             form.save()
-            return redirect('job_offer_detail', pk=job_offer.pk)  # Redirect to a detail view or any other page
+            return redirect('job_offer_detail', id=job_offer.id)  
     else:
         form = JobOfferForm(instance=job_offer)
     return render(request, 'job_offer_form.html', {'form': form})
@@ -65,18 +65,17 @@ def job_submission_create(request):
         form = JobSubmissionForm(request.POST, request.FILES)
         if form.is_valid():
             form.save()
-            return redirect('job_submission_list')  # Redirect to a list view or any other page
-    else:
+            return redirect('job_submission_list')  
         form = JobSubmissionForm()
     return render(request, 'job_submission_form.html', {'form': form})
 
-def job_submission_update(request, pk):
-    job_submission = get_object_or_404(JobSubmission, pk=pk)
+def job_submission_update(request, id):
+    job_submission = get_object_or_404(JobSubmission, id=id)
     if request.method == 'POST':
         form = JobSubmissionForm(request.POST, request.FILES, instance=job_submission)
         if form.is_valid():
             form.save()
-            return redirect('job_submission_detail', pk=job_submission.pk)  # Redirect to a detail view or any other page
+            return redirect('job_submission_detail', id=job_submission.id)  
     else:
         form = JobSubmissionForm(instance=job_submission)
     return render(request, 'job_submission_form.html', {'form': form})
