@@ -12,6 +12,7 @@ urlpatterns = [
     path('', home, name='home'),
     path('admin/', include('dashboard.urls')),
     path('summernote/', include('django_summernote.urls')),
+    path('recrutement/', include('recrutement.urls')),
 ]
 
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
