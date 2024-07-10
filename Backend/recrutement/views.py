@@ -18,6 +18,7 @@ def job_submission_offer(request, id):
     offer = JobOffer.objects.get(id=id)
     submissions = JobSubmission.objects.filter(jobOffer=offer)
     title = f'Candidatures'
+    return render(request, 'recrutement/job_submission.html', {'submissions': submissions, 'title': title})
 
 def job_submission(request, id):
     submission = JobSubmission.objects.get(id=id)
@@ -31,6 +32,10 @@ def accepter_candidature(request, id):
     title = f'Candidature'
     return render(request, 'recrutement/job_submission.html', {'submission': submission, 'title': title})
 
+def refuser_candidature(request, id):
+    submission = JobSubmission.objects.get(id=id)
+    submission.status = 'Refusé'
+    submission.save()
+    title = f'Candidature'
+    return render(request, 'recrutement/job_submission.html', {'submission': submission, 'title': title})
 
-    
-    
