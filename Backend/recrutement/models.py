@@ -14,7 +14,7 @@ class JobOffer(models.Model):
     def __str__(self):
         return f'{self.poste} - {self.code}'
     
-class Submission(models.Model):
+class JobSubmission(models.Model):
     jobOffer = models.ForeignKey(JobOffer, on_delete=models.CASCADE)
     date = models.DateField(auto_now_add=True)
     nom = models.CharField(max_length=100)
