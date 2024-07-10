@@ -29,6 +29,9 @@ INSTALLED_APPS = [
     'user',
     'client',
     'dashboard',
+    'donation',
+    'recrutement',
+    'volontaire',
     'django_summernote',
 ]
 

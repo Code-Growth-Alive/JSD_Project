@@ -1,0 +1,29 @@
+from django.db import models
+
+j = [{"question": "", "reponse": "", "type": "", "choices": []}]
+
+class JobOffer(models.Model):
+    code = models.CharField(max_length=50, unique=True)
+    dateEmission = models.DateField(auto_now_add=True)
+    poste = models.CharField(max_length=100)
+    description = models.TextField()
+    criteres = models.TextField()
+    document = models.FileField(upload_to='job_documents/', max_length=255, type='application/pdf')
+    questions = models.JSONField(default=j)
+    
+    def __str__(self):
+        return f'{self.poste} - {self.code}'
+    
+class Submission(models.Model):
+    jobOffer = models.ForeignKey(JobOffer, on_delete=models.CASCADE)
+    date = models.DateField(auto_now_add=True)
+    nom = models.CharField(max_length=100)
+    prenom = models.CharField(max_length=100)
+    email = models.EmailField()
+    phone = models.CharField(max_length=20)
+    cv = models.FileField(upload_to='job_submissions/', max_length=255)
+    answer = models.JSONField(default=j)
+    
+    def __str__(self):
+        return f'{self.nom} {self.prenom} - {self.jobOffer.poste}'
+    
