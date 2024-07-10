@@ -18,64 +18,56 @@ def job_submission_offer(request, id):
     offer = JobOffer.objects.get(id=id)
     submissions = JobSubmission.objects.filter(jobOffer=offer)
     title = f'Candidatures'
-    return render(request, 'recrutement/job_submission.html', {'submissions': submissions, 'title': title})
+    return render(request, 'recrutement/job_offer.html', {'submissions': submissions, 'title': title})
 
 def job_submission(request, id):
     submission = JobSubmission.objects.get(id=id)
     title = f'Candidature'
-    return render(request, 'recrutement/job_submission.html', {'submission': submission, 'title': title})
+    return render(request, 'recrutement/job_offer.html', {'submission': submission, 'title': title})
 
 def accepter_candidature(request, id):
     submission = JobSubmission.objects.get(id=id)
     submission.status = 'En attente'
     submission.save()
     title = f'Candidature'
-    return render(request, 'recrutement/job_submission.html', {'submission': submission, 'title': title})
+    return render(request, 'recrutement/job_offer.html', {'submission': submission, 'title': title})
 
 def refuser_candidature(request, id):
     submission = JobSubmission.objects.get(id=id)
     submission.status = 'Refusé'
     submission.save()
     title = f'Candidature'
-    return render(request, 'recrutement/job_submission.html', {'submission': submission, 'title': title})
+    return render(request, 'recrutement/job_offer.html', {'submission': submission, 'title': title})
 
 def job_offer_create(request):
+    title = 'Créer une offre d\'emploi'
     if request.method == 'POST':
         form = JobOfferForm(request.POST, request.FILES)
         if form.is_valid():
             form.save()
-            return redirect('job_offer_list')  
+            return redirect('job_offers')  
     else:
         form = JobOfferForm()
-    return render(request, 'job_offer_form.html', {'form': form})
+    return render(request, 'job_offer_create.html', {'form': form, 'title': title})
 
 def job_offer_update(request, id):
+    title = 'Modifier une offre d\'emploi'
     job_offer = get_object_or_404(JobOffer, id=id)
     if request.method == 'POST':
         form = JobOfferForm(request.POST, request.FILES, instance=job_offer)
         if form.is_valid():
             form.save()
-            return redirect('job_offer_detail', id=job_offer.id)  
+            return redirect('job_offer', id=job_offer.id)  
     else:
         form = JobOfferForm(instance=job_offer)
-    return render(request, 'job_offer_form.html', {'form': form})
+    return render(request, 'job_offer_create.html', {'form': form, 'title': title})
 
 def job_submission_create(request):
+    title = 'Postuler'
     if request.method == 'POST':
         form = JobSubmissionForm(request.POST, request.FILES)
         if form.is_valid():
             form.save()
-            return redirect('job_submission_list')  
+            return redirect('job_submissions')  
         form = JobSubmissionForm()
-    return render(request, 'job_submission_form.html', {'form': form})
-
-def job_submission_update(request, id):
-    job_submission = get_object_or_404(JobSubmission, id=id)
-    if request.method == 'POST':
-        form = JobSubmissionForm(request.POST, request.FILES, instance=job_submission)
-        if form.is_valid():
-            form.save()
-            return redirect('job_submission_detail', id=job_submission.id)  
-    else:
-        form = JobSubmissionForm(instance=job_submission)
-    return render(request, 'job_submission_form.html', {'form': form})
+    return render(request, 'job_offer_create.html', {'form': form, 'title': title})
