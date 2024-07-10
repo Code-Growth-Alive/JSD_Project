@@ -24,3 +24,13 @@ def job_submission(request, id):
     title = f'Candidature'
     return render(request, 'recrutement/job_submission.html', {'submission': submission, 'title': title})
 
+def accepter_candidature(request, id):
+    submission = JobSubmission.objects.get(id=id)
+    submission.status = 'En attente'
+    submission.save()
+    title = f'Candidature'
+    return render(request, 'recrutement/job_submission.html', {'submission': submission, 'title': title})
+
+
+    
+    
