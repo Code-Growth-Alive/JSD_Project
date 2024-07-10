@@ -1,6 +1,6 @@
 from django.db import models
 
-j = [{"question": "", "reponse": "", "type": "", "choices": []}]
+
 
 class JobOffer(models.Model):
     code = models.CharField(max_length=50, unique=True)
@@ -8,8 +8,8 @@ class JobOffer(models.Model):
     poste = models.CharField(max_length=100)
     description = models.TextField()
     criteres = models.TextField()
-    document = models.FileField(upload_to='job_documents/', max_length=255, type='application/pdf')
-    questions = models.JSONField(default=j)
+    document = models.FileField(upload_to='job_documents/', max_length=255)
+    questions = models.JSONField()
     
     def __str__(self):
         return f'{self.poste} - {self.code}'
@@ -22,7 +22,7 @@ class JobSubmission(models.Model):
     email = models.EmailField()
     phone = models.CharField(max_length=20)
     cv = models.FileField(upload_to='job_submissions/', max_length=255)
-    answer = models.JSONField(default=j)
+    answer = models.JSONField()
     
     def __str__(self):
         return f'{self.nom} {self.prenom} - {self.jobOffer.poste}'
