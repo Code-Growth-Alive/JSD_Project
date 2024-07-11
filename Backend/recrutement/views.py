@@ -3,41 +3,54 @@ from django.core.files.storage import FileSystemStorage
 from django.core.mail import send_mail
 from .models import JobOffer, JobSubmission
 from .forms import JobOfferForm, JobSubmissionForm
+from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 
 def job_offers(request):
     offers = JobOffer.objects.all()
+    paginator = Paginator(offers, 10)  
+    page = request.GET.get('page')
+    
+    try:
+        offers = paginator.page(page)
+    except PageNotAnInteger:
+        offers = paginator.page(1)
+    except EmptyPage:
+        offers = paginator.page(paginator.num_pages)
+        
+    
     title = 'Offres'
-    return render(request, 'recrutement/job_offer.html', {'offers': offers, 'title': title})
+    return render(request, 'admin/job_offer.html', {'offers': offers, 'title': title})
 
 def job_offer(request, id):
     offer = JobOffer.objects.get(id=id)
     title = f'Offre'
-    return render(request, 'recrutement/job_offer.html', {'offer': offer, 'title': title}) 
+    candidatures = JobSubmission.objects.filter(jobOffer=offer)
+    return render(request, 'admin/job_offer.html', {'offer': offer, 'title': title, 'candidatures': candidatures}) 
 
 def job_submission_offer(request, id):
     offer = JobOffer.objects.get(id=id)
     submissions = JobSubmission.objects.filter(jobOffer=offer)
     title = f'Candidatures'
-    return render(request, 'recrutement/job_offer.html', {'submissions': submissions, 'title': title})
+    return render(request, 'admin/job_offer.html', {'submissions': submissions, 'title': title})
 
 def job_submission(request, id):
     submission = JobSubmission.objects.get(id=id)
     title = f'Candidature'
-    return render(request, 'recrutement/job_offer.html', {'submission': submission, 'title': title})
+    return render(request, 'admin/job_offer.html', {'submission': submission, 'title': title})
 
 def accepter_candidature(request, id):
     submission = JobSubmission.objects.get(id=id)
     submission.status = 'En attente'
     submission.save()
     title = f'Candidature'
-    return render(request, 'recrutement/job_offer.html', {'submission': submission, 'title': title})
+    return render(request, 'admin/job_offer.html', {'submission': submission, 'title': title})
 
 def refuser_candidature(request, id):
     submission = JobSubmission.objects.get(id=id)
     submission.status = 'Refusé'
     submission.save()
     title = f'Candidature'
-    return render(request, 'recrutement/job_offer.html', {'submission': submission, 'title': title})
+    return render(request, 'admin/job_offer.html', {'submission': submission, 'title': title})
 
 def job_offer_create(request):
     title = 'Créer une offre d\'emploi'
