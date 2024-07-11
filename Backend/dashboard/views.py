@@ -27,6 +27,7 @@ def admin_view(request):
     articles_number = Article.objects.all().count()
     candidatures = JobSubmission.objects.all().count()
     
+    
     context = {
         'articles': articles,
         'comments': comments,
