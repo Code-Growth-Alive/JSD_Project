@@ -5,6 +5,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 from .models import Article, Comment, ArticleImage, Partenaire, Projet, ProjetImage
 from .forms import ArticleForm, ProjetForm
+from recrutement.models import JobOffer, JobSubmission
 from django.contrib.auth.decorators import login_required
 from django.db.models import Q
 from django.http import HttpResponseRedirect, JsonResponse, HttpResponse, Http404
@@ -22,15 +23,17 @@ def admin_view(request):
     for article in articles:
         likes += article.likes
         
-    comments_number = Comment.objects.all().count()
+    projects_number = Projet.objects.all().count()
     articles_number = Article.objects.all().count()
+    candidatures = JobSubmission.objects.all().count()
     
     context = {
         'articles': articles,
         'comments': comments,
         'likes': likes,
-        'comments_number': comments_number,
+        'projects_number': projects_number,
         'articles_number': articles_number,
+        'candidatures': candidatures,
         'categories': categories,
     }
     

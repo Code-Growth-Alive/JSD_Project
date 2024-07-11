@@ -19,7 +19,6 @@
             </li>
             <li class="breadcrumb-item active">Dashboard</li>
           </ul>
-          <a href="{% url 'create_article' %}" class="btn btn-sm btn-primary" title="">Nouvel article</a>
         </div>
       </div>
     </div>
@@ -39,9 +38,9 @@
                 </div>
                 <div class="col-lg-3 col-md-3 col-6">
                   <div class="body">
-                    <i class="fa fa-comments fa-2x"></i>
-                    {% if comments_number != 0 %}
-                    <h4>{{ comments_number }}</h4>
+                    <i class="fa fa-list fa-2x"></i>
+                    {% if projects_number %}
+                    <h4>{{ projects_number }}</h4>
                     {% else %}
                     <h4>0</h4>
                     {% endif %}
