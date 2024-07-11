@@ -64,17 +64,23 @@
       <nav id="left-sidebar-nav" class="sidebar-nav">
         <ul id="main-menu" class="metismenu">
           <li class="">
-            <a href="{% url 'admin' %}"><i class="icon-home"></i><span>Dashboard</span></a>
+            <a href="{% url 'admin' %}"><i class="fa fa-home"></i><span>Dashboard</span></a>
           </li>
           <li class="">
-            <a href="{% url 'admin_blog' %}"><i class="icon-globe"></i><span>Publications</span></a>
+            <a href="{% url 'admin_blog' %}"><i class="fa fa-file"></i><span>Publications</span></a>
           </li>
           <li class="">
-            <a href="{% url 'admin_projets' %}"><i class="icon-rocket"></i><span>Projets</span></a>
+            <a href="{% url 'admin_projets' %}"><i class="fa fa-list"></i><span>Projets</span></a>
+          </li>
+          <li class="">
+            <a href="{% url 'admin_projets' %}"><i class="fa fa-briefcase"></i><span>Offres</span></a>
+          </li>
+          <li class="">
+            <a href="{% url 'admin_projets' %}"><i class="fa fa-user"></i><span>Candidatures</span></a>
           </li>
           {% for cat in categories %}
           <li class="">
-            <a href="{% url 'admin_articles_categories' cat %}"><i class="icon-doc"></i><span>{{ cat }}</span></a>
+            <a href="{% url 'admin_articles_categories' cat %}"><i class="fa fa-file"></i><span>{{ cat }}</span></a>
           </li>
           {% endfor %}
         </ul>
