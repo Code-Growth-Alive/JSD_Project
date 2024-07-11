@@ -328,7 +328,7 @@ def edit_projet(request, id):
             
             thumbnails = request.FILES.getlist('thumbnails')
             for thumbnail in thumbnails:
-                ProjetImage.objects.filter(article=projet).delete()
+                ProjetImage.objects.filter(projet=projet).delete()
                 for thumbnail in thumbnails:
                     ProjetImage.objects.create(projet=projet, image=thumbnail)
             submitted = True
