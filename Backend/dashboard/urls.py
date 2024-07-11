@@ -1,5 +1,6 @@
 from django.urls import path, include
 from .views import *
+from recrutement.views import *
 
 urlpatterns = [
     path('', admin_view, name='admin'),
@@ -20,4 +21,12 @@ urlpatterns = [
     path('add_bailleur/', add_bailleur, name='add_bailleur'),
     path('download_report/<int:id>/', download_report, name='download_report'),
     path('delete_bailleur/<int:bailleur_id>/', delete_bailleur, name='delete_bailleur'),
+    path('job_submissions/<int:id>/', job_submission_offer, name='admin_job_submission_offer'),
+    path('job_submission/<int:id>/', job_submission, name='admin_job_submission'),
+    path('job_submission/<int:id>/accept/', accepter_candidature, name='accepter_candidature'),
+    path('job_submission/<int:id>/refuse/', refuser_candidature, name='refuser_candidature'),
+    path('job_offers/create/', job_offer_create, name='job_offer_create'),
+    path('job_offers/<int:id>/update/', job_offer_update, name='job_offer_update'),
+    path('job_offers', job_offers, name='admin_job_offers'),
+    path('job_offers<int:id>/', job_offer, name='admin_job_offer'),
 ]

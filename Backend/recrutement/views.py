@@ -6,12 +6,12 @@ from .forms import JobOfferForm, JobSubmissionForm
 
 def job_offers(request):
     offers = JobOffer.objects.all()
-    title = 'Offres d\'emploi'
+    title = 'Offres'
     return render(request, 'recrutement/job_offer.html', {'offers': offers, 'title': title})
 
 def job_offer(request, id):
     offer = JobOffer.objects.get(id=id)
-    title = f'Offre d\'emploi'
+    title = f'Offre'
     return render(request, 'recrutement/job_offer.html', {'offer': offer, 'title': title}) 
 
 def job_submission_offer(request, id):

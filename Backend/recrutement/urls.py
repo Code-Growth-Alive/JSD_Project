@@ -11,4 +11,5 @@ urlpatterns = [
     path('job_offers/create/', views.job_offer_create, name='job_offer_create'),
     path('job_offers/<int:id>/update/', views.job_offer_update, name='job_offer_update'),
     path('job_submission/create/', views.job_submission_create, name='job_submission_create'),
+    
 ]
