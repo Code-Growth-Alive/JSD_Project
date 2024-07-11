@@ -17,7 +17,7 @@ class Article(models.Model):
     content = models.TextField()
     likes = models.IntegerField(default=0)
     document = models.FileField(blank=True, null=True, upload_to='articles')
-    categories = models.CharField(max_length=256, choices=[('Ressource', 'Ressource'), ('Enquête', 'Enquête'), ('Etude', 'Etude'), ('Rapport', 'Rapport'), ('Intervention', 'Intervention')])
+    categories = models.CharField(max_length=256, choices=[('Ressource', 'Ressource'), ('Enquête', 'Enquête'), ('Etude', 'Etude'), ('Rapport', 'Rapport'), ('Intervention', 'Intervention')], default='Intervention')
     created_at = models.DateTimeField(_('created_at'), auto_now_add=True)
     last_updated = models.DateTimeField(_('last_updated'), auto_now=True, null=True)
     views = models.IntegerField(default=0)
