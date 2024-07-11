@@ -14,7 +14,7 @@ class JobOffer(models.Model):
     
     
 class JobSubmission(models.Model):
-    jobOffer = models.ForeignKey(JobOffer, on_delete=models.CASCADE)
+    jobOffer = models.ForeignKey(JobOffer,related_name='candidatures', on_delete=models.CASCADE)
     date = models.DateField(auto_now_add=True)
     nom = models.CharField(max_length=100)
     prenom = models.CharField(max_length=100)

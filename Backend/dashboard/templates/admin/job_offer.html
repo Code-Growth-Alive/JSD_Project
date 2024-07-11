@@ -30,7 +30,7 @@
                         <div class="content">
                             <h4 class="title">{{ offer }}</h4>
                             <p class="date text-warning">
-                                <small>{{ offer.dateEmission }}</small>
+                                <small>{{ offer.dateEmission }}</small> || {{ offer. }}
                             </p>
                             <p class="text">{{ offer.description|safe|truncatechars:400 }}</p>
                             <a class="btn btn-primary icon-eye mx-2" href="{% url 'admin_job_offer' offer.id %}"></a>
@@ -107,10 +107,11 @@
                 <div class="card single_post2">
                     <div class="body">                    
                         <div class="content" style="padding: 0 !important;">
-                            <h4 class="title">{{ offer.nom }}</h4>
+                            <h4 class="title">{{ offer }}</h4>
                             <p class="date">
                                 <small>{{ offer.dateEmission.date }}</small>
                             </p>
+
                             <p class="text">{{ offer.description|safe }}</p>
                             <p><a href="">Télécharger le dossier</a></p>
                             <hr>
