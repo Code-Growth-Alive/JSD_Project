@@ -21,6 +21,7 @@ class Article(models.Model):
     created_at = models.DateTimeField(_('created_at'), auto_now_add=True)
     last_updated = models.DateTimeField(_('last_updated'), auto_now=True, null=True)
     views = models.IntegerField(default=0)
+    short = models.CharField(max_length=400, default='Aucun contenu disponible')
     
     def __str__(self):
         return self.title

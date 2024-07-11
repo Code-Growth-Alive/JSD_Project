@@ -8,6 +8,7 @@ from .forms import ArticleForm, ProjetForm
 from django.contrib.auth.decorators import login_required
 from django.db.models import Q
 from django.http import HttpResponseRedirect, JsonResponse, HttpResponse, Http404
+from django.utils.html import strip_tags
 
 categories = set(Article.objects.values_list('categories', flat=True))
 categories = sorted(categories)
@@ -111,7 +112,9 @@ def create_article(request):
         
         if form.is_valid():
             article = form.save(commit=False)
-            article.content = form.cleaned_data['content']
+            cleaned_content = strip_tags(form.cleaned_data['content'])
+            article.content = cleaned_content
+            article.short = article.content[:300]
             article.save()
             
             thumbnails = request.FILES.getlist('thumbnails')

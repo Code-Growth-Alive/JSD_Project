@@ -48,7 +48,7 @@
                                     <span><a href="#">{{ article.get_comment_count }} Commentaires</a></span>
                                     <span>{{ article.likes }} Likes</span>
                                 </div>
-                                <div class="excerpt">{{ article.content|safe|truncatechars:300 }} </div>
+                                <div class="excerpt">{{ article.content|safe }}</div>
                                 <br>
                                 <a href="{% url 'article' article.id %}" class="btn-two">Lire Plus</a>
                             </div>
