@@ -45,10 +45,10 @@
                             <div class="blog-content">
                                 <h4><a href="{% url 'article' article.id %}">{{ article.title }}</a></h4>
                                 <div class="meta-post">
-                                    <span><a href="#">{{ article.get_comment_count }} Commentaires</a></span>
+                                    <span><a href="" style="text-decoration: none;">{{ article.get_comment_count }} Commentaires</a></span>
                                     <span>{{ article.likes }} Likes</span>
                                 </div>
-                                <div class="excerpt">{{ article.content|safe }}</div>
+                                <div class="excerpt">{{ article.short }}</div>
                                 <br>
                                 <a href="{% url 'article' article.id %}" class="btn-two">Lire Plus</a>
                             </div>

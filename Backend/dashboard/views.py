@@ -46,7 +46,9 @@ def edit_article(request, id):
         
         if form.is_valid():
             article = form.save(commit=False)
+            cleaned_content = strip_tags(form.cleaned_data['content'])
             article.content = form.cleaned_data['content']
+            article.short = cleaned_content[:150]
             article.save()
             
             thumbnails = request.FILES.getlist('thumbnails')
@@ -113,8 +115,8 @@ def create_article(request):
         if form.is_valid():
             article = form.save(commit=False)
             cleaned_content = strip_tags(form.cleaned_data['content'])
-            article.content = cleaned_content
-            article.short = article.content[:300]
+            article.content = form.cleaned_data['content']
+            article.short = cleaned_content[:150]
             article.save()
             
             thumbnails = request.FILES.getlist('thumbnails')
