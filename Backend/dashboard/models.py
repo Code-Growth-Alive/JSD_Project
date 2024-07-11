@@ -85,13 +85,11 @@ class Projet(models.Model):
     def get_absolute_url(self):
         return f"/{string_to_slug(self.nom)}/"
     
-    def add_publication(self, id):
-        pub = Article.objects.get(id=id)
-        self.publication = pub
     
+            
     class Meta:
         ordering = ('nom',)
-        
+    
 class ProjetImage(models.Model):
     projet = models.ForeignKey(Projet, related_name='images', on_delete=models.CASCADE)
     image = models.ImageField(upload_to=f'projets/')

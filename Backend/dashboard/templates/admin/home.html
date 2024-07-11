@@ -176,36 +176,30 @@
                 <table class="table table-hover dataTable js-exportable" id="DataTables_Table_1" role="grid" aria-describedby="DataTables_Table_1_info">
                   <thead>
                     <tr role="row">
-                      <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Titre: activate to sort column ascending" style="width: 150.344px">Titre</th>
-                      <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Catégories: activate to sort column ascending" style="width: 246.031px">Catégories</th>
-                      <th class="sorting_desc" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Likes: activate to sort column ascending" aria-sort="descending" style="width: 106.719px">Likes</th>
-                      <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Commentaires: activate to sort column ascending" style="width: 47.3906px">Commentaires</th>
-                      <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Pub. date: activate to sort column ascending" style="width: 105.344px">Pub. date</th>
+                      <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Nom: activate to sort column ascending" style="width: 246.031px">Nom</th>
+                      <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Bailleurs: activate to sort column ascending" style="width: 70px">Bailleurs</th>
+                      <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Rapports: activate to sort column ascending" style="width: 106.719px">Rapports</th>
+                      <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Start date: activate to sort column ascending" style="width: 105.344px">Start date</th>
                       <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Action: activate to sort column ascending" style="width: 105.344px">Action</th>
                     </tr>
                   </thead>
     
                   <tbody>
-                    {% for article in articles %}
+                    {% for article in projets %}
                     <tr role="row" class="odd">
-                      <td class="sorting_1">{{ article.title }}</td>
-                      <td class="sorting_1">{{ article.categories }}</td>
-                      <td class="">{{ article.likes }}</td>
-                      {% if article.get_comment_count %}
-                      <td>{{ article.get_comment_count }}</td>
-                      {% else %}
-                      <td>0</td>
-                      {% endif %}
-                      <td>{{ article.created_at.date }}</td>
+                      <td class="sorting_1">{{ article.nom }}</td>
+                      <td class="sorting_1">{{ article.bailleurs }}</td>
+                      <td class="">{{ article.publication }}</td>
+                      <td class="sorting_1" >{{ article.created_at.date }}</td>
                       <td>
-                        <a href="{% url 'admin_article' article.id %}" class="btn btn-success btn-sm icon-eye"></a>
-                        <a href="{% url 'edit_article' article.id %}" class="btn btn-primary btn-sm icon-note"></a>
-                        <a href="{% url 'delete_article' article.id %}" class="btn btn-danger btn-sm icon-trash"></a>
+                        <a href="{% url 'admin_projet' article.id %}" class="btn btn-success btn-sm icon-eye"></a>
+                        <a href="{% url 'edit_projet' article.id %}" class="btn btn-primary btn-sm icon-note"></a>
+                        <a href="{% url 'delete_projet' article.id %}" class="btn btn-danger btn-sm icon-trash"></a>
                       </td>
                     </tr>
                     {% empty %}
                     <tr>
-                      <td colspan="7">Aucun article disponible</td>
+                      <td colspan="7">Aucun projet disponible</td>
                     </tr>
                     {% endfor %}
                   </tbody>
