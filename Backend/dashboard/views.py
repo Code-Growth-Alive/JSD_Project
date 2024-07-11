@@ -27,6 +27,7 @@ def admin_view(request):
     articles_number = Article.objects.all().count()
     candidatures = JobSubmission.objects.all().count()
     
+    projets = Projet.objects.all()
     
     context = {
         'articles': articles,
@@ -36,6 +37,7 @@ def admin_view(request):
         'articles_number': articles_number,
         'candidatures': candidatures,
         'categories': categories,
+        'projets': projets,
     }
     
     return render(request, 'admin/home.html', context)
