@@ -27,3 +27,5 @@ class JobSubmission(models.Model):
     def __str__(self):
         return f'{self.nom} {self.prenom} - {self.jobOffer.poste}'
     
+    def name(self):
+        return f'{self.nom} {self.prenom}'

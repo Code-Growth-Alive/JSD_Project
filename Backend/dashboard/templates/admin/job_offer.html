@@ -116,7 +116,7 @@
                             <p><a href="">Télécharger le dossier</a></p>
                             <hr>
                             <a class="btn btn-warning icon-note mx-1" href="{% url 'job_offer_update' offer.id %}"></a>
-                            <a class="btn btn-danger icon-trash mx-1" href="{% url 'job_offer_update' offer.id %}"></a>
+                            <a class="btn btn-danger icon-trash mx-1" href="{% url 'job_offer_delete' offer.id %}"></a>
                         </div>
                     </div>                        
                 </div>
@@ -127,12 +127,21 @@
                     <div class="body">
                         <ul class="comment-reply list-unstyled">
                             {% for com in candidatures %}
-                            <li class="list-item d-flex flex-row mb-3">
-                                <div class="text-box flex-grow-1">
-                                  <h5 class="m-b-0">{{ com.name }}</h5>
-                                  <p class="text-muted">{{ com.description }}</p>
+                            <li class="d-flex justify-content-between align-items-center mb-3">
+                                <div class="text-box">
+                                    <h5 class="mb-1">{{ com.name }}</h5>
+                                    <p class="text-muted mb-1">{{ com.email }}</p>
                                 </div>
-                            </li>
+                                <span class="badge {% if com.status == 'En attente' %}badge-warning{% elif com.status == 'Accepté' %}badge-success{% else %}badge-danger{% endif %}">
+                                    {{ com.status }}
+                                </span>
+                                {% if com.status == 'En attente' %}
+                                    <div>
+                                        <a href="{% url 'accepter_candidature' com.id %}" class="btn btn-success btn-sm mr-1">Accepter</a>
+                                        <a href="{% url 'refuser_candidature' com.id %}" class="btn btn-danger btn-sm">Refuser</a>
+                                    </div>
+                                {% endif %}
+                            </li>                            
                             {% empty %}
                             Pas de Candidatures assignés à cet offre !
                             {% endfor %}

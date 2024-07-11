@@ -84,3 +84,8 @@ def job_submission_create(request):
             return redirect('job_submissions')  
         form = JobSubmissionForm()
     return render(request, 'job_offer_create.html', {'form': form, 'title': title})
+
+def job_offer_delete(request, id):
+    offer = JobOffer.objects.get(id=id)
+    offer.delete()
+    return redirect('job_offers')
