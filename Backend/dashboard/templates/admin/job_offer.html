@@ -251,6 +251,38 @@
             </div>
         </div>
         {% else %}
+        <div class="row clearfix">
+            <div class="col-lg-8 col-md-12 left-box">
+                <div class=""  id="offer-list"></div>
+                <div class="card single_post2">
+                    <div class="body">                    
+                        <div class="content" style="padding: 0 !important;">
+                            <h4 class="title">{{ offer }}</h4>
+                            <p class="date">
+                                <small>{{ offer.dateEmission.date }}</small>
+                            </p>
+
+                            <p class="text">{{ offer.description|safe }}</p>
+                            <p><a href="">Télécharger le dossier</a></p>
+                        </div>
+                    </div>                        
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-12 right-box">
+                <div class="card">
+                    <div class="header">
+                        <h2>Actions Disponibles</h2>
+                    </div>
+                    <div class="body widget">
+                        <div class="list-group">
+                            <a href="{% url 'maintenance' %}" class="list-group-item list-group-item-action btn btn-success">Les candidatures acceptées</a>
+                            <a href="{% url 'maintenance' %}" class="list-group-item list-group-item-action btn btn-danger">Les candidatures refusées</a>
+                            <a href="{% url 'maintenance' %}" class="list-group-item list-group-item-action btn btn-warning">Les candidatures en attente</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
         {% endif %}
     </div>
 </div>

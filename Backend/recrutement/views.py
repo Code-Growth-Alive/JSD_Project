@@ -40,8 +40,8 @@ def job_submission_offer(request, id):
     return render(request, 'admin/job_offer.html', {'submissions': submissions, 'title': title, 'offre': offer})
 
 def job_submission(request, id):
-    submission = JobSubmission.objects.get(id=id)
-    title = f'Candidature'
+    submission = get_object_or_404(JobSubmission, id=id)
+    title = 'Candidature'
     return render(request, 'admin/job_offer.html', {'submission': submission, 'title': title})
 
 def accepter_candidature(request, id):
