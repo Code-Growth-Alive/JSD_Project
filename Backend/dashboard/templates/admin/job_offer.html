@@ -83,7 +83,7 @@
 
     </div>
 </div>
-{% elif title == 'Offre' %}
+{% elif title == 'Offre' or title == 'Candidatures' or title == 'Candidature' %}
 <div id="main-content">
     <div class="block-header">
         <div class="row clearfix">
@@ -101,6 +101,7 @@
         </div>
     </div>
     <div class="container-fluid">
+        {% if title == 'Offre' %}
         <div class="row clearfix">
             <div class="col-lg-8 col-md-12 left-box">
                 <div class=""  id="offer-list"></div>
@@ -120,9 +121,10 @@
                         </div>
                     </div>                        
                 </div>
+
                 <div class="card">
                     <div class="header">
-                        <h2>Candidatures</h2>
+                        <a href="{% url 'admin_job_submission_offer' offer.id %}"><h2>Candidatures</h2></a>
                     </div>
                     <div class="body">
                         <ul class="comment-reply list-unstyled">
@@ -164,7 +166,91 @@
                 </div>
             </div>
         </div>
-
+        {% elif title == 'Candidatures' %}
+        <div class="row clearfix">
+            <div class="col-lg-8 col-md-12 left-box">
+                <div class="card">
+                    <div class="header">
+                      <h2>Les candidatures<small> Un aperçu complet des candidatures pour l'offre: {{ offre }}</small></h2>
+                      <ul class="header-dropdown dropdown dropdown-animated scale-left">
+                        <li>
+                          <a href="javascript:void(0);" data-toggle="cardloading" data-loading-effect="pulse"><i class="icon-refresh"></i></a>
+                        </li>
+                        <li>
+                          <a href="javascript:void(0);" class="full-screen"><i class="icon-size-fullscreen"></i></a>
+                        </li>
+                        <li class="dropdown">
+                          <a href="javascript:void(0);" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"></a>
+                          <ul class="dropdown-menu">
+                            <li>
+                              <a href="javascript:void(0);">Télécharger la liste</a>
+                            </li>
+                          </ul>
+                        </li>
+                      </ul>
+                    </div>
+                    <div class="body">
+                      <div class="table-responsive">
+                        <div id="DataTables_Table_1_wrapper" class="dataTables_wrapper dt-bootstrap4">
+                          <div id="DataTables_Table_1_filter" class="dataTables_filter">
+                          </div>
+                          <table class="table table-hover dataTable js-exportable" id="DataTables_Table_1" role="grid" aria-describedby="DataTables_Table_1_info">
+                            <thead>
+                              <tr role="row">
+                                <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Nom: activate to sort column ascending" style="width: 246.031px">Nom</th>
+                                <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Bailleurs: activate to sort column ascending" style="width: 70px">Bailleurs</th>
+                                <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Rapports: activate to sort column ascending" style="width: 106.719px">Rapports</th>
+                                <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Start date: activate to sort column ascending" style="width: 105.344px">Start date</th>
+                                <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Action: activate to sort column ascending" style="width: 105.344px">Action</th>
+                              </tr>
+                            </thead>
+              
+                            <tbody>
+                              {% for article in candidatures %}
+                              <tr role="row" class="odd">
+                                <td class="sorting_1">{{ article.nom }}</td>
+                                <td class="sorting_1">{{ article.bailleurs }}</td>
+                                <td class="">{{ article.publication }}</td>
+                                <td class="sorting_1" >{{ article.created_at.date }}</td>
+                                <td>
+                                  <a href="{% url 'admin_projet' article.id %}" class="btn btn-success btn-sm icon-eye"></a>
+                                  <a href="{% url 'edit_projet' article.id %}" class="btn btn-primary btn-sm icon-note"></a>
+                                  <a href="{% url 'delete_projet' article.id %}" class="btn btn-danger btn-sm icon-trash"></a>
+                                </td>
+                              </tr>
+                              {% empty %}
+                              <tr>
+                                <td colspan="7">Aucun projet disponible</td>
+                              </tr>
+                              {% endfor %}
+                            </tbody>
+                          </table>
+                          <div class="dataTables_info" id="DataTables_Table_1_info" role="status" aria-live="polite"></div>
+                          <div class="dataTables_paginate paging_simple_numbers" id="DataTables_Table_1_paginate">
+                            <ul class="pagination"></ul>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-12 right-box">
+                <div class="card">
+                    <div class="header">
+                        <h2>Actions Disponibles</h2>
+                    </div>
+                    <div class="body widget">
+                        <div class="list-group">
+                            <a href="{% url 'maintenance' %}" class="list-group-item list-group-item-action btn btn-success">Les candidatures acceptées</a>
+                            <a href="{% url 'maintenance' %}" class="list-group-item list-group-item-action btn btn-danger">Les candidatures refusées</a>
+                            <a href="{% url 'maintenance' %}" class="list-group-item list-group-item-action btn btn-warning">Les candidatures en attente</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        {% endif %}
     </div>
 </div>
 {% endif %}

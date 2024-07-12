@@ -23,15 +23,21 @@ def job_offers(request):
 
 def job_offer(request, id):
     offer = JobOffer.objects.get(id=id)
-    title = f'Offre'
+    title = 'Offre'
     candidatures = JobSubmission.objects.filter(jobOffer=offer)
     return render(request, 'admin/job_offer.html', {'offer': offer, 'title': title, 'candidatures': candidatures}) 
 
 def job_submission_offer(request, id):
-    offer = JobOffer.objects.get(id=id)
-    submissions = JobSubmission.objects.filter(jobOffer=offer)
-    title = f'Candidatures'
-    return render(request, 'admin/job_offer.html', {'submissions': submissions, 'title': title})
+    offer = get_object_or_404(JobOffer, id=id)
+    submissions_list = JobSubmission.objects.filter(jobOffer=offer)
+    
+    # Pagination
+    paginator = Paginator(submissions_list, 10)  # 10 submissions per page
+    page_number = request.GET.get('page')
+    submissions = paginator.get_page(page_number)
+    
+    title = 'Candidatures'
+    return render(request, 'admin/job_offer.html', {'submissions': submissions, 'title': title, 'offre': offer})
 
 def job_submission(request, id):
     submission = JobSubmission.objects.get(id=id)
