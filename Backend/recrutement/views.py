@@ -1,8 +1,8 @@
 from django.shortcuts import render, redirect, get_object_or_404
-from django.core.files.storage import FileSystemStorage
-from django.core.mail import send_mail
 from .models import JobOffer, JobSubmission
 from .forms import JobOfferForm, JobSubmissionForm
+
+from django.http import HttpResponseRedirect
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 
 def job_offers(request):
@@ -40,10 +40,13 @@ def job_submission(request, id):
 
 def accepter_candidature(request, id):
     submission = JobSubmission.objects.get(id=id)
-    submission.status = 'En attente'
+    submission.status = 'Accepté'
     submission.save()
-    title = f'Candidature'
-    return render(request, 'admin/job_offer.html', {'submission': submission, 'title': title})
+    next_url = request.GET.get('next', None)
+    if next_url:
+        return HttpResponseRedirect(next_url)
+    else:
+        return redirect('admin_job_offers')
 
 def refuser_candidature(request, id):
     submission = JobSubmission.objects.get(id=id)
