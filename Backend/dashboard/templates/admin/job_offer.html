@@ -238,7 +238,7 @@
             <div class="col-lg-4 col-md-12 right-box">
                 <div class="card">
                     <div class="header">
-                        <h2>Actions Disponibles</h2>
+                        <h2>Trier les candidatures</h2>
                     </div>
                     <div class="body widget">
                         <div class="list-group">
@@ -290,13 +290,25 @@
                     <div class="body widget">
                         <div class="list-group">
                             {% if submission.status == 'En attente' or submission.status == 'Refusé' %}
-                            <a href="{% url 'maintenance' %}" class="list-group-item list-group-item-action btn btn-danger">Accepter la candidature</a>
+                            <a href="{% url 'accepter_candidature' submission.id %}" class="list-group-item list-group-item-action btn btn-success">Accepter la candidature</a>
+                            {% elif submission.status == 'En attente' or submission.status == 'Accepté' %}
+                            <a href="{% url 'refuser_candidature' submission.id %}" class="list-group-item list-group-item-action btn btn-danger">Refuser la candidature</a>
                             {% endif %}
-                            <a href="{% url 'maintenance' %}" class="list-group-item list-group-item-action btn btn-success">Refuser la candidature</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="header">
+                        <h2>Trier les candidatures</h2>
+                    </div>
+                    <div class="body widget">
+                        <div class="list-group">
                             <a href="{% url 'maintenance' %}" class="list-group-item list-group-item-action btn btn-danger">Les candidatures refusées</a>
+                            <a href="{% url 'maintenance' %}" class="list-group-item list-group-item-action btn btn-success">Les candidatures acceptées</a>
                             <a href="{% url 'maintenance' %}" class="list-group-item list-group-item-action btn btn-warning">Les candidatures en attente</a>
                         </div>
                     </div>
+                </div>
             </div>
         </div>
         
