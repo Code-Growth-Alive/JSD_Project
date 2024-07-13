@@ -253,17 +253,31 @@
         {% else %}
         <div class="row clearfix">
             <div class="col-lg-8 col-md-12 left-box">
-                <div class=""  id="offer-list"></div>
+                <div class="" id="submission-detail"></div>
                 <div class="card single_post2">
                     <div class="body">                    
                         <div class="content" style="padding: 0 !important;">
-                            <h4 class="title">{{ offer }}</h4>
+                            <h4 class="title">{{ submission.jobOffer.poste }}</h4>
                             <p class="date">
-                                <small>{{ offer.dateEmission.date }}</small>
+                                <small>{{ submission.date }}</small>
                             </p>
-
-                            <p class="text">{{ offer.description|safe }}</p>
-                            <p><a href="">Télécharger le dossier</a></p>
+        
+                            <p><strong>Nom:</strong> {{ submission.nom }}</p>
+                            <p><strong>Prénom:</strong> {{ submission.prenom }}</p>
+                            <p><strong>Email:</strong> {{ submission.email }}</p>
+                            <p><strong>Téléphone:</strong> {{ submission.phone }}</p>
+                            <p><strong>Réponses:</strong></p>
+                            <ul>
+                                {% for question, reponse in submission.answer.items %}
+                                    <li><strong>{{ question }}:</strong> {{ reponse }}</li>
+                                {% endfor %}
+                            </ul>
+                            <p><strong>Statut:</strong> 
+                                <span class="badge {% if submission.status == 'En attente' %}badge-warning{% elif submission.status == 'Accepté' %}badge-success{% else %}badge-danger{% endif %}">
+                                    {{ submission.status }}
+                                </span>
+                            </p>
+                            <p><a href="{{ submission.cv.url }}">Télécharger le CV</a></p>
                         </div>
                     </div>                        
                 </div>
@@ -280,9 +294,9 @@
                             <a href="{% url 'maintenance' %}" class="list-group-item list-group-item-action btn btn-warning">Les candidatures en attente</a>
                         </div>
                     </div>
-                </div>
             </div>
         </div>
+        
         {% endif %}
     </div>
 </div>
