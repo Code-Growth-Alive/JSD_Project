@@ -6,10 +6,10 @@ from django.http import HttpResponseRedirect
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 
 def job_offers(request):
-    offers = JobOffer.objects.all()
-    paginator = Paginator(offers, 10)  
-    page = request.GET.get('page')
+    offers_list = JobOffer.objects.order_by('-dateEmission')  # Order by date descending
+    paginator = Paginator(offers_list, 10)
     
+    page = request.GET.get('page')
     try:
         offers = paginator.page(page)
     except PageNotAnInteger:
@@ -17,9 +17,12 @@ def job_offers(request):
     except EmptyPage:
         offers = paginator.page(paginator.num_pages)
         
-    
     title = 'Offres'
-    return render(request, 'admin/job_offer.html', {'offers': offers, 'title': title})
+    context = {
+        'offers': offers,
+        'title': title,
+    }
+    return render(request, 'admin/job_offer.html', context)
 
 def job_offer(request, id):
     offer = JobOffer.objects.get(id=id)
