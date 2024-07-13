@@ -268,8 +268,8 @@
                             <p><strong>Téléphone:</strong> {{ submission.phone }}</p>
                             <p><strong>Réponses:</strong></p>
                             <ul>
-                                {% for question, reponse in submission.answer.items %}
-                                    <li><strong>{{ question }}:</strong> {{ reponse }}</li>
+                                {% for item in submission.answer %}
+                                    <li><strong>{{ item.question }}:</strong> {{ item.reponse }}</li>
                                 {% endfor %}
                             </ul>
                             <p><strong>Statut:</strong> 
@@ -289,7 +289,10 @@
                     </div>
                     <div class="body widget">
                         <div class="list-group">
-                            <a href="{% url 'maintenance' %}" class="list-group-item list-group-item-action btn btn-success">Les candidatures acceptées</a>
+                            {% if submission.status == 'En attente' or submission.status == 'Refusé' %}
+                            <a href="{% url 'maintenance' %}" class="list-group-item list-group-item-action btn btn-danger">Accepter la candidature</a>
+                            {% endif %}
+                            <a href="{% url 'maintenance' %}" class="list-group-item list-group-item-action btn btn-success">Refuser la candidature</a>
                             <a href="{% url 'maintenance' %}" class="list-group-item list-group-item-action btn btn-danger">Les candidatures refusées</a>
                             <a href="{% url 'maintenance' %}" class="list-group-item list-group-item-action btn btn-warning">Les candidatures en attente</a>
                         </div>
