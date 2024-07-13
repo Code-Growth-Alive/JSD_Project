@@ -48,11 +48,8 @@ def accepter_candidature(request, id):
     submission = JobSubmission.objects.get(id=id)
     submission.status = 'Accepté'
     submission.save()
-    next_url = request.GET.get('next', None)
-    if next_url:
-        return HttpResponseRedirect(next_url)
-    else:
-        return redirect('admin_job_offers')
+    title = f'Candidature'
+    return render(request, 'admin/job_offer.html', {'submission': submission, 'title': title})
 
 def refuser_candidature(request, id):
     submission = JobSubmission.objects.get(id=id)
