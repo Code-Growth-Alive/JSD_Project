@@ -133,7 +133,7 @@
                     <div class="container">
                         <div class="row">
                             <div class="row">
-                                <div class="col-lg-6 col-mt-6 col-sm-6">
+                                <div class="col-lg-5 col-mt-6 col-sm-6">
                                     <div class="f-widget">
                                         <div class="footer-logo">
                                             <a href="{% url 'home' %}"><img src="{% static 'images/footer-logo.png' %}" alt="Image Name"></a>
@@ -150,22 +150,30 @@
                                             <ul>
                                                 <li><i class="fa fa-home" aria-hidden="true"></i><span> Sud-kivu, RDC.</span></li>
                                                 <li><i class="fa fa-phone" aria-hidden="true"></i><span> +243 812263542</span></li>
-                                            </ul>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-lg-3 col-md-6 col-sm-6">
-                                    <div class="f-widget">
-                                        <p>_</p>
-                                        <div class="contact-info">
-                                            <ul>
                                                 <li><i class="fa fa-phone" aria-hidden="true"></i><span> +243 991539692</span></li>
                                                 <li><i class="fa fa-envelope-o" aria-hidden="true"></i><span> Contact@jsdgrandslacs.org</span></li>
                                                 <li><i class="fa fa-globe" aria-hidden="true"></i><span> www.jsdgrandslacs.org</span></li>
                                             </ul>
                                         </div>
                                     </div>
-                                </div>							
+                                </div>
+                                <div class="col-lg-3 col-md-6 col-sm-6">
+                                    <div class="f-widget">
+                                      <h2>NEWSLETTER</h2>
+                                      <div class="contact-info">
+                                        <ul>
+                                              <form id="subscribe-form" style="display: flex; flex-direction: column; gap: 2rem; margin-bottom: 1rem;">
+                                                <label for="email">Vous souhaitez être informer de nouvelles avancées. Abonnez-vous à notre newsletter pour ne rien rater</label>
+                                                <div class="cont" style="display: flex; gap: 2rem; color: #000;">
+                                                  <input type="email" name="email" id="email" placeholder="Entrez votre email" style="padding: 0.8rem 1rem; width: auto; outline: none; border-radius: 5px;">
+                                                  <button type="submit" style="background-color: #3eb6ff; color: #fff; border: none; padding: 0 1rem; border-radius: 5px;">S'abonner</button>
+                                                </div>
+                                              </form>
+                                              <p id="message"></p>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>						
                             </div>
                         </div>
                     </div>
@@ -202,6 +210,7 @@
         <script src="{% static 'js/jquery.flexslider.js' %}"></script>
         <script src="{% static 'js/jquery.nstSlider.min.js' %}"></script>
         <script src="{% static 'js/functions.js' %}"></script>
+        <script src="{% static 'js/newsletter.js' %}"></script>
         <script>
             document.addEventListener('DOMContentLoaded', function() {
                 // Find the share button
