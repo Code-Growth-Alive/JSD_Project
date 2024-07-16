@@ -1,6 +1,6 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from .models import JobOffer, JobSubmission
-from .forms import JobOfferForm, JobSubmissionForm
+from .forms import JobOfferForm, JobSubmissionForm, QuestionForm
 
 from django.http import HttpResponseRedirect
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
@@ -64,12 +64,20 @@ def refuser_candidature(request, id):
 def job_offer_create(request):
     title = 'Create'
     if request.method == 'POST':
-        form = JobOfferForm(request.POST, request.FILES)
-        if form.is_valid():
-            form.save()
-            return redirect('job_offers')  
+        job_offer_form = JobOfferForm(request.POST, request.FILES)
+        question_form = QuestionForm(request.POST)
+        
+        if job_offer_form.is_valid() and question_form.is_valid():
+            # Process the job offer form data
+            job_offer = job_offer_form.save(commit=False)
+            job_offer.questions = json.dumps(question_form.cleaned_data)  # Save questions as JSON string
+            job_offer.save()
+
+            # Redirect to a success page, or do something else
+            return redirect('success_url_name')
     else:
-        form = JobOfferForm()
+        job_offer_form = JobOfferForm()
+        question_form = QuestionForm()
     return render(request, 'admin/job_offer_create.html', {'form': form, 'title': title})
 
 def job_offer_update(request, id):

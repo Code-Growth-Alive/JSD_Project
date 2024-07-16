@@ -7,6 +7,14 @@ class QuestionForm(forms.Form):
     response = forms.CharField(label='Réponse', max_length=255)
     type = forms.ChoiceField(label='Type', choices=[('choix_unique', 'Choix unique'), ('choix_multiple', 'Choix multiple'), ('reponse_courte', 'Réponse courte'), ('reponse_longue', 'Réponse longue')])
     choices = forms.CharField(label='Choix', max_length=255, required=False)
+    
+    class Meta:
+        widgets = {
+            'question': forms.TextInput(attrs={'class': 'form-control'}),
+            'response': forms.TextInput(attrs={'class': 'form-control'}),
+            'type': forms.Select(attrs={'class': 'form-control'}),
+            'choices': forms.TextInput(attrs={'class': 'form-control'}),
+        }
 
 class JobOfferForm(forms.ModelForm):
     questions = forms.JSONField(widget=forms.HiddenInput(), required=False)  # Hidden input for storing JSON data
