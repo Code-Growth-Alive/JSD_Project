@@ -21,6 +21,7 @@ class JobSubmission(models.Model):
     prenom = models.CharField(max_length=100)
     email = models.EmailField()
     phone = models.CharField(max_length=20)
+    finish = models.BooleanField(default=True)
     cv = models.FileField(upload_to='job_submissions/', max_length=255)
     answer = models.JSONField()
     status = models.CharField(max_length=50, choices=[('attente', 'En attente'), ('accepte', 'Accepté'), ('refuse', 'Refusé')], default='En attente')
