@@ -62,7 +62,7 @@ def refuser_candidature(request, id):
     return render(request, 'admin/job_offer.html', {'submission': submission, 'title': title})
 
 def job_offer_create(request):
-    title = 'Créer une offre d\'emploi'
+    title = 'Create'
     if request.method == 'POST':
         form = JobOfferForm(request.POST, request.FILES)
         if form.is_valid():
@@ -70,10 +70,10 @@ def job_offer_create(request):
             return redirect('job_offers')  
     else:
         form = JobOfferForm()
-    return render(request, 'job_offer_create.html', {'form': form, 'title': title})
+    return render(request, 'admin/job_offer_create.html', {'form': form, 'title': title})
 
 def job_offer_update(request, id):
-    title = 'Modifier une offre d\'emploi'
+    title = 'Edit'
     job_offer = get_object_or_404(JobOffer, id=id)
     if request.method == 'POST':
         form = JobOfferForm(request.POST, request.FILES, instance=job_offer)
@@ -82,17 +82,17 @@ def job_offer_update(request, id):
             return redirect('job_offer', id=job_offer.id)  
     else:
         form = JobOfferForm(instance=job_offer)
-    return render(request, 'job_offer_create.html', {'form': form, 'title': title})
+    return render(request, 'admin/job_offer_create.html', {'form': form, 'title': title})
 
 def job_submission_create(request):
-    title = 'Postuler'
+    title = 'Submit'
     if request.method == 'POST':
         form = JobSubmissionForm(request.POST, request.FILES)
         if form.is_valid():
             form.save()
             return redirect('job_submissions')  
         form = JobSubmissionForm()
-    return render(request, 'job_offer_create.html', {'form': form, 'title': title})
+    return render(request, 'admin/job_offer_create.html', {'form': form, 'title': title})
 
 def job_offer_delete(request, id):
     offer = JobOffer.objects.get(id=id)
