@@ -2,7 +2,7 @@
 
 {% load static %}
 
-{% block title %}Admin_Projets{% endblock %}
+{% block title %}admin_job_offers{% endblock %}
 
 {% block main %}
 
@@ -19,10 +19,10 @@
             <a href="{% url 'admin' %}"><i class="icon-home"></i></a>
           </li>
           <li class="breadcrumb-item">
-            <a href="{% url 'admin_projets' %}">Projets</a>
+            <a href="{% url 'admin_job_offers' %}">Offre</a>
           </li>
         </ul>
-        <a href="{% url 'create_projet' %}" class="btn btn-sm btn-primary">Nouveau Projet</a>
+        <a href="{% url 'create_projet' %}" class="btn btn-sm btn-primary">Nouvelle offre</a>
       </div>
     </div>
   </div>
@@ -68,10 +68,10 @@
             <a href="{% url 'admin' %}"><i class="icon-home"></i></a>
           </li>
           <li class="breadcrumb-item">
-            <a href="{% url 'admin_projets' %}">Projets</a>
+            <a href="{% url 'admin_job_offers' %}">Offres</a>
           </li>
         </ul>
-        <a href="{% url 'create_projet' %}" class="btn btn-sm btn-primary">Modifier Projet</a>
+        <a href="{% url 'create_offer' %}" class="btn btn-sm btn-primary">Modifier Offre</a>
       </div>
     </div>
   </div>
@@ -117,7 +117,7 @@
             <a href="{% url 'admin' %}"><i class="icon-home"></i></a>
           </li>
           <li class="breadcrumb-item">
-            <a href="{% url 'admin_projets' %}">Projets</a>
+            <a href="{% url 'admin_job_offers' %}">Projets</a>
           </li>
         </ul>
         <a href="{% url 'create_projet' %}" class="btn btn-sm btn-primary">Modifier Projet</a>

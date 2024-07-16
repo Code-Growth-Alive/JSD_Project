@@ -31,3 +31,4 @@ class JobSubmission(models.Model):
     
     def name(self):
         return f'{self.nom} {self.prenom}'
+    
