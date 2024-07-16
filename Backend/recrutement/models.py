@@ -8,6 +8,7 @@ class JobOffer(models.Model):
     criteres = models.TextField()
     document = models.FileField(upload_to='job_documents/', max_length=255)
     questions = models.JSONField()
+    archive = models.BooleanField(default=False)
     
     def __str__(self):
         return f'{self.poste} - {self.code}'
