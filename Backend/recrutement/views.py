@@ -78,7 +78,13 @@ def job_offer_create(request):
     else:
         job_offer_form = JobOfferForm()
         question_form = QuestionForm()
-    return render(request, 'admin/job_offer_create.html', {'form': form, 'title': title})
+        
+    context = {
+        'job_offer_form': job_offer_form,
+        'question_form': question_form,
+        'title': title,
+    }
+    return render(request, 'admin/job_offer_create.html', context)
 
 def job_offer_update(request, id):
     title = 'Edit'
