@@ -13,6 +13,9 @@ class JobOffer(models.Model):
     def __str__(self):
         return f'{self.poste} - {self.code}'
     
+    def archived(self):
+        self.archive = True
+    
     
 class JobSubmission(models.Model):
     jobOffer = models.ForeignKey(JobOffer,related_name='candidatures', on_delete=models.CASCADE)
