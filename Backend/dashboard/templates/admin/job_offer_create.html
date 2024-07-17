@@ -27,44 +27,98 @@
     </div>
   </div>
   <form class="container-fluid" method="post" enctype="multipart/form-data">
-    {% csrf_token %}
-    <div class="row clearfix">
-        <div class="card">
-            <div class="col-lg-12">
-                <div class="body">
-                  <form method="post" enctype="multipart/form-data">
-                      {% csrf_token %}
+      {% csrf_token %}
+      <div class="row clearfix">
+          <div class="card">
+              <div class="col-lg-12">
+                  <div class="body">
                       {{ job_offer_form.as_p }}
-                      
-                      <h3>Add Questions</h3>
                       <div id="question-container">
-                          <!-- This container will hold dynamically added questions -->
+                          <!-- Initial question template -->
+                          <div class="form-group question-template" name="questions[0]">
+                              <div class="form-group">
+                                  <label for="title">Question</label>
+                                  <input type="text" class="form-control" name="question"/>
+                              </div>
+                              <div class="form-group">
+                                  <label for="title">Type de la question</label>
+                                  <select class="form-control show-tick" name="categories" onchange="toggleChoices(this)">
+                                      <option value="choix_unique">Choix unique</option>
+                                      <option value="choix_multiple">Choix multiple</option>
+                                      <option value="text">Réponse courte</option>
+                                      <option value="text-area">Réponse longue</option>
+                                  </select>
+                              </div>
+                              <div class="form-group choices" style="display: none;">
+                                  <label for="title">Choix</label>
+                                  <input type="text" class="form-control" name="answer"/>
+                              </div>
+                          </div>
                       </div>
-                      <button type="button" onclick="addQuestion()">Add Question</button>
-                      
-                      {{ question_form.as_p }}  <!-- Render the hidden question form -->
-                      
-                      <button type="submit">Submit</button>
-                  </form>
-                  
-                  <script>
-                      let questionCount = 0;
-                  
-                      function addQuestion() {
-                          const container = document.getElementById('question-container');
-                          const questionHtml = `
-                              <input type="text" name="questions[${questionCount}][question_text]" value="" placeholder="Enter your question" />
-                              <br/>
-                          `;
-                          container.innerHTML += questionHtml;
-                          questionCount++;
-                      }
-                  </script>
-                </div>
-            </div>
-        </div>
-    </div>
-  </form>     
+                    
+                      <!-- Button to add a new question -->
+                      <button type="button" onclick="addQuestion()" class="btn btn-warning">Ajouter une question</button>
+                    
+                      <!-- Button to clear the most recent question -->
+                      <button type="button" onclick="clearLastQuestion()" class="btn btn-danger">Effacer la dernière question</button>
+                    
+                      <!-- Submit button -->
+                      <button type="submit" class="btn btn-block btn-primary m-t-20">Créer</button>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </form>
+  
+  <script>
+      let questionCount = 1;
+  
+      function addQuestion() {
+          const container = document.getElementById('question-container');
+          const questionHtml = `
+              <div class="form-group question-template" name="questions[${questionCount}]">
+                  <div class="form-group">
+                      <label for="title">Question</label>
+                      <input type="text" class="form-control" name="question"/>
+                  </div>
+                  <div class="form-group">
+                      <label for="title">Type de la question</label>
+                      <select class="form-control show-tick" name="categories" onchange="toggleChoices(this)">
+                          <option value="choix_unique">Choix unique</option>
+                          <option value="choix_multiple">Choix multiple</option>
+                          <option value="text">Réponse courte</option>
+                          <option value="text-area">Réponse longue</option>
+                      </select>
+                  </div>
+                  <div class="form-group choices" style="display: none;">
+                      <label for="title">Choix</label>
+                      <input type="text" class="form-control" name="answer"/>
+                  </div>
+              </div>
+          `;
+          container.innerHTML += questionHtml;
+          questionCount++;
+      }
+    
+      function clearLastQuestion() {
+          const container = document.getElementById('question-container');
+          const lastQuestion = container.lastElementChild;
+          if (lastQuestion) {
+              container.removeChild(lastQuestion);
+              questionCount--;
+          }
+      }
+    
+      function toggleChoices(selectElement) {
+          const choicesDiv = selectElement.closest('.question-template').querySelector('.choices');
+          if (selectElement.value === 'choix_unique' || selectElement.value === 'choix_multiple') {
+              choicesDiv.style.display = 'block';
+          } else {
+              choicesDiv.style.display = 'none';
+          }
+      }
+  </script>
+  
 </div>
 {% elif title == 'Edit' %}
 <div id="main-content">

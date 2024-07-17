@@ -6,7 +6,7 @@ class JobOffer(models.Model):
     poste = models.CharField(max_length=100)
     description = models.TextField()
     criteres = models.TextField()
-    document = models.FileField(upload_to='job_documents/', max_length=255)
+    document = models.FileField(upload_to='job_documents/', max_length=255, blank=True, null=True)
     questions = models.JSONField()
     archive = models.BooleanField(default=False)
     

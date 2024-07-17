@@ -4,6 +4,7 @@ from .forms import JobOfferForm, JobSubmissionForm, QuestionForm
 
 from django.http import HttpResponseRedirect
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
+import json
 
 def job_offers(request):
     offers_list = JobOffer.objects.order_by('-dateEmission')  # Order by date descending
@@ -65,26 +66,26 @@ def job_offer_create(request):
     title = 'Create'
     if request.method == 'POST':
         job_offer_form = JobOfferForm(request.POST, request.FILES)
-        question_form = QuestionForm(request.POST)
         
-        if job_offer_form.is_valid() and question_form.is_valid():
-            # Process the job offer form data
+        if job_offer_form.is_valid():
+            # Récupérer les questions depuis le POST
+            questions = request.POST.getlist('questions')
+            # Transformer les questions en JSON
+            formatted_questions = [json.loads(question) for question in questions]
+            # Enregistrer les questions dans le formulaire
             job_offer = job_offer_form.save(commit=False)
-            job_offer.questions = json.dumps(question_form.cleaned_data)  # Save questions as JSON string
+            job_offer.questions = json.dumps(formatted_questions)
             job_offer.save()
-
-            # Redirect to a success page, or do something else
             return redirect('success_url_name')
     else:
         job_offer_form = JobOfferForm()
-        question_form = QuestionForm()
         
     context = {
         'job_offer_form': job_offer_form,
-        'question_form': question_form,
         'title': title,
     }
     return render(request, 'admin/job_offer_create.html', context)
+
 
 def job_offer_update(request, id):
     title = 'Edit'
