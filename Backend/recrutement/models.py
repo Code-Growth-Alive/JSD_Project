@@ -1,7 +1,7 @@
 from django.db import models
 
 class JobOffer(models.Model):
-    code = models.CharField(max_length=50, unique=True)
+    code = models.CharField(max_length=50)
     dateEmission = models.DateField(auto_now_add=True)
     poste = models.CharField(max_length=100)
     description = models.TextField()

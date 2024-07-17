@@ -69,12 +69,11 @@ def job_offer_create(request):
         
         if job_offer_form.is_valid():
             # Récupérer les questions depuis le POST
-            questions = request.POST.getlist('questions')
-            # Transformer les questions en JSON
-            formatted_questions = [json.loads(question) for question in questions]
+            questions = request.POST.get('questions')
             # Enregistrer les questions dans le formulaire
             job_offer = job_offer_form.save(commit=False)
-            job_offer.questions = json.dumps(formatted_questions)
+            job_offer.questions = questions
+            print(questions)
             job_offer.save()
             return redirect('admin_job_offers')
     else:
