@@ -76,7 +76,7 @@ def job_offer_create(request):
             job_offer = job_offer_form.save(commit=False)
             job_offer.questions = json.dumps(formatted_questions)
             job_offer.save()
-            return redirect('success_url_name')
+            return redirect('admin_job_offers')
     else:
         job_offer_form = JobOfferForm()
         

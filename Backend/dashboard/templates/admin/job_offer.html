@@ -108,18 +108,37 @@
                 <div class="card single_post2">
                     <div class="body">                    
                         <div class="content" style="padding: 0 !important;">
-                            <h4 class="title">{{ offer }}</h4>
+                            <h4 class="title">{{ offer.poste }}</h4>
                             <p class="date">
-                                <small>{{ offer.dateEmission.date }}</small>
+                                <small>{{ offer.dateEmission|date:"d/m/Y" }}</small>
                             </p>
-
                             <p class="text">{{ offer.description|safe }}</p>
-                            <p><a href="">Télécharger le dossier</a></p>
+                            <p class="criteres">{{ offer.criteres|safe }}</p>
+                            
+                            {% if offer.document %}
+                            <p>
+                                <a href="{{ offer.document.url }}">Télécharger le dossier</a>
+                            </p>
+                            {% endif %}
+                            
                             <hr>
-                            <a class="btn btn-warning icon-note mx-1" href="{% url 'job_offer_update' offer.id %}"></a>
-                            <a class="btn btn-danger icon-trash mx-1" href="{% url 'job_offer_delete' offer.id %}"></a>
+                            
+                            <p class="questions">
+                                <strong>Questions:</strong> 
+                                <ul>
+                                    {% for question in offer.questions %}
+                                    <li>{{ question }}</li>
+                                    {% endfor %}
+                                </ul>
+                            </p>
+                            
+                            <div class="actions">
+                                <a class="btn btn-warning icon-note mx-1" href="{% url 'job_offer_update' offer.id %}">Modifier</a>
+                                <a class="btn btn-danger icon-trash mx-1" href="{% url 'job_offer_delete' offer.id %}">Supprimer</a>
+                            </div>
                         </div>
-                    </div>                        
+                    </div>
+                                            
                 </div>
 
                 <div class="card">
