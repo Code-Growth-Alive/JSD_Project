@@ -19,7 +19,7 @@
             <a href="{% url 'admin' %}"><i class="icon-home"></i></a>
           </li>
           <li class="breadcrumb-item">
-            <a href="{% url 'admin_job_offers' %}">Offre</a>
+            <a href="{% url 'admin_job_offers' %}">Offres</a>
           </li>
         </ul>
         <a href="{% url 'create_projet' %}" class="btn btn-sm btn-primary">Nouvelle offre</a>
@@ -124,40 +124,69 @@
         document.getElementById('questions-form').addEventListener('submit', function(event) {
           event.preventDefault(); // Empêche l'envoi du formulaire immédiatement
           
-          var questions = []; // Réinitialisation du tableau de questions avant de le remplir
+          // Sélection de tous les templates de question
+          var templates = document.querySelectorAll('.question-template');
           
-          document.querySelectorAll('.question-template').forEach(function(template) {
-              var question = template.querySelector('.question-input').value;
-              var type = template.querySelector('select[name="categories"]').value;
-              var reponse = "";
+          // Tableau pour stocker les questions
+          var questions = [];
+      
+          // Parcours de chaque template de question
+          templates.forEach(function(template) {
+              // Récupération de la question et du type
+              var question = template.querySelector('.question-input').value.trim();
+              var type = "text"; // Type de question texte par défaut
               var choices = [];
       
-              if (type === 'choix_unique' || type === 'choix_multiple') {
-                  var choicesInput = template.querySelector('.choices-input').value;
-                  choices = choicesInput ? choicesInput.split(',').map(choice => choice.trim()) : [];
+              // Vérification du type de question (choix multiples)
+              var selectElement = template.querySelector('select[name="categories"]');
+              if (selectElement) {
+                  type = selectElement.value.trim();
               }
       
-              questions.push({
+              // Récupération des choix si le type est choix_unique ou choix_multiple
+              if (type === 'choix_unique' || type === 'choix_multiple') {
+                  var choicesInput = template.querySelector('.choices-input').value.trim();
+                  if (choicesInput) {
+                      choices = choicesInput.split(',').map(function(choice) {
+                          return choice.trim();
+                      });
+                  }
+              }
+      
+              // Création de l'objet question
+              var questionObj = {
                   question: question,
-                  reponse: reponse,
+                  reponse: "", // Réponse initialement vide
                   type: type,
                   choices: choices
-              });
+              };
+      
+              // Ajout de la question à notre tableau de questions
+              questions.push(questionObj);
           });
       
-          // Convertir les questions en chaîne de liste
-          var questionsList = questions.map(function(q) {
-              var choicesStr = q.choices.length > 0 ? `Choices: ${q.choices.join(', ')}` : '';
-              return `Question: ${q.question}, Type: ${q.type}, Réponse: ${q.reponse} ${choicesStr}`.trim();
-          }).join('\n');
+          // Construction de la chaîne JSON manuellement
+          var questionsJson = '[';
+          questions.forEach(function(q, index) {
+              questionsJson += '{';
+              questionsJson += '"question": "' + q.question + '", ';
+              questionsJson += '"reponse": "' + q.reponse + '", ';
+              questionsJson += '"type": "' + q.type + '", ';
+              questionsJson += '"choices": ' + JSON.stringify(q.choices);
+              questionsJson += '}';
+              if (index < questions.length - 1) {
+                  questionsJson += ',';
+              }
+          });
+          questionsJson += ']';
       
-          // Assigner la chaîne de liste au champ caché
-          document.getElementById('questions').value = questionsList;
+          // Assigner la chaîne JSON au champ caché
+          document.getElementById('questions').value = questionsJson;
       
           // Soumettre le formulaire
           document.getElementById('questions-form').submit();
-      });      
-        
+      });
+      
     </script>
   
 </div>
@@ -166,7 +195,7 @@
   <div class="block-header">
     <div class="row clearfix">
       <div class="col-md-6 col-sm-12">
-        <h2>Modifier Projet</h2>
+        <h2>Modifier Offre</h2>
       </div>
       <div class="col-md-6 col-sm-12 text-right">
         <ul class="breadcrumb">
@@ -187,21 +216,6 @@
         <div class="card">
             <div class="col-lg-12">
                 <div class="body">
-                    <div class="card">
-                        <div class="header">
-                            <h2>
-                                Images principales à mettre sur le projet <small> Seuls les formats jpg et png sont autorisés</small>
-                            </h2>
-                        </div>
-                        <div class="body">
-                          <input type="file" class="dropify" data-allowed-file-extensions="jpg png" name="thumbnails" multiple/>
-                            {% if form.thumbnails.errors %}
-                                <div class="alert alert-danger">
-                                    {{ form.thumbnails.errors }}
-                                </div>
-                            {% endif %}
-                        </div>
-                    </div>
                     {{ form.as_p }}
                     <button type="submit" class="btn btn-block btn-primary m-t-20">Modifier</button>
                 </div>
@@ -210,54 +224,6 @@
     </div>
   </form>     
 </div>
-{% elif title == 'Bailleur' %}
-<div id="main-content">
-  <div class="block-header">
-    <div class="row clearfix">
-      <div class="col-md-6 col-sm-12">
-        <h2>Modifier Projet</h2>
-      </div>
-      <div class="col-md-6 col-sm-12 text-right">
-        <ul class="breadcrumb">
-          <li class="breadcrumb-item">
-            <a href="{% url 'admin' %}"><i class="icon-home"></i></a>
-          </li>
-          <li class="breadcrumb-item">
-            <a href="{% url 'admin_job_offers' %}">Projets</a>
-          </li>
-        </ul>
-        <a href="{% url 'create_projet' %}" class="btn btn-sm btn-primary">Modifier Projet</a>
-      </div>
-    </div>
-  </div>
-  <form class="container-fluid" method="post" enctype="multipart/form-data">
-    {% csrf_token %}
-    <div class="row clearfix">
-        <div class="card">
-            <div class="col-lg-12">
-                <div class="body">
-                    <div class="card">
-                        <div class="header">
-                            <h2>
-                                Images principales à mettre sur le projet <small> Seuls les formats jpg et png sont autorisés</small>
-                            </h2>
-                        </div>
-                        <div class="body">
-                          <input type="file" class="dropify" data-allowed-file-extensions="jpg png" name="thumbnails" multiple/>
-                            {% if form.thumbnails.errors %}
-                                <div class="alert alert-danger">
-                                    {{ form.thumbnails.errors }}
-                                </div>
-                            {% endif %}
-                        </div>
-                    </div>
-                    {{ form.as_p }}
-                    <button type="submit" class="btn btn-block btn-primary m-t-20">Modifier</button>
-                </div>
-            </div>
-        </div>
-    </div>
-  </form>     
-</div>
+
 {% endif %}
 {% endblock %}
