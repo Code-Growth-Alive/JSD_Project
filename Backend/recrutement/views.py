@@ -27,9 +27,11 @@ def job_offers(request):
 
 def job_offer(request, id):
     offer = JobOffer.objects.get(id=id)
+    quest = offer.questions
+    questions = json.loads(quest)
     title = 'Offre'
     candidatures = JobSubmission.objects.filter(jobOffer=offer)
-    return render(request, 'admin/job_offer.html', {'offer': offer, 'title': title, 'candidatures': candidatures}) 
+    return render(request, 'admin/job_offer.html', {'offer': offer, 'title': title, 'candidatures': candidatures, 'questions': questions}) 
 
 def job_submission_offer(request, id):
     offer = get_object_or_404(JobOffer, id=id)

@@ -126,15 +126,15 @@
                             <p class="questions">
                                 <strong>Questions:</strong> 
                                 <ul>
-                                    {% for question in offer.questions %}
-                                    <li>{{ question }}</li>
+                                    {% for question in questions %}
+                                    <li>{{ question.question }}</li>
                                     {% endfor %}
                                 </ul>
                             </p>
                             
                             <div class="actions">
-                                <a class="btn btn-warning icon-note mx-1" href="{% url 'job_offer_update' offer.id %}">Modifier</a>
-                                <a class="btn btn-danger icon-trash mx-1" href="{% url 'job_offer_delete' offer.id %}">Supprimer</a>
+                                <a class="btn btn-warning icon-note mx-1" href="{% url 'job_offer_update' offer.id %}"></a>
+                                <a class="btn btn-danger icon-trash mx-1" href="{% url 'job_offer_delete' offer.id %}"></a>
                             </div>
                         </div>
                     </div>
