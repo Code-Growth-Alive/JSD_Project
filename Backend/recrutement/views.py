@@ -33,6 +33,8 @@ def job_offer(request, id):
     candidatures = JobSubmission.objects.filter(jobOffer=offer)
     return render(request, 'admin/job_offer.html', {'offer': offer, 'title': title, 'candidatures': candidatures, 'questions': questions}) 
 
+
+
 def job_submission_offer(request, id):
     offer = get_object_or_404(JobOffer, id=id)
     submissions_list = JobSubmission.objects.filter(jobOffer=offer)
