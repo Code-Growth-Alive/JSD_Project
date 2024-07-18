@@ -17,7 +17,7 @@ class QuestionForm(forms.Form):
         }
 
 class JobOfferForm(forms.ModelForm):
-    questions = forms.JSONField(widget=forms.HiddenInput(), required=False)  # Hidden input for storing JSON data
+    questions = forms.CharField(widget=forms.HiddenInput(), required=False)  # Hidden input for storing JSON data
 
     class Meta:
         model = JobOffer

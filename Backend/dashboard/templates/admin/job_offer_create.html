@@ -122,29 +122,42 @@
         }
 
         document.getElementById('questions-form').addEventListener('submit', function(event) {
-            questions = []; // Reset questions array before populating
-
-            document.querySelectorAll('.question-template').forEach(function(template) {
-                var question = template.querySelector('.question-input').value;
-                var type = template.querySelector('select[name="categories"]').value;
-                var reponse = "";
-                var choices = [];
-
-                if (type === 'choix_unique' || type === 'choix_multiple') {
-                    var choicesInput = template.querySelector('.choices-input').value;
-                    choices = choicesInput ? choicesInput.split(',').map(choice => choice.trim()) : [];
-                }
-
-                questions.push({ question: question, reponse: reponse, type: type, choices: choices });
-            });
-
-            document.getElementById('questions').value = JSON.stringify(questions);
-            // alert('Questions submitted: ' + document.getElementById('questions').value);
-            // Uncomment above alert for testing
-
-            // Optionally, submit the form
-            // document.getElementById('questions-form').submit();
-        });
+          event.preventDefault(); // Empêche l'envoi du formulaire immédiatement
+          
+          var questions = []; // Réinitialisation du tableau de questions avant de le remplir
+          
+          document.querySelectorAll('.question-template').forEach(function(template) {
+              var question = template.querySelector('.question-input').value;
+              var type = template.querySelector('select[name="categories"]').value;
+              var reponse = "";
+              var choices = [];
+      
+              if (type === 'choix_unique' || type === 'choix_multiple') {
+                  var choicesInput = template.querySelector('.choices-input').value;
+                  choices = choicesInput ? choicesInput.split(',').map(choice => choice.trim()) : [];
+              }
+      
+              questions.push({
+                  question: question,
+                  reponse: reponse,
+                  type: type,
+                  choices: choices
+              });
+          });
+      
+          // Convertir les questions en chaîne de liste
+          var questionsList = questions.map(function(q) {
+              var choicesStr = q.choices.length > 0 ? `Choices: ${q.choices.join(', ')}` : '';
+              return `Question: ${q.question}, Type: ${q.type}, Réponse: ${q.reponse} ${choicesStr}`.trim();
+          }).join('\n');
+      
+          // Assigner la chaîne de liste au champ caché
+          document.getElementById('questions').value = questionsList;
+      
+          // Soumettre le formulaire
+          document.getElementById('questions-form').submit();
+      });      
+        
     </script>
   
 </div>

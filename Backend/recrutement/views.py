@@ -72,8 +72,7 @@ def job_offer_create(request):
             questions = request.POST.get('questions')
             # Enregistrer les questions dans le formulaire
             job_offer = job_offer_form.save(commit=False)
-            job_offer.questions = questions
-            print(questions)
+            job_offer.questions = questions.replace('\\', '')
             job_offer.save()
             return redirect('admin_job_offers')
     else:
