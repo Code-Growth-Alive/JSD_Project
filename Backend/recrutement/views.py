@@ -94,8 +94,9 @@ def job_offer_create(request):
 
 
 def job_offer_update(request, id):
-    title = 'Modifier Offre'
+    title = 'Edit'
     job_offer = get_object_or_404(JobOffer, id=id)
+    questions = json.loads(job_offer.questions)
     if request.method == 'POST':
         form = JobOfferForm(request.POST, request.FILES, instance=job_offer)
         if form.is_valid():
@@ -110,7 +111,7 @@ def job_offer_update(request, id):
             return redirect('job_offer', id=updated_job_offer.id)
     else:
         form = JobOfferForm(instance=job_offer)
-    return render(request, 'admin/job_offer_update.html', {'form': form, 'title': title, 'job_offer': job_offer})
+    return render(request, 'admin/job_offer_create.html', {'form': form, 'title': title, 'job_offer': job_offer, 'questions': questions})
 
 def job_submission_create(request):
     title = 'Submit'
