@@ -29,13 +29,13 @@
                     <div class="body">                    
                         <div class="content">
                             <h4 class="title">{{ offer }}</h4>
-                            <p class="date text-warning">
-                                <small>{{ offer.dateEmission }}</small> || {{ offer. }}
+                            <p class="date">
+                                <small>{{ offer.dateEmission }}</small> || {{ offer.candidatures.count }} candidatiures
                             </p>
                             <p class="text">{{ offer.description|safe|truncatechars:400 }}</p>
                             <a class="btn btn-primary icon-eye mx-2" href="{% url 'admin_job_offer' offer.id %}"></a>
                             <a class="btn btn-warning icon-note mx-1" href="{% url 'job_offer_update' offer.id %}"></a>
-                            <a class="btn btn-danger icon-trash mx-1" href="{% url 'job_offer_update' offer.id %}"></a>
+                            <a class="btn btn-danger icon-trash mx-1" href="{% url 'job_offer_delete' offer.id %}"></a>
                         </div>
                     </div>                        
                 </div>
@@ -113,16 +113,18 @@
                                 <small>{{ offer.dateEmission|date:"d/m/Y" }}</small>
                             </p>
                             <p class="text">{{ offer.description|safe }}</p>
+                            <hr>
+                            <p><strong>Critéres</strong></p>
                             <p class="criteres">{{ offer.criteres|safe }}</p>
                             
                             {% if offer.document %}
+                            <hr>
                             <p>
-                                <a href="{{ offer.document.url }}">Télécharger le dossier</a>
+                                Cliquez ici pour télécharger le dossier: 
+                                <a href="{{ offer.document.url }}" class="mb-2 btn btn-secondary"><i class="fa fa-download" ></i></a>
                             </p>
                             {% endif %}
-                            
                             <hr>
-                            
                             <p class="questions">
                                 <strong>Questions:</strong> 
                                 <ol>
@@ -131,11 +133,6 @@
                                     {% endfor %}
                                 </ol>
                             </p>
-                            
-                            <div class="actions">
-                                <a class="btn btn-warning icon-note mx-1" href="{% url 'job_offer_update' offer.id %}"></a>
-                                <a class="btn btn-danger icon-trash mx-1" href="{% url 'job_offer_delete' offer.id %}"></a>
-                            </div>
                         </div>
                     </div>
                                            
@@ -177,7 +174,7 @@
                     </div>
                     <div class="body widget">
                         <div class="list-group">
-                            <a href="{% url '' offer.id %}" class="mb-2 btn btn-primary">Voir les candidatures</a>
+                            <a href="{% url 'job_offer_update' offer.id %}" class="mb-2 btn btn-secondary">Archiver l'offre</a>
                             <a href="{% url 'job_offer_update' offer.id %}" class="mb-2 btn btn-warning">Modifier l'offre</a>
                             <a href="{% url 'job_offer_delete' offer.id %}" class="mb-2 btn btn-danger">Effacer l'offre</a>
                         </div>
@@ -267,20 +264,6 @@
                 
             </div>
             <div class="col-lg-4 col-md-12 right-box">
-                <div class="card">
-                    <div class="header">
-                        <h2>Actions Disponibles</h2>
-                    </div>
-                    <div class="body widget">
-                        <div class="list-group">
-                            {% if submission.status == 'En attente' or submission.status == 'Refusé' %}
-                            <a href="{% url 'accepter_candidature' submission.id %}" class="list-group-item list-group-item-action btn btn-success">Accepter la candidature</a>
-                            {% elif submission.status == 'En attente' or submission.status == 'Accepté' %}
-                            <a href="{% url 'refuser_candidature' submission.id %}" class="list-group-item list-group-item-action btn btn-danger">Refuser la candidature</a>
-                            {% endif %}
-                        </div>
-                    </div>
-                </div>
                 <div class="card">
                     <div class="header">
                         <h2>Trier les candidatures</h2>
