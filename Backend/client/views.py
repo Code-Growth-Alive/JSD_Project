@@ -9,7 +9,9 @@ from django.http import HttpResponseRedirect, JsonResponse
 categories = set(Article.objects.values_list('categories', flat=True))
 categories = sorted(categories)
 
-offers = JobOffer.objects.order_by('-dateEmission')  # Order by date descending
+projets = Projet.objects.order_by('-created_at')[:3]
+
+offers = JobOffer.objects.order_by('-dateEmission')[:3]  # Order by date descending
 
 footer_articles = Article.objects.order_by('-views')[:2]
 recent_articles = Article.objects.order_by('-created_at')[:3]
@@ -17,6 +19,7 @@ recent_articles = Article.objects.order_by('-created_at')[:3]
 def home(request):
     context = {
         'offers': offers,
+        'projet': projets,
         'recent_articles': recent_articles,
         'categories': categories,
         'footer_articles': footer_articles,

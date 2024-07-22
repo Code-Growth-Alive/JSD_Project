@@ -78,6 +78,7 @@ class Projet(models.Model):
     description = models.TextField()
     bailleurs = models.ForeignKey(Partenaire, related_name='projet', on_delete=models.SET_NULL, null=True, blank=True)
     publication = models.OneToOneField(Article, related_name='projet', on_delete=models.SET_NULL, null=True, blank=True)
+    short = models.CharField(max_length=400, default='Aucun contenu disponible')
     
     def __str__(self):
         return f'{self.nom} - {self.bailleurs}'
