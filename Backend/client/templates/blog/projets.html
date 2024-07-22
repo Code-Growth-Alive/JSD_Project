@@ -43,7 +43,7 @@
                                 <span>{{ projet.created_at|date:"b Y" }}</span>
                             </div>
                             <div class="blog-content">
-                                <h4><a href="{% url 'projet' projet.id %}">{{ projet.nom }}</a></h4>
+                                <h4><a href="{% url 'projet' projet.id %}" style="text-decoration:none !important;">{{ projet.nom }}</a></h4>
                                 <div class="excerpt">{{ projet.short|truncatechars:300 }} </div>
                                 <br>
                                 <a href="{% url 'projet' projet.id %}" class="btn-two">Lire Plus</a>
@@ -127,7 +127,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="single-description" style="background-color: brown;">{{ projet.description|safe }}</div>
+                        <div class="single-description">{{ projet.description|safe }}</div>
                         
                         <div class="tag-share">
                             <div>
@@ -152,13 +152,14 @@
                                     <li class="comment">
                                         <article class="comment-item">
                                             <div class="comment-content">
-                                                <div class="comment-meta">
+                                                <img class="img-fluid col-md-3" src="{{ comment.logo.url }}" alt="img" style="height: 80px; width:20%; object-fit: cover; border-radius:15px !important;">
+                                                <div class="comment-meta col-md-9">
                                                     <div class="user-name">
                                                         <h5><a href="#">{{ comment.nom }}</a></h5>
                                                         <span>{{ comment.lien }}</span>
                                                     </div>
                                                 </div>
-                                                <p>{{ comment.logo.url }}</p>
+                                                
                                             </div>
                                         </article>
                                     </li>
