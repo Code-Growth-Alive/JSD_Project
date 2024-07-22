@@ -177,7 +177,7 @@
                                 <span>{{ article.created_at|date:"b Y" }}</span>
                             </div>
                             <div class="blog-content">
-                                <h4><a href="{% url 'article' article.id %}">{{ article.title }}</a></h4>
+                                <h4>{{ article.title }}</h4>
                                 <div class="meta-post">
                                     <span>{{ article.get_comment_count }} Commentaires</span>
                                     <span>{{ article.likes }} Likes</span>

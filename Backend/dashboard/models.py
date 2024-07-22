@@ -86,7 +86,8 @@ class Projet(models.Model):
     def get_absolute_url(self):
         return f"/{string_to_slug(self.nom)}/"
     
-    
+    def get_bailleurs_count(self):
+        return self.bailleurs.count()
             
     class Meta:
         ordering = ('nom',)
