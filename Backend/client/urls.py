@@ -1,5 +1,6 @@
 from django.urls import path, include
 from .views import *
+from recrutement.views import *
 
 urlpatterns = [
     path('articles/', articles, name='articles'),
@@ -14,4 +15,5 @@ urlpatterns = [
     path('about/', about, name='about'),
     path('projet/<int:id>', projet, name='projet'),
     path('projets/', projets, name='projets'),
+    path('submission/<int:id>', job_submission_create, name='submit_job'),
 ]

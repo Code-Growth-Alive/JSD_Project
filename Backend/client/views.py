@@ -2,19 +2,21 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 from django.urls import reverse
 from dashboard.models import Article, Comment, Projet, Partenaire, ArticleImage
+from recrutement.models import JobOffer, JobSubmission
 from django.db.models import Q
 from django.http import HttpResponseRedirect, JsonResponse
 
 categories = set(Article.objects.values_list('categories', flat=True))
 categories = sorted(categories)
 
-
+offers = JobOffer.objects.order_by('-dateEmission')  # Order by date descending
 
 footer_articles = Article.objects.order_by('-views')[:2]
 recent_articles = Article.objects.order_by('-created_at')[:3]
 
 def home(request):
     context = {
+        'offers': offers,
         'recent_articles': recent_articles,
         'categories': categories,
         'footer_articles': footer_articles,
