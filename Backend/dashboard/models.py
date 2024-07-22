@@ -21,6 +21,7 @@ class Article(models.Model):
     created_at = models.DateTimeField(_('created_at'), auto_now_add=True)
     last_updated = models.DateTimeField(_('last_updated'), auto_now=True, null=True)
     views = models.IntegerField(default=0)
+    
     short = models.CharField(max_length=400, default='Aucun contenu disponible')
     
     def __str__(self):
@@ -78,7 +79,6 @@ class Partenaire(models.Model):
     class Meta:
         ordering = ('nom',)
 
-
 class Projet(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     nom = models.CharField(max_length=256)
@@ -101,8 +101,8 @@ class Projet(models.Model):
 
     class Meta:
         ordering = ('nom',)
-
     
 class ProjetImage(models.Model):
     projet = models.ForeignKey(Projet, related_name='images', on_delete=models.CASCADE)
     image = models.ImageField(upload_to=f'projets/')
+    
