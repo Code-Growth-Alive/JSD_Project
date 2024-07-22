@@ -58,39 +58,50 @@ class Comment(models.Model):
     class Meta:
         ordering = ('-created_at',)
         
+from django.db import models
+from django.utils.text import slugify
+
 class Partenaire(models.Model):
     nom = models.CharField(max_length=256)
     lien = models.URLField()
     logo = models.ImageField(upload_to='logos')
-    
+
     def __str__(self):
         return self.nom
-    
+
     def get_absolute_url(self):
-        return f"/{string_to_slug(self.nom)}/"
-    
+        return f"/{slugify(self.nom)}/"
+
+    def get_projets_count(self):
+        return self.projets.count()
+
     class Meta:
         ordering = ('nom',)
+
 
 class Projet(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     nom = models.CharField(max_length=256)
     description = models.TextField()
-    bailleurs = models.ForeignKey(Partenaire, related_name='projet', on_delete=models.SET_NULL, null=True, blank=True)
-    publication = models.OneToOneField(Article, related_name='projet', on_delete=models.SET_NULL, null=True, blank=True)
+    bailleurs = models.ManyToManyField(Partenaire, related_name='projets', blank=True)
+    publication = models.OneToOneField('Article', related_name='projet', on_delete=models.SET_NULL, null=True, blank=True)
     short = models.CharField(max_length=400, default='Aucun contenu disponible')
-    
+
     def __str__(self):
-        return f'{self.nom} - {self.bailleurs}'
-    
+        return f'{self.nom} - {", ".join([bailleur.nom for bailleur in self.bailleurs.all()])}'
+
     def get_absolute_url(self):
-        return f"/{string_to_slug(self.nom)}/"
-    
+        return f"/{slugify(self.nom)}/"
+
+    def add_bailleur(self, bailleur):
+        self.bailleurs.add(bailleur)
+
     def get_bailleurs_count(self):
-        return Projet.objects.filter(bailleurs=self.bailleurs).count()
-            
+        return self.bailleurs.count()
+
     class Meta:
         ordering = ('nom',)
+
     
 class ProjetImage(models.Model):
     projet = models.ForeignKey(Projet, related_name='images', on_delete=models.CASCADE)
