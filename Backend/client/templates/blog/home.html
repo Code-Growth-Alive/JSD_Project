@@ -220,29 +220,75 @@
         </div>
         <div class="row">
             <div class="causes">
-                {% for art in recent_articles %}
+                {% for art in projets %}
                 <div class="col-sm-4 col-xs-12">
                     <div class="single-causes-box">
                         <div class="causes-img">
                             {% if art.images.all %}
                                 {% with art.images.first.image as first_image %}
-                                <a href="{% url 'article' art.id %}"><img src="{{ first_image.url }}" style="width: 100%; height: 200px; object-fit: cover;"></a>
+                                <a href="{% url 'projet' art.id %}"><img src="{{ first_image.url }}" style="width: 100%; height: 200px; object-fit: cover;"></a>
                                 {% endwith %}
                             {% else %}
-                                <a href="{% url 'article' art.id %}"><img src="{% static 'images/causes-01.jpg' %}" style="width: 100%; height: 200px; object-fit: cover;"></a>
+                                <a href="{% url 'projet' art.id %}"><img src="{% static 'images/causes-01.jpg' %}" style="width: 100%; height: 200px; object-fit: cover;"></a>
                             {% endif %}
                         </div>
                         <div class="causes-content" style="min-height: 300px; display: flex; flex-direction: column; justify-content: space-between;">
                             <div>
-                                <h4><a href="{% url 'article' art.id %}">{{ art.title }}</a></h4>
+                                <h4><a href="{% url 'projet' art.id %}">{{ art.nom }}</a></h4>
                                 <div class="time-shedule">
                                     <span><i class="fa fa-clock-o" aria-hidden="true"></i>{{ art.created_at|timesince }}</span>
-                                    <span><i class="fa fa-eye" aria-hidden="true"></i>{{ art.views }}</span>
+                                    <span><i class="fa fa-eye" aria-hidden="true"></i>{{ art.bailleurs.count }}</span>
                                 </div>
                                 <p>{{ art.short|truncatechars:150 }}</p>
                             </div>
                             <div>
-                                <a href="{% url 'article' art.id %}" class="btn-two">Savoir plus</a>
+                                <a href="{% url 'projet' art.id %}" class="btn-two">Savoir plus</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>                
+                {% empty %}
+                <p>Aucun projet n'est disponible pour le moment.</p>
+                {% endfor %}
+            </div>
+            <div class="load-all-element">
+                <a href="{% url 'projets' %}" class="button">Plus des projets</a>
+            </div>
+        </div>
+    </div>
+    <br><br><br>
+    <div class="container">
+        <div class="row">
+            <div class="section-heading">
+                <h3>Offres d'emplois recents</h3>
+                <p>Découvrez nos derniers projets et initiatives achevées. Nous nous engageons à partager des informations précieuses et des développements importants pour aider à améliorer notre communauté.</p>
+            </div>                    
+        </div>
+        <div class="row">
+            <div class="causes">
+                {% for art in projets %}
+                <div class="col-sm-4 col-xs-12">
+                    <div class="single-causes-box">
+                        <div class="causes-img">
+                            {% if art.images.all %}
+                                {% with art.images.first.image as first_image %}
+                                <a href="{% url 'projet' art.id %}"><img src="{{ first_image.url }}" style="width: 100%; height: 200px; object-fit: cover;"></a>
+                                {% endwith %}
+                            {% else %}
+                                <a href="{% url 'projet' art.id %}"><img src="{% static 'images/causes-01.jpg' %}" style="width: 100%; height: 200px; object-fit: cover;"></a>
+                            {% endif %}
+                        </div>
+                        <div class="causes-content" style="min-height: 300px; display: flex; flex-direction: column; justify-content: space-between;">
+                            <div>
+                                <h4><a href="{% url 'projet' art.id %}">{{ art.nom }}</a></h4>
+                                <div class="time-shedule">
+                                    <span><i class="fa fa-clock-o" aria-hidden="true"></i>{{ art.created_at|timesince }}</span>
+                                    <span><i class="fa fa-eye" aria-hidden="true"></i>{{ art.bailleurs.count }}</span>
+                                </div>
+                                <p>{{ art.short|truncatechars:150 }}</p>
+                            </div>
+                            <div>
+                                <a href="{% url 'projet' art.id %}" class="btn-two">Savoir plus</a>
                             </div>
                         </div>
                     </div>
