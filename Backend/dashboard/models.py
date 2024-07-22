@@ -87,7 +87,7 @@ class Projet(models.Model):
         return f"/{string_to_slug(self.nom)}/"
     
     def get_bailleurs_count(self):
-        return self.bailleurs.count()
+        return Projet.objects.filter(bailleurs=self.bailleurs).count()
             
     class Meta:
         ordering = ('nom',)
