@@ -154,7 +154,7 @@ def projets(request):
 
 def projet(request, id):
     projet = Projet.objects.get(id=id)
-    bailleurs = Partenaire.objects.filter(projet=projet)
+    bailleurs = Projet.objects.get(id=id).bailleurs.all()
     context = {
         'projet': projet,
         'bailleurs': bailleurs,
