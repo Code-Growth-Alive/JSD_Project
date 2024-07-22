@@ -27,13 +27,13 @@ document
       } else {
         messageElement.style.color = "red";
         setTimeout(() => {
-          messageElement.textContent = `Erreur: ${result}`;
+          messageElement.textContent = `${result}`;
         }, 3000);
       }
     } catch (error) {
       messageElement.style.color = "red";
       setTimeout(() => {
-        messageElement.textContent = `Erreur: ${error.message}`;
+        messageElement.textContent = `${error.message}`;
       }, 2000);
     }
   });
