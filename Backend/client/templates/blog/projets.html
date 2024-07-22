@@ -25,7 +25,7 @@
     <div class="container">
         <div class="row">
             <div class="row">
-                <div class="col-md-8 col-sm-6 col-xs-12">
+                <div class="col-md-12 col-sm-6 col-xs-12">
                     {% for projet in projets %}
                     <div class="single-blog">
                         <div class="single-blog-img">
@@ -43,8 +43,8 @@
                                 <span>{{ projet.created_at|date:"b Y" }}</span>
                             </div>
                             <div class="blog-content">
-                                <h4><a href="{% url 'projet' projet.id %}">{{ projet.nom }}</a></h4>
-                                <div class="excerpt">{{ projet.description|safe|truncatechars:300 }} </div>
+                                <h4><a href="{% url 'projet' projet.id %}" style="text-decoration:none !important;">{{ projet.nom }}</a></h4>
+                                <div class="excerpt">{{ projet.short|truncatechars:300 }} </div>
                                 <br>
                                 <a href="{% url 'projet' projet.id %}" class="btn-two">Lire Plus</a>
                             </div>
@@ -122,6 +122,9 @@
                             </div>
                             <div class="blog-content">
                                 <h4>{{ projet.nom }}</h4>
+                                <div class="meta-post">
+                                    <span>{{ projet.get_bailleurs_count }} Bailleurs</span>
+                                </div>
                             </div>
                         </div>
                         <div class="single-description">{{ projet.description|safe }}</div>
@@ -149,13 +152,14 @@
                                     <li class="comment">
                                         <article class="comment-item">
                                             <div class="comment-content">
-                                                <div class="comment-meta">
+                                                <img class="img-fluid col-md-3" src="{{ comment.logo.url }}" alt="img" style="height: 80px; width:20%; object-fit: cover; border-radius:15px !important;">
+                                                <div class="comment-meta col-md-9">
                                                     <div class="user-name">
                                                         <h5><a href="#">{{ comment.nom }}</a></h5>
                                                         <span>{{ comment.lien }}</span>
                                                     </div>
                                                 </div>
-                                                <p>{{ comment.logo.url }}</p>
+                                                
                                             </div>
                                         </article>
                                     </li>

@@ -2,19 +2,22 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 from django.urls import reverse
 from dashboard.models import Article, Comment, Projet, Partenaire, ArticleImage
+from recrutement.models import JobOffer, JobSubmission
 from django.db.models import Q
 from django.http import HttpResponseRedirect, JsonResponse
 
 categories = set(Article.objects.values_list('categories', flat=True))
 categories = sorted(categories)
 
-
-
 footer_articles = Article.objects.order_by('-views')[:2]
 recent_articles = Article.objects.order_by('-created_at')[:3]
 
 def home(request):
+    offers = JobOffer.objects.order_by('-dateEmission')[:3]
+    projets = Projet.objects.order_by('-created_at')[:3]
     context = {
+        'offers': offers,
+        'projets': projets,
         'recent_articles': recent_articles,
         'categories': categories,
         'footer_articles': footer_articles,
@@ -151,7 +154,7 @@ def projets(request):
 
 def projet(request, id):
     projet = Projet.objects.get(id=id)
-    bailleurs = Partenaire.objects.filter(projet=projet)
+    bailleurs = Projet.objects.get(id=id).bailleurs.all()
     context = {
         'projet': projet,
         'bailleurs': bailleurs,

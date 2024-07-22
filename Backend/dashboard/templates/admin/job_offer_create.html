@@ -192,230 +192,167 @@
 </div>
 {% elif title == 'Edit' %}
 <div id="main-content">
-  <div class="block-header">
-      <div class="row clearfix">
-          <div class="col-md-6 col-sm-12">
-              <h2>Modifier Offre</h2>
-          </div>
-          <div class="col-md-6 col-sm-12 text-right">
-              <ul class="breadcrumb">
-                  <li class="breadcrumb-item">
-                      <a href="{% url 'admin' %}"><i class="icon-home"></i></a>
-                  </li>
-                  <li class="breadcrumb-item">
-                      <a href="{% url 'admin_job_offers' %}">Offres</a>
-                  </li>
-              </ul>
-              <a href="{% url 'create_offer' %}" class="btn btn-sm btn-primary">Modifier Offre</a>
-          </div>
-      </div>
-  </div>
-  <form class="container-fluid" method="post" enctype="multipart/form-data">
-      {% csrf_token %}
-      <div class="row clearfix">
-          <div class="card">
-              <div class="col-lg-12">
-                  <div class="body">
-                      {{ form.as_p }}
-                      <div id="question-container">
-                          <!-- Affichage des questions existantes -->
-                          {% if job_offer.questions %}
-                              {% for question in questions %}
-                                  <div class="form-group question-template">
-                                      <div class="form-group">
-                                          <label for="title">Question</label>
-                                          <input type="text" class="form-control question-input" name="question" value="{{ question.question }}">
-                                      </div>
-                                      <div class="form-group">
-                                          <label for="title">Type de la question</label>
-                                          <select class="form-control show-tick" name="categories" onchange="toggleChoices(this)">
-                                              <option value="text" {% if question.type == 'text' %} selected {% endif %}>Réponse courte</option>
-                                              <option value="choix_multiple" {% if question.type == 'choix_multiple' %} selected {% endif %}>Choix multiple</option>
-                                              <option value="choix_unique" {% if question.type == 'choix_unique' %} selected {% endif %}>Choix unique</option>
-                                              <option value="text-area" {% if question.type == 'text-area' %} selected {% endif %}>Réponse longue</option>
-                                          </select>
-                                      </div>
-                                      <div class="form-group choices" style="display: {% if question.type == 'choix_multiple' or question.type == 'choix_unique' %} block {% else %} none {% endif %};">
-                                          <label for="title">Choix</label>
-                                          <input type="text" class="form-control choices-input" name="choices" placeholder="Séparez les choix par des virgules" value="{{ question.choices|join:', ' }}">
-                                      </div>
-                                  </div>
-                              {% endfor %}
-                          {% endif %}
-                      </div>
-                      <!-- Boutons d'action pour les questions -->
-                      <button type="button" onclick="addQuestion()" class="btn btn-warning">Ajouter une question</button>
-                      <button type="button" onclick="clearLastQuestion()" class="btn btn-danger">Effacer la dernière question</button>
-                      <!-- Champ caché pour stocker les questions JSON -->
-                      <input type="hidden" id="questions" name="questions" value="{{ job_offer.questions|safe }}">
-                      <!-- Bouton de soumission -->
-                      <button type="submit" class="btn btn-block btn-primary m-t-20">Modifier</button>
-                  </div>
-              </div>
-          </div>
-      </div>
-  </form>
-</div>
-
-<script>
-  let questionCount = {{ job_offer.questions|default_if_none:'[]'|length }};
-  
-  function addQuestion() {
-      const questionHtml = `
-          <div class="form-group question-template">
-              <div class="form-group">
-                  <label for="title">Question</label>
-                  <input type="text" class="form-control question-input" name="question"/>
-              </div>
-              <div class="form-group">
-                  <label for="title">Type de la question</label>
-                  <select class="form-control show-tick" name="categories" onchange="toggleChoices(this)">
-                      <option value="text">Réponse courte</option>
-                      <option value="choix_multiple">Choix multiple</option>
-                      <option value="choix_unique">Choix unique</option>
-                      <option value="text-area">Réponse longue</option>
-                  </select>
-              </div>
-              <div class="form-group choices" style="display: none;">
-                  <label for="title">Choix</label>
-                  <input type="text" class="form-control choices-input" name="choices" placeholder="Séparez les choix par des virgules"/>
-              </div>
-          </div>
-      `;
-      document.getElementById('question-container').insertAdjacentHTML('beforeend', questionHtml);
-      questionCount++;
-  }
-
-  function clearLastQuestion() {
-      const container = document.getElementById('question-container');
-      const lastQuestion = container.lastElementChild;
-      if (lastQuestion) {
-          container.removeChild(lastQuestion);
-          questionCount--;
-      }
-  }
-
-  function toggleChoices(selectElement) {
-      const choicesDiv = selectElement.closest('.question-template').querySelector('.choices');
-      if (selectElement.value === 'choix_unique' || selectElement.value === 'choix_multiple') {
-          choicesDiv.style.display = 'block';
-      } else {
-          choicesDiv.style.display = 'none';
-      }
-  }
-
-  document.addEventListener('DOMContentLoaded', function() {
-    let questionCount = {{ job_offer.questions|default_if_none:'[]'|length }};
-    
-    function addQuestion() {
-        const questionHtml = `
-            <div class="form-group question-template">
-                <div class="form-group">
-                    <label for="title">Question</label>
-                    <input type="text" class="form-control question-input" name="question"/>
-                </div>
-                <div class="form-group">
-                    <label for="title">Type de la question</label>
-                    <select class="form-control show-tick" name="categories" onchange="toggleChoices(this)">
-                        <option value="text">Réponse courte</option>
-                        <option value="choix_multiple">Choix multiple</option>
-                        <option value="choix_unique">Choix unique</option>
-                        <option value="text-area">Réponse longue</option>
-                    </select>
-                </div>
-                <div class="form-group choices" style="display: none;">
-                    <label for="title">Choix</label>
-                    <input type="text" class="form-control choices-input" name="choices" placeholder="Séparez les choix par des virgules"/>
+    <div class="block-header">
+        <div class="row clearfix">
+            <div class="col-md-6 col-sm-12">
+                <h2>Modifier Offre</h2>
+            </div>
+            <div class="col-md-6 col-sm-12 text-right">
+                <ul class="breadcrumb">
+                    <li class="breadcrumb-item">
+                        <a href="{% url 'admin' %}"><i class="icon-home"></i></a>
+                    </li>
+                    <li class="breadcrumb-item">
+                        <a href="{% url 'admin_job_offers' %}">Offres</a>
+                    </li>
+                </ul>
+                <a href="{% url 'create_offer' %}" class="btn btn-sm btn-primary">Modifier Offre</a>
+            </div>
+        </div>
+    </div>
+    <form id="questions-form" class="container-fluid" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="row clearfix">
+            <div class="card">
+                <div class="col-lg-12">
+                    <div class="body">
+                        {{ form.as_p }}
+                        <div id="question-container">
+                            <!-- Affichage des questions existantes -->
+                            {% if job_offer.questions %}
+                                {% for question in questions %}
+                                    <div class="form-group question-template">
+                                        <div class="form-group">
+                                            <label for="title">Question</label>
+                                            <input type="text" class="form-control question-input" name="question" value="{{ question.question }}">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="title">Type de la question</label>
+                                            <select class="form-control show-tick" name="categories" onchange="toggleChoices(this)">
+                                                <option value="text" {% if question.type == 'text' %} selected {% endif %}>Réponse courte</option>
+                                                <option value="choix_multiple" {% if question.type == 'choix_multiple' %} selected {% endif %}>Choix multiple</option>
+                                                <option value="choix_unique" {% if question.type == 'choix_unique' %} selected {% endif %}>Choix unique</option>
+                                                <option value="text-area" {% if question.type == 'text-area' %} selected {% endif %}>Réponse longue</option>
+                                            </select>
+                                        </div>
+                                        {% if question.type == 'choix_multiple' or question.type == 'choix_unique' %}
+                                            <div class="form-group choices" style="display: block;">
+                                                <label for="title">Choix</label>
+                                                <input type="text" class="form-control choices-input" name="choices" placeholder="Séparez les choix par des virgules" value="{{ question.choices|join:', ' }}">
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                {% endfor %}
+                            {% endif %}
+                        </div>
+                        <!-- Boutons d'action pour les questions -->
+                        <button type="button" onclick="addQuestion()" class="btn btn-warning">Ajouter une question</button>
+                        <button type="button" onclick="clearLastQuestion()" class="btn btn-danger">Effacer la dernière question</button>
+                        <!-- Champ caché pour stocker les questions JSON -->
+                        <input type="hidden" id="questions" name="questions" value="{{ job_offer.questions|default_if_none:'[]'|safe }}">
+                        <!-- Bouton de soumission -->
+                        <button type="submit" class="btn btn-block btn-primary m-t-20">Modifier</button>
+                    </div>
                 </div>
             </div>
-        `;
-        document.getElementById('question-container').insertAdjacentHTML('beforeend', questionHtml);
-        questionCount++;
-    }
+        </div>
+    </form>
+  </div>
+  
+  <script>
+        questions = JSON.parse(document.getElementById('question-container').value || '[]');
+        questionCount = questions.length;
 
-    function clearLastQuestion() {
-        const container = document.getElementById('question-container');
-        const lastQuestion = container.lastElementChild;
-        if (lastQuestion) {
-            container.removeChild(lastQuestion);
-            questionCount--;
+        console.log(questions);
+        console.log(questionCount);
+    
+        function addQuestion() {
+            const questionHtml = `
+                <div class="form-group question-template" name="questions[${questionCount}]">
+                    <div class="form-group">
+                        <label for="title">Question</label>
+                        <input type="text" class="form-control question-input" name="question"/>
+                    </div>
+                    <div class="form-group">
+                        <label for="title">Type de la question</label>
+                        <select class="form-control show-tick" name="categories" onchange="toggleChoices(this)">
+                            <option value="text">Réponse courte</option>
+                            <option value="choix_multiple">Choix multiple</option>
+                            <option value="choix_unique">Choix unique</option>
+                            <option value="text-area">Réponse longue</option>
+                        </select>
+                    </div>
+                    <div class="form-group choices" style="display: none;">
+                        <label for="title">Choix</label>
+                        <input type="text" class="form-control choices-input" name="choices" placeholder="Séparez les choix par des virgules"/>
+                    </div>
+                </div>
+            `;
+            document.getElementById('question-container').insertAdjacentHTML('beforeend', questionHtml);
+            questionCount++;
         }
-    }
-
-    function toggleChoices(selectElement) {
-        const choicesDiv = selectElement.closest('.question-template').querySelector('.choices');
-        if (selectElement.value === 'choix_unique' || selectElement.value === 'choix_multiple') {
-            choicesDiv.style.display = 'block';
-        } else {
-            choicesDiv.style.display = 'none';
+      
+        function clearLastQuestion() {
+          const container = document.getElementById('question-container');
+          const lastQuestion = container.lastElementChild;
+          if (lastQuestion) {
+              container.removeChild(lastQuestion);
+              questionCount--;
+          }
+      }
+      
+        function toggleChoices(selectElement) {
+            const choicesDiv = selectElement.closest('.question-template').querySelector('.choices');
+            if (selectElement.value === 'choix_unique' || selectElement.value === 'choix_multiple') {
+                choicesDiv.style.display = 'block';
+            } else {
+                choicesDiv.style.display = 'none';
+            }
         }
-    }
+      
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('questions-form').addEventListener('submit', function(event) {
+                event.preventDefault(); // Empêche l'envoi du formulaire immédiatement
+            
+                // Sélection de tous les templates de question
+                const templates = document.querySelectorAll('.question-template');
+                // Tableau pour stocker les questions
+                const questions = [];
+            
+                // Parcours de chaque template de question
+                templates.forEach(function(template) {
+                    const question = template.querySelector('.question-input').value.trim();
+                    const selectElement = template.querySelector('select[name="categories"]');
+                    const type = selectElement ? selectElement.value.trim() : 'text';
+                    let choices = [];
+                
+                    if (type === 'choix_unique' || type === 'choix_multiple') {
+                        const choicesInput = template.querySelector('.choices-input').value.trim();
+                        if (choicesInput) {
+                            choices = choicesInput.split(',').map(choice => choice.trim());
+                        }
+                    }
+                  
+                    const questionObj = {
+                        question: question,
+                        reponse: "",
+                        type: type,
+                        choices: choices
+                    };
 
-    document.getElementById('questions-form').addEventListener('submit', function(event) {
-        event.preventDefault(); // Empêche l'envoi du formulaire immédiatement
+                    questions.push(questionObj);
 
-        // Sélection de tous les templates de question
-        var templates = document.querySelectorAll('.question-template');
-
-        // Tableau pour stocker les questions
-        var questions = [];
-
-        // Parcours de chaque template de question
-        templates.forEach(function(template) {
-            // Récupération de la question et du type
-            var question = template.querySelector('.question-input').value.trim();
-            var type = "text"; // Type de question texte par défaut
-            var choices = [];
-
-            // Vérification du type de question (choix multiples)
-            var selectElement = template.querySelector('select[name="categories"]');
-            if (selectElement) {
-                type = selectElement.value.trim();
-            }
-
-            // Récupération des choix si le type est choix_unique ou choix_multiple
-            if (type === 'choix_unique' || type === 'choix_multiple') {
-                var choicesInput = template.querySelector('.choices-input').value.trim();
-                if (choicesInput) {
-                    choices = choicesInput.split(',').map(function(choice) {
-                        return choice.trim();
-                    });
-                }
-            }
-
-            // Création de l'objet question
-            var questionObj = {
-                question: question,
-                type: type,
-                choices: choices
-            };
-
-            // Ajout de la question à notre tableau de questions
-            questions.push(questionObj);
+                    console.log(questions);
+                });
+              
+                // Assigner la chaîne JSON au champ caché
+                document.getElementById('questions').value = JSON.stringify(questions);
+              
+                // Soumettre le formulaire
+                document.getElementById('questions-form').submit();
+            });
         });
-
-        // Construction de la chaîne JSON manuellement
-        var questionsJson = '[';
-        questions.forEach(function(q, index) {
-            questionsJson += '{';
-            questionsJson += '"question": "' + q.question.replace(/"/g, '\\"') + '", ';
-            questionsJson += '"type": "' + q.type + '", ';
-            questionsJson += '"choices": ["' + q.choices.join('", "') + '"]';
-            questionsJson += '}';
-            if (index < questions.length - 1) {
-                questionsJson += ',';
-            }
-        });
-        questionsJson += ']';
-
-        // Assigner la chaîne JSON au champ caché
-        document.getElementById('questions').value = questionsJson;
-
-        // Soumettre le formulaire
-        this.submit();
-    });
-</script>
-
-
+  </script>
+  
 {% endif %}
 {% endblock %}

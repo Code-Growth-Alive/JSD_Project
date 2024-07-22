@@ -127,3 +127,23 @@ def job_offer_delete(request, id):
     offer = JobOffer.objects.get(id=id)
     offer.delete()
     return redirect('job_offers')
+
+def client_job_offers(request):
+    offers_list = JobOffer.objects.order_by('-dateEmission')  # Order by date descending
+    paginator = Paginator(offers_list, 10)
+    
+    page = request.GET.get('page')
+    try:
+        offers = paginator.page(page)
+    except PageNotAnInteger:
+        offers = paginator.page(1)
+    except EmptyPage:
+        offers = paginator.page(paginator.num_pages)
+        
+    title = 'Offres'
+    context = {
+        'offers': offers,
+        'title': title,
+    }
+    return render(request, 'client/job_offer.html', context)
+
