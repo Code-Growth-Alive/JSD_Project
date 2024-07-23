@@ -129,7 +129,7 @@ def job_offer_delete(request, id):
     return redirect('job_offers')
 
 def client_job_offers(request):
-    offers_list = JobOffer.objects.order_by('deadline')  # Order by date descending
+    offers_list = JobOffer.objects.order_by('deadline')  # Order by deadline ascending
     paginator = Paginator(offers_list, 10)
     
     page = request.GET.get('page')
@@ -147,3 +147,13 @@ def client_job_offers(request):
     }
     return render(request, 'recrutement/job_offer.html', context)
 
+def client_job_offer(request, id):
+    offer = get_object_or_404(JobOffer, id=id)
+    title = 'Offre'
+    recent_offers = JobOffer.objects.exclude(id=id).order_by('deadline')[:3]
+    context = {
+        'offre': offer,
+        'title': title,
+        'recent_offers': recent_offers,
+    }
+    return render(request, 'recrutement/job_offer.html', context)

@@ -26,11 +26,11 @@
         <div class="row">
             <div class="showing-result-box">
                 <div class="rusult-number">
-                    <p>Showing <span>01 - 09</span> of 139 results</p>
+                    <p>Showing <span>01 - 09</span> of {{ offers|length }} results</p>
                 </div>
                 <div class="search-result-right">
-                    <form action="#">
-                        <input type="search" name="search" placeholder="Search The Causes">
+                    <form action="#" method="GET">
+                        <input type="search" name="search" placeholder="Search The Offers">
                         <button><i class="fa fa-search" aria-hidden="true"></i></button>
                     </form>
                 </div>
@@ -38,161 +38,25 @@
         </div>
         <div class="row">
             <div class="all-events">
+                {% for offer in offers %}
                 <div class="col-md-4 col-sm-6 col-xs-12">
                     <div class="single-event">
                         <div class="event-info">
-                            <h4><a href="single_event.html">Charity Camp in Africa</a></h4>
-                            <p>Comntly empower theme that colration awesome haring.</p>
-                            <span><i class="fa fa-user" aria-hidden="true"></i> : Janaton Smith</span>
-                            <span><i class="fa fa-clock-o" aria-hidden="true"></i> : 10:00am - 05:00pm</span>
-                            <span><i class="fa fa-home" aria-hidden="true"></i> :  Lavel-a/12 Dhaka-1218</span>
+                            <h4><a href="{% url 'offre' offer.id %}">{{ offer.poste }}</a></h4>
+                            <p>{{ offer.description|truncatewords:20 }}</p>
+                            <span><i class="fa fa-clock-o" aria-hidden="true"></i> Deadline: {{ offer.deadline }}</span>
+                            <span><i class="fa fa-calendar" aria-hidden="true"></i> Emission: {{ offer.dateEmission }}</span>
                         </div>
-                        <a href="#" class="button">Join Now</a>
+                        <a href="#" class="button">Postuler Maintenant</a>
                     </div>
                 </div>
-                <div class="col-md-4 col-sm-6 col-xs-12">
-                    <div class="single-event">
-                        <div class="event-info">
-                            <h4><a href="single_event.html">Charity Camp in Africa</a></h4>
-                            <p>Comntly empower theme that colration awesome haring.</p>
-                            <span><i class="fa fa-user" aria-hidden="true"></i> : Janaton Smith</span>
-                            <span><i class="fa fa-clock-o" aria-hidden="true"></i> : 10:00am - 05:00pm</span>
-                            <span><i class="fa fa-home" aria-hidden="true"></i> :  Lavel-a/12 Dhaka-1218</span>
-                        </div>
-                        <a href="#" class="button">Join Now</a>
-                    </div>
-                </div>
-                <div class="col-md-4 col-sm-6 col-xs-12">
-                    <div class="single-event">
-                        <div class="event-info">
-                            <h4><a href="single_event.html">Charity Camp in Africa</a></h4>
-                            <p>Comntly empower theme that colration awesome haring.</p>
-                            <span><i class="fa fa-user" aria-hidden="true"></i> : Janaton Smith</span>
-                            <span><i class="fa fa-clock-o" aria-hidden="true"></i> : 10:00am - 05:00pm</span>
-                            <span><i class="fa fa-home" aria-hidden="true"></i> :  Lavel-a/12 Dhaka-1218</span>
-                        </div>
-                        <a href="#" class="button">Join Now</a>
-                    </div>
-                </div>
-                <div class="col-md-4 col-sm-6 col-xs-12">
-                    <div class="single-event">
-                        <div class="event-info">
-                            <h4><a href="single_event.html">Charity Camp in Africa</a></h4>
-                            <p>Comntly empower theme that colration awesome haring.</p>
-                            <span><i class="fa fa-user" aria-hidden="true"></i> : Janaton Smith</span>
-                            <span><i class="fa fa-clock-o" aria-hidden="true"></i> : 10:00am - 05:00pm</span>
-                            <span><i class="fa fa-home" aria-hidden="true"></i> :  Lavel-a/12 Dhaka-1218</span>
-                        </div>
-                        <a href="#" class="button">Join Now</a>
-                    </div>
-                </div>
-                <div class="col-md-4 col-sm-6 col-xs-12">
-                    <div class="single-event">
-                        <div class="event-info">
-                            <h4><a href="single_event.html">Charity Camp in Africa</a></h4>
-                            <p>Comntly empower theme that colration awesome haring.</p>
-                            <span><i class="fa fa-user" aria-hidden="true"></i> : Janaton Smith</span>
-                            <span><i class="fa fa-clock-o" aria-hidden="true"></i> : 10:00am - 05:00pm</span>
-                            <span><i class="fa fa-home" aria-hidden="true"></i> :  Lavel-a/12 Dhaka-1218</span>
-                        </div>
-                        <a href="#" class="button">Join Now</a>
-                    </div>
-                </div>
-                <div class="col-md-4 col-sm-6 col-xs-12">
-                    <div class="single-event">
-                        <div class="event-info">
-                            <h4><a href="single_event.html">Charity Camp in Africa</a></h4>
-                            <p>Comntly empower theme that colration awesome haring.</p>
-                            <span><i class="fa fa-user" aria-hidden="true"></i> : Janaton Smith</span>
-                            <span><i class="fa fa-clock-o" aria-hidden="true"></i> : 10:00am - 05:00pm</span>
-                            <span><i class="fa fa-home" aria-hidden="true"></i> :  Lavel-a/12 Dhaka-1218</span>
-                        </div>
-                        <a href="#" class="button">Join Now</a>
-                    </div>
-                </div>
-                <div class="col-md-4 col-sm-6 col-xs-12">
-                    <div class="single-event">
-                        <div class="event-info">
-                            <h4><a href="single_event.html">Charity Camp in Africa</a></h4>
-                            <p>Comntly empower theme that colration awesome haring.</p>
-                            <span><i class="fa fa-user" aria-hidden="true"></i> : Janaton Smith</span>
-                            <span><i class="fa fa-clock-o" aria-hidden="true"></i> : 10:00am - 05:00pm</span>
-                            <span><i class="fa fa-home" aria-hidden="true"></i> :  Lavel-a/12 Dhaka-1218</span>
-                        </div>
-                        <a href="#" class="button">Join Now</a>
-                    </div>
-                </div>
-                <div class="col-md-4 col-sm-6 col-xs-12">
-                    <div class="single-event">
-                        <div class="event-info">
-                            <h4><a href="single_event.html">Charity Camp in Africa</a></h4>
-                            <p>Comntly empower theme that colration awesome haring.</p>
-                            <span><i class="fa fa-user" aria-hidden="true"></i> : Janaton Smith</span>
-                            <span><i class="fa fa-clock-o" aria-hidden="true"></i> : 10:00am - 05:00pm</span>
-                            <span><i class="fa fa-home" aria-hidden="true"></i> :  Lavel-a/12 Dhaka-1218</span>
-                        </div>
-                        <a href="#" class="button">Join Now</a>
-                    </div>
-                </div>
-                <div class="col-md-4 col-sm-6 col-xs-12">
-                    <div class="single-event">
-                        <div class="event-info">
-                            <h4><a href="single_event.html">Charity Camp in Africa</a></h4>
-                            <p>Comntly empower theme that colration awesome haring.</p>
-                            <span><i class="fa fa-user" aria-hidden="true"></i> : Janaton Smith</span>
-                            <span><i class="fa fa-clock-o" aria-hidden="true"></i> : 10:00am - 05:00pm</span>
-                            <span><i class="fa fa-home" aria-hidden="true"></i> :  Lavel-a/12 Dhaka-1218</span>
-                        </div>
-                        <a href="#" class="button">Join Now</a>
-                    </div>
-                </div>
-                <div class="col-md-4 col-sm-6 col-xs-12">
-                    <div class="single-event">
-                        <div class="event-info">
-                            <h4><a href="single_event.html">Charity Camp in Africa</a></h4>
-                            <p>Comntly empower theme that colration awesome haring.</p>
-                            <span><i class="fa fa-user" aria-hidden="true"></i> : Janaton Smith</span>
-                            <span><i class="fa fa-clock-o" aria-hidden="true"></i> : 10:00am - 05:00pm</span>
-                            <span><i class="fa fa-home" aria-hidden="true"></i> :  Lavel-a/12 Dhaka-1218</span>
-                        </div>
-                        <a href="#" class="button">Join Now</a>
-                    </div>
-                </div>
-                <div class="col-md-4 col-sm-6 col-xs-12">
-                    <div class="single-event">
-                        <div class="event-info">
-                            <h4><a href="single_event.html">Charity Camp in Africa</a></h4>
-                            <p>Comntly empower theme that colration awesome haring.</p>
-                            <span><i class="fa fa-user" aria-hidden="true"></i> : Janaton Smith</span>
-                            <span><i class="fa fa-clock-o" aria-hidden="true"></i> : 10:00am - 05:00pm</span>
-                            <span><i class="fa fa-home" aria-hidden="true"></i> :  Lavel-a/12 Dhaka-1218</span>
-                        </div>
-                        <a href="#" class="button">Join Now</a>
-                    </div>
-                </div>
-                <div class="col-md-4 col-sm-6 col-xs-12">
-                    <div class="single-event">
-                        <div class="event-info">
-                            <h4><a href="single_event.html">Charity Camp in Africa</a></h4>
-                            <p>Comntly empower theme that colration awesome haring.</p>
-                            <span><i class="fa fa-user" aria-hidden="true"></i> : Janaton Smith</span>
-                            <span><i class="fa fa-clock-o" aria-hidden="true"></i> : 10:00am - 05:00pm</span>
-                            <span><i class="fa fa-home" aria-hidden="true"></i> :  Lavel-a/12 Dhaka-1218</span>
-                        </div>
-                        <a href="#" class="button">Join Now</a>
-                    </div>
-                </div>
+                {% endfor %}
             </div>
         </div>
         <div class="row">
             <div class="pagination-div">
                 <ul class="pagination">
-                    <li class="disabled"><a href="#" aria-label="Previous"><i class="fa fa-angle-left" aria-hidden="true"></i></a></li>
-                    <li class="active"><a href="#">1</a></li>
-                    <li><a href="#">2</a></li>
-                    <li><a href="#">3</a></li>
-                    <li><a href="#" class="pagination-dot-dot">...</a></li>
-                    <li><a href="#" aria-label="Next"><i class="fa fa-angle-right" aria-hidden="true"></i></a></li>	
+                    <!-- Pagination logic here -->
                 </ul>
             </div>	
         </div>
@@ -207,81 +71,83 @@
                 <ul class="breadcrumb-ul">
                   <li><a href="{% url 'home' %}">Home</a></li>
                   <li><a href="{% url 'offres' %}">Offres</a></li>
-                  <li class="active-breadcrumb">{{ offre.post|truncatechars:20 }}</li>
+                  <li class="active-breadcrumb">{{ offre.poste|truncatechars:20 }}</li>
                 </ul>
             </div>
         </div>		        
     </div>
 </section>
-<!-- End Breadcrumb Section -->
-<!-- All single causes -->
+
 <section class="section p-90">
     <div class="container">
         <div class="row">
             <div class="row">
-                <div class="col-md-12 col-sm-6 col-xs-12">
-                    <div class="single-blog-page">
-                        <div class="blog-content-box">
-                            <div class="blog-post-date">
-                                <span>{{ Offre.created_at|date:"d" }}</span>
-                                <span>{{ Offre.created_at|date:"b Y" }}</span>
-                            </div>
-                            <div class="blog-content">
-                                <h4>{{ Offre.nom }}</h4>
-                                <div class="meta-post">
-                                    <span>{{ Offre.get_bailleurs_count }} Bailleurs</span>
+                <div class="col-md-8 col-sm-6 col-xs-12">
+                    <div class="event-single-page">
+                        <div class="event-time-area">
+                              <div class="event-title">
+                                  <h3>Le poste sera fermé dans</h3>
+                              </div>
+                               <div class="event-time">
+                                   <div class="event_canvas" data-date="{{ offre.deadline }}"></div>
+                               </div>
+                        </div>
+                        <div class="causes-description">
+                            <h3>{{ offre.poste }}</h3>
+                            <div class="description-content">
+                                <div class="causes-parcentence-box event-info-box">
+                                    <h4>Informations sur l'offre</h4>
+                                    <ul class="causes-parcentence-list">
+                                        <li><span>Émission</span>: {{ offre.dateEmission }}</li>
+                                        <li><span>Deadline</span>: {{ offre.deadline }}</li>
+                                    </ul>
+                                    <a href="#" class="button">Postuler Maintenant</a>
+                                </div>
+                                <div class="single-description">
+                                    <h4 class="description-title">Description de l'offre</h4>
+                                    <p>{{ offre.description }}</p>
+                                </div>
+                                <div class="single-description">
+                                    <h4 class="description-title">Critères</h4>
+                                    <p>{{ offre.criteres }}</p>
+                                </div>
+                                <div class="single-description">
+                                    <h4 class="description-title">Questions</h4>
+                                    <p>{{ offre.questions }}</p>
+                                </div>
+                                <div class="single-description">
+                                    {% if offre.document %}
+                                    <a href="{{ offre.document.url }}" class="button">Télécharger le document</a>
+                                    {% endif %}
                                 </div>
                             </div>
                         </div>
-                        <div class="single-description">{{ Offre.description|safe }}</div>
-                        
-                        <div class="tag-share">
-                            <div>
-                                {% if Offre.images.all %}
-                                    {% for image in Offre.images.all|slice:"1:" %}
-                                        <img class="img-fluid" src="{{ image.image.url }}" alt="img" style="height: 160px; width:30%; object-fit: cover; border-radius:10px;">
-                                    {% endfor %}
-                                {% else %}
-                                    <img class="img-fluid" src="{% static 'images/blog/blog-page-1.jpg' %}" alt="img" style="height: 100px; width: 20%; object-fit: cover; border-radius: 10px;">
-                                {% endif %}
-                            </div>
-                            <div class="post-share">
-                                <i class="fa fa-share-alt" aria-hidden="true"></i>
-                                <span><a href="#" id="shareButton">Partager</a></span>
-                            </div>
-                        </div>
-                        <div class="comment-box">
-                            <div class="comment-box-inner">
-                                <h4 class="border-title-h4">Bailleurs</h4>
-                                <ul class="comment-list">
-                                    {% for comment in bailleurs %}
-                                    <li class="comment">
-                                        <article class="comment-item">
-                                            <div class="comment-content">
-                                                <img class="img-fluid col-md-3" src="{{ comment.logo.url }}" alt="img" style="height: 80px; width:20%; object-fit: cover; border-radius:15px !important;">
-                                                <div class="comment-meta col-md-9">
-                                                    <div class="user-name">
-                                                        <h5><a href="#">{{ comment.nom }}</a></h5>
-                                                        <span>{{ comment.lien }}</span>
-                                                    </div>
-                                                </div>
-                                                
-                                            </div>
-                                        </article>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6 col-xs-12">
+                    <div class="sidebar">
+                        <div class="widget">
+                            <h3>Offres récentes</h3>
+                            <div class="widget-content">
+                                <ul class="latest-news widget-recent-post">
+                                    {% for recent_offer in recent_offers %}
+                                    <li>
+                                        <div class="content">
+                                            <a href="{% url 'offre' recent_offer.id %}" class="latest-news-title">{{ recent_offer.poste }}</a>
+                                            <span class="post-date">{{ recent_offer.dateEmission }}</span>
+                                        </div>
                                     </li>
-                                    {% empty %}
-                                    <br>
-                                    <p>Pas des bailleurss !</p>
                                     {% endfor %}
                                 </ul>
                             </div>
-                        </div> 
-                    </div>                         
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
-</section>	 
+</section>
+ 
 {% endif %}
 
 {% endblock %}
