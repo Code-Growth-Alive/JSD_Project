@@ -28,7 +28,7 @@ urlpatterns = [
     path('job_offer/create/', job_offer_create, name='create_offer'),
     path('job_offer/<int:id>/update/', job_offer_update, name='job_offer_update'),
     path('job_offer/delete/<int:id>/', job_offer_delete, name='job_offer_delete'),
-    path('job_offer/achived/<int:id>/', job_submission_create, name='create_submission'),
+    path('job_offer/achived/<int:id>/', job_offer_archive, name='create_submission'),
     path('job_offers', job_offers, name='admin_job_offers'),
     path('job_offer/<int:id>/', job_offer, name='admin_job_offer'),
 ]

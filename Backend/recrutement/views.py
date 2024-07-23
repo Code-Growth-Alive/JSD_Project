@@ -1,6 +1,6 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from .models import JobOffer, JobSubmission
-from .forms import JobOfferForm, JobSubmissionForm, QuestionForm
+from .forms import JobOfferForm
 
 from django.http import HttpResponseRedirect
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
@@ -113,15 +113,26 @@ def job_offer_update(request, id):
         form = JobOfferForm(instance=job_offer)
     return render(request, 'admin/job_offer_create.html', {'form': form, 'title': title, 'job_offer': job_offer, 'questions': questions})
 
-def job_submission_create(request):
+def job_submission(request, id):
     title = 'Submit'
+    job_offer = get_object_or_404(JobOffer, id=id)
+    questions = json.loads(job_offer.questions)
     if request.method == 'POST':
-        form = JobSubmissionForm(request.POST, request.FILES)
-        if form.is_valid():
-            form.save()
-            return redirect('job_submissions')  
-        form = JobSubmissionForm()
-    return render(request, 'admin/job_offer_create.html', {'form': form, 'title': title})
+        document = request.FILES.get('document', None)
+        answers_json = request.POST.get('questions')
+        answers = answers_json.replace('\\', '')
+        JobSubmission.objects.create(jobOffer=job_offer, document=document, answer=answers)
+        next_url = request.GET.get('next', None)
+        if next_url:
+            return HttpResponseRedirect(next_url)
+        else:
+            return redirect('offre', job_offer.id)
+    context = {
+        'title': title,
+        'offre': job_offer,
+        'questions': questions,
+    }
+    return render(request, 'recrutement/submission.html', context)
 
 def job_offer_delete(request, id):
     offer = JobOffer.objects.get(id=id)
@@ -157,3 +168,9 @@ def client_job_offer(request, id):
         'recent_offers': recent_offers,
     }
     return render(request, 'recrutement/job_offer.html', context)
+
+def job_offer_archive(request, id):
+    offer = JobOffer.objects.get(id=id)
+    offer.archived()
+    offer.save()
+    return redirect('admin_job_offer', id=id)

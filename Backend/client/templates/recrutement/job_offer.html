@@ -23,19 +23,7 @@
 
 <section class="section event-section-two">
     <div class="container">
-        <div class="row">
-            <div class="showing-result-box">
-                <div class="rusult-number">
-                    <p>Showing <span>01 - 09</span> of {{ offers|length }} results</p>
-                </div>
-                <div class="search-result-right">
-                    <form action="#" method="GET">
-                        <input type="search" name="search" placeholder="Search The Offers">
-                        <button><i class="fa fa-search" aria-hidden="true"></i></button>
-                    </form>
-                </div>
-            </div>                   
-        </div>
+        
         <div class="row">
             <div class="all-events">
                 {% for offer in offers %}
@@ -56,7 +44,19 @@
         <div class="row">
             <div class="pagination-div">
                 <ul class="pagination">
-                    <!-- Pagination logic here -->
+                    {% if offers.has_previous %}
+                        <li><a href="?page={{ offers.previous_page_number }}">Previous</a></li>
+                    {% endif %}
+                    {% for num in offers.paginator.page_range %}
+                        {% if offers.number == num %}
+                            <li class="active"><span>{{ num }}</span></li>
+                        {% elif num > offers.number|add:'-3' and num < offers.number|add:'3' %}
+                            <li><a href="?page={{ num }}">{{ num }}</a></li>
+                        {% endif %}
+                    {% endfor %}
+                    {% if offers.has_next %}
+                        <li><a href="?page={{ offers.next_page_number }}">Next</a></li>
+                    {% endif %}
                 </ul>
             </div>	
         </div>
@@ -71,7 +71,7 @@
                 <ul class="breadcrumb-ul">
                   <li><a href="{% url 'home' %}">Home</a></li>
                   <li><a href="{% url 'offres' %}">Offres</a></li>
-                  <li class="active-breadcrumb">{{ offre.poste|truncatechars:20 }}</li>
+                  <li class="active-breadcrumb">{{ offer.poste|truncatechars:20 }}</li>
                 </ul>
             </div>
         </div>		        
@@ -89,35 +89,35 @@
                                   <h3>Le poste sera fermé dans</h3>
                               </div>
                                <div class="event-time">
-                                   <div class="event_canvas" data-date="{{ offre.deadline }}"></div>
+                                   <div class="event_canvas" data-date="{{ offer.deadline }}"></div>
                                </div>
                         </div>
                         <div class="causes-description">
-                            <h3>{{ offre.poste }}</h3>
+                            <h3>{{ offer.poste }}</h3>
                             <div class="description-content">
                                 <div class="causes-parcentence-box event-info-box">
                                     <h4>Informations sur l'offre</h4>
                                     <ul class="causes-parcentence-list">
-                                        <li><span>Émission</span>: {{ offre.dateEmission }}</li>
-                                        <li><span>Deadline</span>: {{ offre.deadline }}</li>
+                                        <li><span>Émission</span>: {{ offer.dateEmission }}</li>
+                                        <li><span>Deadline</span>: {{ offer.deadline }}</li>
                                     </ul>
                                     <a href="#" class="button">Postuler Maintenant</a>
                                 </div>
                                 <div class="single-description">
                                     <h4 class="description-title">Description de l'offre</h4>
-                                    <p>{{ offre.description }}</p>
+                                    <p>{{ offer.description }}</p>
                                 </div>
                                 <div class="single-description">
                                     <h4 class="description-title">Critères</h4>
-                                    <p>{{ offre.criteres }}</p>
+                                    <p>{{ offer.criteres }}</p>
                                 </div>
                                 <div class="single-description">
                                     <h4 class="description-title">Questions</h4>
-                                    <p>{{ offre.questions }}</p>
+                                    <p>{{ offer.questions }}</p>
                                 </div>
                                 <div class="single-description">
-                                    {% if offre.document %}
-                                    <a href="{{ offre.document.url }}" class="button">Télécharger le document</a>
+                                    {% if offer.document %}
+                                    <a href="{{ offer.document.url }}" class="button">Télécharger le document</a>
                                     {% endif %}
                                 </div>
                             </div>

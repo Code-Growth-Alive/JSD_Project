@@ -31,7 +31,18 @@ class JobOfferForm(forms.ModelForm):
             'document': forms.FileInput(attrs={'type':"file", 'class':"dropify", 'data-allowed-file-extensions':"pdf", 'name':"document"}),
         }
         
-class JobSubmissionForm(forms.ModelForm):
+"""class JobSubmissionForm(forms.ModelForm):
+    answers = forms.CharField(widget=forms.HiddenInput(), required=False)  # Hidden input for storing JSON data
+
     class Meta:
         model = JobSubmission
-        fields = '__all__'
+        fields = ['cv', 'poste', 'description', 'criteres', 'document', 'deadline']
+        widgets = {
+            'code': forms.TextInput(attrs={'class': 'form-control'}),
+            'poste': forms.TextInput(attrs={'class': 'form-control'}),
+            'description': forms.Textarea(attrs={'class': 'form-control', 'rows': '4'}),
+            'criteres': forms.Textarea(attrs={'class': 'form-control', 'rows': '4'}),
+            'deadline': forms.DateInput(attrs={'class': 'form-control'}),
+            'document': forms.FileInput(attrs={'type':"file", 'class':"dropify", 'data-allowed-file-extensions':"pdf", 'name':"document"}),
+        }
+"""

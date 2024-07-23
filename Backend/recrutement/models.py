@@ -21,8 +21,8 @@ class JobOffer(models.Model):
 class JobSubmission(models.Model):
     jobOffer = models.ForeignKey(JobOffer,related_name='candidatures', on_delete=models.CASCADE)
     date = models.DateField(auto_now_add=True)
-    finish = models.BooleanField(default=False)
-    cv = models.FileField(upload_to='job_submissions/', max_length=255)
+    # finish = models.BooleanField(default=False)
+    document = models.FileField(upload_to='job_submissions/')
     answer = models.TextField()
     status = models.CharField(max_length=50, choices=[('attente', 'En attente'), ('accepte', 'Accepté'), ('refuse', 'Refusé')], default='En attente')
     
