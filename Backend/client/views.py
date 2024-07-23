@@ -1,10 +1,14 @@
 from django.shortcuts import render, redirect, get_object_or_404
+from django import template
+from django.utils.timesince import timesince
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 from django.urls import reverse
 from dashboard.models import Article, Comment, Projet, Partenaire, ArticleImage
 from recrutement.models import JobOffer, JobSubmission
 from django.db.models import Q
 from django.http import HttpResponseRedirect, JsonResponse
+
+from datetime import datetime
 
 categories = set(Article.objects.values_list('categories', flat=True))
 categories = sorted(categories)
