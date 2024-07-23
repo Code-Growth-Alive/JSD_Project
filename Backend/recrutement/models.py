@@ -8,6 +8,7 @@ class JobOffer(models.Model):
     criteres = models.TextField()
     document = models.FileField(upload_to='job_documents/', max_length=255, blank=True, null=True)
     questions = models.TextField()
+    deadline = models.DateField(null=True, blank=True)
     archive = models.BooleanField(default=False)
     
     def __str__(self):
@@ -20,13 +21,9 @@ class JobOffer(models.Model):
 class JobSubmission(models.Model):
     jobOffer = models.ForeignKey(JobOffer,related_name='candidatures', on_delete=models.CASCADE)
     date = models.DateField(auto_now_add=True)
-    nom = models.CharField(max_length=100)
-    prenom = models.CharField(max_length=100)
-    email = models.EmailField()
-    phone = models.CharField(max_length=20)
-    finish = models.BooleanField(default=True)
+    finish = models.BooleanField(default=False)
     cv = models.FileField(upload_to='job_submissions/', max_length=255)
-    answer = models.JSONField()
+    answer = models.TextField()
     status = models.CharField(max_length=50, choices=[('attente', 'En attente'), ('accepte', 'Accepté'), ('refuse', 'Refusé')], default='En attente')
     
     def __str__(self):
@@ -35,3 +32,5 @@ class JobSubmission(models.Model):
     def name(self):
         return f'{self.nom} {self.prenom}'
     
+    def finish(self):
+        self.finish = True

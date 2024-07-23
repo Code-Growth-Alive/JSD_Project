@@ -21,12 +21,13 @@ class JobOfferForm(forms.ModelForm):
 
     class Meta:
         model = JobOffer
-        fields = ['code', 'poste', 'description', 'criteres', 'document']
+        fields = ['code', 'poste', 'description', 'criteres', 'document', 'deadline']
         widgets = {
             'code': forms.TextInput(attrs={'class': 'form-control'}),
             'poste': forms.TextInput(attrs={'class': 'form-control'}),
             'description': forms.Textarea(attrs={'class': 'form-control', 'rows': '4'}),
             'criteres': forms.Textarea(attrs={'class': 'form-control', 'rows': '4'}),
+            'deadline': forms.DateInput(attrs={'class': 'form-control'}),
             'document': forms.FileInput(attrs={'type':"file", 'class':"dropify", 'data-allowed-file-extensions':"pdf", 'name':"document"}),
         }
         

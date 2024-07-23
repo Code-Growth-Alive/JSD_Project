@@ -12,6 +12,13 @@ categories = sorted(categories)
 footer_articles = Article.objects.order_by('-views')[:2]
 recent_articles = Article.objects.order_by('-created_at')[:3]
 
+register = template.Library()
+
+@register.filter
+def timeuntil(value):
+    now = datetime.now()
+    return timesince(now, value)
+
 def home(request):
     offers = JobOffer.objects.order_by('-dateEmission')[:3]
     projets = Projet.objects.order_by('-created_at')[:3]

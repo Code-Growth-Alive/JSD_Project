@@ -186,7 +186,7 @@
                                 <a href="{% url 'article' art.id %}"><img src="{% static 'images/causes-01.jpg' %}" style="width: 100%; height: 200px; object-fit: cover;"></a>
                             {% endif %}
                         </div>
-                        <div class="causes-content" style="min-height: 300px; display: flex; flex-direction: column; justify-content: space-between;">
+                        <div class="causes-content" style="max-height: 350px!important; min-height:350px!important; display: flex; flex-direction: column; justify-content: space-between;">
                             <div>
                                 <h4><a href="{% url 'article' art.id %}">{{ art.title }}</a></h4>
                                 <div class="time-shedule">
@@ -232,7 +232,7 @@
                                 <a href="{% url 'projet' art.id %}"><img src="{% static 'images/causes-01.jpg' %}" style="width: 100%; height: 200px; object-fit: cover;"></a>
                             {% endif %}
                         </div>
-                        <div class="causes-content" style="min-height: 300px; display: flex; flex-direction: column; justify-content: space-between;">
+                        <div class="causes-content" style="max-height: 350px!important; min-height:350px!important; display: flex; flex-direction: column; justify-content: space-between;">
                             <div>
                                 <h4><a href="{% url 'projet' art.id %}">{{ art.nom }}</a></h4>
                                 <div class="time-shedule">
@@ -266,39 +266,30 @@
         </div>
         <div class="row">
             <div class="causes">
-                {% for art in projets %}
+                {% for art in offers %}
                 <div class="col-sm-4 col-xs-12">
                     <div class="single-causes-box">
-                        <div class="causes-img">
-                            {% if art.images.all %}
-                                {% with art.images.first.image as first_image %}
-                                <a href="{% url 'projet' art.id %}"><img src="{{ first_image.url }}" style="width: 100%; height: 200px; object-fit: cover;"></a>
-                                {% endwith %}
-                            {% else %}
-                                <a href="{% url 'projet' art.id %}"><img src="{% static 'images/causes-01.jpg' %}" style="width: 100%; height: 200px; object-fit: cover;"></a>
-                            {% endif %}
-                        </div>
-                        <div class="causes-content" style="min-height: 300px; display: flex; flex-direction: column; justify-content: space-between;">
+                        <div class="causes-content" style="max-height: 350px!important; min-height:350px!important; display: flex; flex-direction: column; justify-content: space-between;">
                             <div>
-                                <h4><a href="{% url 'projet' art.id %}">{{ art.nom }}</a></h4>
+                                <h4 class="mb-2">{{ art.poste }}</h4>
                                 <div class="time-shedule">
-                                    <span><i class="fa fa-clock-o" aria-hidden="true"></i>{{ art.created_at|timesince }}</span>
-                                    <span><i class="fa fa-eye" aria-hidden="true"></i>{{ art.bailleurs.count }}</span>
+                                    <span><i class="fa fa-clock-o" aria-hidden="true"></i>{{ art.deadline|timesince }}</span>
+                                    <span><i class="fa fa-user"></i></i>{{ art.bailleurs.count }}</span>
                                 </div>
-                                <p>{{ art.short|truncatechars:150 }}</p>
+                                <p>{{ art.description|truncatechars:150 }}</p>
                             </div>
                             <div>
-                                <a href="{% url 'projet' art.id %}" class="btn-two">Savoir plus</a>
+                                <a href="" class="btn-two">Postuler</a>
                             </div>
                         </div>
                     </div>
                 </div>                
                 {% empty %}
-                <p>Aucun projet n'est disponible pour le moment.</p>
+                <p>Aucune offre n'est disponible pour le moment.</p>
                 {% endfor %}
             </div>
             <div class="load-all-element">
-                <a href="{% url 'projets' %}" class="button">Plus des projets</a>
+                <a href="{% url 'offres' %}" class="button">Plus d'offres</a>
             </div>
         </div>
     </div>
