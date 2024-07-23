@@ -272,11 +272,10 @@
                         <div class="causes-content" style="max-height: 350px!important; min-height:350px!important; display: flex; flex-direction: column; justify-content: space-between;">
                             <div>
                                 <h4 class="mb-2">{{ art.poste }}</h4>
-                                <div class="time-shedule">
-                                    <span><i class="fa fa-clock-o" aria-hidden="true"></i>{{ art.deadline|timesince }}</span>
-                                    <span><i class="fa fa-user"></i></i>{{ art.bailleurs.count }}</span>
+                                <div style="color:#3eb6ff; margin-top: 1rem; margin-bottom: 1rem;">
+                                    <span><i class="fa fa-clock-o" aria-hidden="true"></i> {{ art.deadline|timeuntil }} avant clôture</span>
                                 </div>
-                                <p>{{ art.description|truncatechars:150 }}</p>
+                                <p>{{ art.description|truncatechars:180 }}</p>
                             </div>
                             <div>
                                 <a href="" class="btn-two">Postuler</a>
