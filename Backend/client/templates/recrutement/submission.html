@@ -1,125 +1,157 @@
-{% extends "main/base.html" %}
-
 {% load static %}
 
-{% block title %}Admin_Article{% endblock %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <title>JSD Grand Lac | {% block title %}{% endblock %}</title>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" />
+    <meta name="description" content="JSD Grand Lac" />
+    <meta name="author" content="Herton, www.herton.pro, www.codegrowthalive.com" />
+    <link rel="stylesheet" href="{% static 'vendor/bootstrap/css/bootstrap.min.css' %}" />
+    <link rel="stylesheet" href="{% static 'vendor/font-awesome/css/font-awesome.min.css' %}" />
+    <link rel="stylesheet" href="{% static 'vendor/jquery-steps/jquery.steps.css' %}" />
+    <link rel="stylesheet" href="{% static 'vendor/dropify/css/dropify.min.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/color_skins.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/custom_styles.css' %}" />
+    <style>
+        .wizard > .content { 
+            overflow: hidden !important;
+            height: 80% !important;
+        }
+        .wizard > .steps { position: relative; }
+        .wizard > .steps .row { margin: 0; }
+        .wizard > .steps .col-lg-4, .wizard > .steps .col-md-12 { padding: 0 15px; }
+        .form-group { margin-bottom: 1rem; }
+        .header h2 { margin: 0; padding: 1rem 0; font-size: 1.5rem; }
+        .dropify-wrapper { margin-top: 1rem; }
+        .fancy-checkbox label { font-size: 0.875rem; }
+        .btn-primary { margin-top: 1rem; }
 
-{% block content %}
+        /* Media query pour améliorer l'affichage sur mobile */
+        @media (max-width: 767px) {
+            .wizard > .steps li {
+                display: block !important;
+                min-width: 100%;
+            }
+            .wizard > .steps li.disabled{
+                display: None !important;
+                background-color: red;
+            }
+            .wizard > .steps .row {
+                flex-direction: column;
+            }
+            .wizard > .steps .col-lg-4,
+            .wizard > .steps .col-lg-6,
+            .wizard > .steps .col-md-12 {
+                padding: 0;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
 
-<!-- Page Loader -->
-<div class="page-loader-wrapper">
-    <div class="loader">
-        <div class="m-t-30"><img src="../assets/images/icon-light.svg" width="48" height="48" alt="HexaBit"></div>
-        <p>Please wait...</p>        
-    </div>
-</div>
-<!-- Overlay For Sidebars -->
-<div class="overlay"></div>
-
-<div id="wrapper">
-    <div id="main-content">
-        <div class="block-header">
-            <div class="row clearfix">
-                <div class="col-md-6 col-sm-12">
-                    <h2>Form Wizard</h2>
-                </div>            
-                <div class="col-md-6 col-sm-12 text-right">
-                    <ul class="breadcrumb">
-                        <li class="breadcrumb-item"><a href="index.html"><i class="icon-home"></i></a></li>
-                        <li class="breadcrumb-item">Forms</li>
-                        <li class="breadcrumb-item active">Form Wizard</li>
-                    </ul>
-                    <a href="javascript:void(0);" class="btn btn-sm btn-primary" title="">Create New</a>
-                </div>
-            </div>
-        </div>
-        
-        <div class="container-fluid">
-            <div class="row clearfix">
-                <div class="col-lg-12 col-md-12 col-sm-12">
-                    <div class="card">
-                        <div class="header">
-                            <h2>Advanced Form Example With Validation</h2>
-                            <ul class="header-dropdown dropdown dropdown-animated scale-left">
-                                <li> <a href="javascript:void(0);" data-toggle="cardloading" data-loading-effect="pulse"><i class="icon-refresh"></i></a></li>
-                                <li><a href="javascript:void(0);" class="full-screen"><i class="icon-size-fullscreen"></i></a></li>
-                                <li class="dropdown">
-                                    <a href="javascript:void(0);" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"></a>
-                                    <ul class="dropdown-menu">
-                                        <li><a href="javascript:void(0);">Action</a></li>
-                                        <li><a href="javascript:void(0);">Another Action</a></li>
-                                        <li><a href="javascript:void(0);">Something else</a></li>
-                                    </ul>
-                                </li>
-                            </ul>
-                        </div>
-                        <div class="body wizard_validation">
-                            <form id="wizard_with_validation" method="POST">
-                                <h3>Account Information</h3>
-                                <fieldset>
-                                    <div class="row clearfix">
-                                        <div class="col-lg-4 col-md-12">
-                                            <div class="form-group">
-                                                <input type="text" class="form-control" placeholder="Username *" name="username" required>
+<steps class="theme-white">
+    <div id="wrapper">
+        <div id="main-content">
+            <div class="container-fluid">
+                <div class="row clearfix">
+                    <div class="col-lg-12 col-md-12 col-sm-12">
+                        <div class="">
+                            <div class="header">
+                                <h2 class="text-center">Exemple de Formulaire Avancé avec Validation</h2>
+                            </div>
+                            <div class="steps wizard_validation">
+                                <form id="wizard_with_validation" method="POST">
+                                    <h3>Informations du Compte</h3>
+                                    <fieldset>
+                                        <div class="row clearfix">
+                                            <div class="col-lg-4 col-md-12">
+                                                <div class="form-group">
+                                                    <input type="text" class="form-control" placeholder="Nom d'utilisateur *" name="username" required>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-4 col-md-12">
+                                                <div class="form-group">
+                                                    <input type="password" class="form-control" placeholder="Mot de passe *" name="password" id="password" required>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-4 col-md-12">
+                                                <div class="form-group">
+                                                    <input type="password" class="form-control" placeholder="Confirmer le mot de passe *" name="confirm" required>
+                                                </div>
                                             </div>
                                         </div>
-                                        <div class="col-lg-4 col-md-12">
-                                            <div class="form-group">
-                                                <input type="password" class="form-control" placeholder="Password *" name="password" id="password" required>
+                                    </fieldset>
+                                    <h3>Informations de Profil</h3>
+                                    <fieldset>
+                                        <div class="row clearfix">
+                                            <div class="col-lg-4 col-md-12">
+                                                <div class="form-group">
+                                                    <input type="text" name="name" placeholder="Prénom *" class="form-control" required>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-4 col-md-12">
+                                                <div class="form-group">
+                                                    <input type="text" name="surname" placeholder="Nom *" class="form-control" required>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-4 col-md-12">
+                                                <div class="form-group">
+                                                    <input type="email" name="email" placeholder="Email *" class="form-control" required>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-6 col-md-12">
+                                                <div class="form-group">
+                                                    <input min="18" type="number" name="age" placeholder="Âge *" class="form-control" required>
+                                                    <div class="help-info">Un avertissement s'affichera si l'âge est inférieur à 18</div>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-6 col-md-12">
+                                                <div class="form-group">
+                                                    <textarea name="address" cols="30" rows="3" placeholder="Adresse *" class="form-control no-resize" required></textarea>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-12 col-md-12">
+                                                <div class="form-group">
+                                                    <input type="file" name="document" class="dropify" data-height="100" required>
+                                                </div>
                                             </div>
                                         </div>
-                                        <div class="col-lg-4 col-md-12">
-                                            <div class="form-group">
-                                                <input type="password" class="form-control" placeholder="Confirm Password *" name="confirm" required>
+                                    </fieldset>
+                                    <h3>Termes et Conditions - Finaliser</h3>
+                                    <fieldset>
+                                        <div class="form-group">
+                                            <div class="fancy-checkbox">
+                                                <label><input type="checkbox" name="acceptTerms" required><span>J'accepte les termes et conditions.</span></label>
                                             </div>
                                         </div>
-                                    </div>
-                                </fieldset>
-                                <h3>Profile Information</h3>
-                                <fieldset>
-                                    <div class="row clearfix">
-                                        <div class="col-lg-4 col-md-12">
-                                            <div class="form-group">
-                                                <input type="text" name="name" placeholder="First Name *" class="form-control" required>
-                                            </div>
+                                        <div class="text-center">
+                                            <button type="submit" class="btn btn-primary">Soumettre</button>
                                         </div>
-                                        <div class="col-lg-4 col-md-12">
-                                            <div class="form-group">
-                                                <input type="text" name="surname" placeholder="Last Name *" class="form-control" required>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-4 col-md-12">
-                                            <div class="form-group">
-                                                <input type="email" name="email" placeholder="Email *" class="form-control" required>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-12">
-                                            <div class="form-group">
-                                                <input min="18" type="number" name="age" placeholder="Age *" class="form-control" required>
-                                                <div class="help-info">The warning step will show up if age is less than 18</div>
-                                            </div>
-                                            <div class="form-group">
-                                                <textarea name="address" cols="30" rows="3" placeholder="Address *" class="form-control no-resize" required></textarea>
-                                            </div>                                            
-                                        </div>
-                                    </div>
-                                </fieldset>
-                                <h3>Terms Conditions - Finish</h3>
-                                <fieldset>
-                                    <div class="form-group">
-                                        <div class="fancy-checkbox">
-                                            <label><input type="checkbox" name="acceptTerms"><span>I agree with the Terms and Conditions.</span></label>
-                                        </div>
-                                    </div>
-                                </fieldset>
-                            </form>
+                                    </fieldset>
+                                </form>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-
         </div>
-    </div> 
-</div>
-  
-{% endblock %}
+    </div>
+
+    <script src="{% static 'bundles/libscripts.bundle.js' %}"></script>
+    <script src="{% static 'bundles/vendorscripts.bundle.js' %}"></script>
+    <script src="{% static 'bundles/mainscripts.bundle.js' %}"></script>
+    <script src="{% static 'vendor/dropify/js/dropify.min.js' %}"></script>
+    <script src="{% static 'js/pages/forms/dropify.js' %}"></script>
+    <script src="{% static 'vendor/jquery-steps/jquery.steps.js' %}"></script>
+    <script src="{% static 'vendor/jquery-validation/jquery.validate.js' %}"></script>
+    <script src="{% static 'js/pages/forms/form-wizard.js' %}"></script>
+    <script>
+        $(document).ready(function() {
+            $('.dropify').dropify();
+        });
+    </script>
+</steps>
+</html>
