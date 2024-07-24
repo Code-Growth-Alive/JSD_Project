@@ -92,7 +92,6 @@ def job_offer_create(request):
     }
     return render(request, 'admin/job_offer_create.html', context)
 
-
 def job_offer_update(request, id):
     title = 'Edit'
     job_offer = get_object_or_404(JobOffer, id=id)
@@ -113,7 +112,7 @@ def job_offer_update(request, id):
         form = JobOfferForm(instance=job_offer)
     return render(request, 'admin/job_offer_create.html', {'form': form, 'title': title, 'job_offer': job_offer, 'questions': questions})
 
-def job_submission(request, id):
+def client_job_submission(request, id):
     title = 'Submit'
     job_offer = get_object_or_404(JobOffer, id=id)
     questions = json.loads(job_offer.questions)

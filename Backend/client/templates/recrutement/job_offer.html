@@ -35,7 +35,7 @@
                             <span><i class="fa fa-clock-o" aria-hidden="true"></i> Deadline: {{ offer.deadline }}</span>
                             <span><i class="fa fa-calendar" aria-hidden="true"></i> Emission: {{ offer.dateEmission }}</span>
                         </div>
-                        <a href="#" class="button">Postuler Maintenant</a>
+                        <a href="{% url 'offre' offer.id %}" class="button">En savoir plus</a>
                     </div>
                 </div>
                 {% endfor %}
@@ -89,35 +89,35 @@
                                   <h3>Le poste sera fermé dans</h3>
                               </div>
                                <div class="event-time">
-                                   <div class="event_canvas" data-date="{{ offer.deadline }}"></div>
+                                   <div class="event_canvas" data-date="{{ offre.deadline }}"></div>
                                </div>
                         </div>
                         <div class="causes-description">
-                            <h3>{{ offer.poste }}</h3>
+                            <h3>{{ offre.poste }}</h3>
                             <div class="description-content">
                                 <div class="causes-parcentence-box event-info-box">
                                     <h4>Informations sur l'offre</h4>
                                     <ul class="causes-parcentence-list">
-                                        <li><span>Émission</span>: {{ offer.dateEmission }}</li>
-                                        <li><span>Deadline</span>: {{ offer.deadline }}</li>
+                                        <li><span>Émission</span>: {{ offre.dateEmission }}</li>
+                                        <li><span>Deadline</span>: {{ offre.deadline }}</li>
                                     </ul>
-                                    <a href="#" class="button">Postuler Maintenant</a>
+                                    <a href="{% url 'job_submit' offre.id %}" class="button">Postuler Maintenant</a>
                                 </div>
                                 <div class="single-description">
                                     <h4 class="description-title">Description de l'offre</h4>
-                                    <p>{{ offer.description }}</p>
+                                    <p>{{ offre.description }}</p>
                                 </div>
                                 <div class="single-description">
                                     <h4 class="description-title">Critères</h4>
-                                    <p>{{ offer.criteres }}</p>
+                                    <p>{{ offre.criteres }}</p>
                                 </div>
                                 <div class="single-description">
                                     <h4 class="description-title">Questions</h4>
-                                    <p>{{ offer.questions }}</p>
+                                    <p>{{ offre.questions }}</p>
                                 </div>
                                 <div class="single-description">
-                                    {% if offer.document %}
-                                    <a href="{{ offer.document.url }}" class="button">Télécharger le document</a>
+                                    {% if offre.document %}
+                                    <a href="{{ offre.document.url }}" class="button">Télécharger le document</a>
                                     {% endif %}
                                 </div>
                             </div>

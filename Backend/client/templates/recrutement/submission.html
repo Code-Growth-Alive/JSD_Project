@@ -1,0 +1,125 @@
+{% extends "main/base.html" %}
+
+{% load static %}
+
+{% block title %}Admin_Article{% endblock %}
+
+{% block content %}
+
+<!-- Page Loader -->
+<div class="page-loader-wrapper">
+    <div class="loader">
+        <div class="m-t-30"><img src="../assets/images/icon-light.svg" width="48" height="48" alt="HexaBit"></div>
+        <p>Please wait...</p>        
+    </div>
+</div>
+<!-- Overlay For Sidebars -->
+<div class="overlay"></div>
+
+<div id="wrapper">
+    <div id="main-content">
+        <div class="block-header">
+            <div class="row clearfix">
+                <div class="col-md-6 col-sm-12">
+                    <h2>Form Wizard</h2>
+                </div>            
+                <div class="col-md-6 col-sm-12 text-right">
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="index.html"><i class="icon-home"></i></a></li>
+                        <li class="breadcrumb-item">Forms</li>
+                        <li class="breadcrumb-item active">Form Wizard</li>
+                    </ul>
+                    <a href="javascript:void(0);" class="btn btn-sm btn-primary" title="">Create New</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="container-fluid">
+            <div class="row clearfix">
+                <div class="col-lg-12 col-md-12 col-sm-12">
+                    <div class="card">
+                        <div class="header">
+                            <h2>Advanced Form Example With Validation</h2>
+                            <ul class="header-dropdown dropdown dropdown-animated scale-left">
+                                <li> <a href="javascript:void(0);" data-toggle="cardloading" data-loading-effect="pulse"><i class="icon-refresh"></i></a></li>
+                                <li><a href="javascript:void(0);" class="full-screen"><i class="icon-size-fullscreen"></i></a></li>
+                                <li class="dropdown">
+                                    <a href="javascript:void(0);" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"></a>
+                                    <ul class="dropdown-menu">
+                                        <li><a href="javascript:void(0);">Action</a></li>
+                                        <li><a href="javascript:void(0);">Another Action</a></li>
+                                        <li><a href="javascript:void(0);">Something else</a></li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="body wizard_validation">
+                            <form id="wizard_with_validation" method="POST">
+                                <h3>Account Information</h3>
+                                <fieldset>
+                                    <div class="row clearfix">
+                                        <div class="col-lg-4 col-md-12">
+                                            <div class="form-group">
+                                                <input type="text" class="form-control" placeholder="Username *" name="username" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4 col-md-12">
+                                            <div class="form-group">
+                                                <input type="password" class="form-control" placeholder="Password *" name="password" id="password" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4 col-md-12">
+                                            <div class="form-group">
+                                                <input type="password" class="form-control" placeholder="Confirm Password *" name="confirm" required>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                                <h3>Profile Information</h3>
+                                <fieldset>
+                                    <div class="row clearfix">
+                                        <div class="col-lg-4 col-md-12">
+                                            <div class="form-group">
+                                                <input type="text" name="name" placeholder="First Name *" class="form-control" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4 col-md-12">
+                                            <div class="form-group">
+                                                <input type="text" name="surname" placeholder="Last Name *" class="form-control" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-4 col-md-12">
+                                            <div class="form-group">
+                                                <input type="email" name="email" placeholder="Email *" class="form-control" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <input min="18" type="number" name="age" placeholder="Age *" class="form-control" required>
+                                                <div class="help-info">The warning step will show up if age is less than 18</div>
+                                            </div>
+                                            <div class="form-group">
+                                                <textarea name="address" cols="30" rows="3" placeholder="Address *" class="form-control no-resize" required></textarea>
+                                            </div>                                            
+                                        </div>
+                                    </div>
+                                </fieldset>
+                                <h3>Terms Conditions - Finish</h3>
+                                <fieldset>
+                                    <div class="form-group">
+                                        <div class="fancy-checkbox">
+                                            <label><input type="checkbox" name="acceptTerms"><span>I agree with the Terms and Conditions.</span></label>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div> 
+</div>
+  
+{% endblock %}
