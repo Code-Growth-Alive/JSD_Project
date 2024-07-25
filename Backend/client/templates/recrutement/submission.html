@@ -19,8 +19,7 @@
     <link rel="stylesheet" href="{% static 'flags/sprite.css' %}">
     <style>
         .wizard > .content { 
-            overflow: hidden !important;
-            height: 80% !important;
+            overflow: scroll;
         }
         .wizard > .steps { position: relative; }
         .wizard > .steps .row { margin: 0; }
@@ -37,8 +36,8 @@
                 display: block !important;
                 min-width: 100%;
             }
-            .wizard > .steps li.disabled{
-                display: None !important;
+            .wizard > .steps li.disabled {
+                display: none !important;
                 background-color: red;
             }
             .wizard > .steps .row {
@@ -65,7 +64,7 @@
                                 <div class="header">
                                     <h2 class="text-center">Soumettre une Candidature</h2>
                                     <div class="text-left mb-3">
-                                        <button type="button" class="btn btn-primary" onclick="goBack()"><-- Retour </button>
+                                        <button type="button" class="btn btn-primary" onclick="goBack()">← Retour</button>
                                     </div>
                                 </div>
                                 <div class="steps wizard_validation">
@@ -133,8 +132,8 @@
                                                     <div class="form-group">
                                                         <select name="pays" class="form-control">
                                                             {% for country in countries %}
-                                                                <option value="{{ country.code }}" {% if pays == country.code %}selected{% endif %}>
-                                                                    {{ country.name }} ({{ country.flag }})
+                                                                <option value="{{ country.code }}">
+                                                                    {{ country.code }} | {{ country.name }}
                                                                 </option>
                                                             {% endfor %}
                                                         </select>
@@ -167,6 +166,18 @@
                                                             <input type="text" name="questions[{{ forloop.counter0 }}]" class="form-control" placeholder="Votre réponse">
                                                         {% elif question.type == "text-area" %}
                                                             <textarea name="questions[{{ forloop.counter0 }}]" class="form-control" rows="4" placeholder="Votre réponse"></textarea>
+                                                        {% elif question.type == "choix_unique" %}
+                                                            <select name="questions[{{ forloop.counter0 }}]" class="form-control">
+                                                                {% for option in question.choices %}
+                                                                    <option value="{{ option }}">{{ option }}</option>
+                                                                {% endfor %}
+                                                            </select>
+                                                        {% elif question.type == "choix_multiple" %}
+                                                            <select name="questions[{{ forloop.counter0 }}][]" class="form-control" multiple>
+                                                                {% for option in question.choices %}
+                                                                    <option value="{{ option }}">{{ option }}</option>
+                                                                {% endfor %}
+                                                            </select>
                                                         {% endif %}
                                                     </div>
                                                 {% endfor %}

@@ -1,3 +1,5 @@
+from django.conf import settings
+
 from django.shortcuts import render, redirect, get_object_or_404
 from django import template
 from django.utils.timesince import timesince
@@ -9,6 +11,7 @@ from django.db.models import Q
 from django.http import HttpResponseRedirect, JsonResponse
 
 from datetime import datetime
+from django.utils.timezone import make_aware
 
 categories = set(Article.objects.values_list('categories', flat=True))
 categories = sorted(categories)
@@ -18,6 +21,7 @@ recent_articles = Article.objects.order_by('-created_at')[:3]
 
 register = template.Library()
 
+today = make_aware(datetime.today()) if settings.USE_TZ else datetime.today()
 
 @register.filter
 def timeuntil(value):
@@ -25,7 +29,7 @@ def timeuntil(value):
     return timesince(now, value)
 
 def home(request):
-    offers = JobOffer.objects.order_by('-dateEmission')[:3]
+    offers = JobOffer.objects.filter(deadline__gte=today).order_by('-dateEmission')[:3]
     projets = Projet.objects.order_by('-created_at')[:3]
     context = {
         'offers': offers,

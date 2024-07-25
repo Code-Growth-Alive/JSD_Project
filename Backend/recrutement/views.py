@@ -158,7 +158,7 @@ def client_job_submission(request, id):
     context = {
         'title': title,
         'offre': job_offer,
-        'questions': json.dumps(questions),  # Convert questions to JSON string
+        'questions': questions,  # Convert questions to JSON string
     }
     return render(request, 'recrutement/submission.html', context)
 
