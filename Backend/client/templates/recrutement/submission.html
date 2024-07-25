@@ -1,9 +1,10 @@
 {% load static %}
-
+{% load countries %}
+{% get_countries as countries %}
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <title>JSD Grand Lac | Candidature</title>
+    <title>{{ title }} - JSD Grand Lac</title>
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" />
@@ -15,6 +16,7 @@
     <link rel="stylesheet" href="{% static 'vendor/dropify/css/dropify.min.css' %}" />
     <link rel="stylesheet" href="{% static 'css/color_skins.css' %}" />
     <link rel="stylesheet" href="{% static 'css/custom_styles.css' %}" />
+    <link rel="stylesheet" href="{% static 'flags/sprite.css' %}">
     <style>
         .wizard > .content { 
             overflow: hidden !important;
@@ -61,78 +63,133 @@
                         <div class="col-lg-12 col-md-12 col-sm-12">
                             <div class="">
                                 <div class="header">
-                                    <h2 class="text-center">Exemple de Formulaire Avancé avec Validation</h2>
+                                    <h2 class="text-center">Soumettre une Candidature</h2>
                                     <div class="text-left mb-3">
                                         <button type="button" class="btn btn-primary" onclick="goBack()"><-- Retour </button>
                                     </div>
                                 </div>
                                 <div class="steps wizard_validation">
-                                    <form id="wizard_with_validation" method="POST">
-                                        <h3>Informations du Compte</h3>
+                                    <form id="wizard_with_validation" method="POST" enctype="multipart/form-data">
+                                        {% csrf_token %}
+                                        <h3>Informations sur l'offre</h3>
                                         <fieldset>
                                             <div class="row clearfix">
                                                 <div class="col-lg-4 col-md-12">
                                                     <div class="form-group">
-                                                        <input type="text" class="form-control" placeholder="Nom d'utilisateur *" name="username">
+                                                        <p>Code : {{ offre.code }}</p>
                                                     </div>
                                                 </div>
                                                 <div class="col-lg-4 col-md-12">
                                                     <div class="form-group">
-                                                        <input type="password" class="form-control" placeholder="Mot de passe *" name="password" id="password">
+                                                        <p>Poste : {{ offre.poste }}</p>
                                                     </div>
                                                 </div>
                                                 <div class="col-lg-4 col-md-12">
                                                     <div class="form-group">
-                                                        <input type="password" class="form-control" placeholder="Confirmer le mot de passe *" name="confirm">
+                                                        <p>Date d'émission : {{ offre.dateEmission }}</p>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-4 col-md-12">
+                                                    <div class="form-group">
+                                                        <p>Description : {{ offre.description }}</p>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-4 col-md-12">
+                                                    <div class="form-group">
+                                                        <p>Critères : {{ offre.criteres }}</p>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-4 col-md-12">
+                                                    <div class="form-group">
+                                                        <p>Date limite : {{ offre.deadline }}</p>
                                                     </div>
                                                 </div>
                                             </div>
                                         </fieldset>
-                                        <h3>Informations de Profil</h3>
+                                        <h3>Identité du candidat</h3>
                                         <fieldset>
                                             <div class="row clearfix">
                                                 <div class="col-lg-4 col-md-12">
                                                     <div class="form-group">
-                                                        <input type="text" name="name" placeholder="Prénom *" class="form-control">
+                                                        <input type="text" name="prenom" placeholder="Prénom" class="form-control">
                                                     </div>
                                                 </div>
                                                 <div class="col-lg-4 col-md-12">
                                                     <div class="form-group">
-                                                        <input type="text" name="surname" placeholder="Nom *" class="form-control">
+                                                        <input type="text" name="nom" placeholder="Nom" class="form-control">
                                                     </div>
                                                 </div>
                                                 <div class="col-lg-4 col-md-12">
                                                     <div class="form-group">
-                                                        <input type="email" name="email" placeholder="Email *" class="form-control">
+                                                        <input type="text" name="postnom" placeholder="Postnom" class="form-control">
                                                     </div>
                                                 </div>
                                                 <div class="col-lg-6 col-md-12">
                                                     <div class="form-group">
-                                                        <input min="18" type="number" name="age" placeholder="Âge *" class="form-control">
-                                                        <div class="help-info">Un avertissement s'affichera si l'âge est inférieur à 18</div>
+                                                        <input type="date" name="dateNaissance" placeholder="Date de Naissance" class="form-control">
                                                     </div>
                                                 </div>
                                                 <div class="col-lg-6 col-md-12">
                                                     <div class="form-group">
-                                                        <textarea name="address" cols="30" rows="3" placeholder="Adresse *" class="form-control no-resize"></textarea>
+                                                        <select name="pays" class="form-control">
+                                                            {% for country in countries %}
+                                                                <option value="{{ country.code }}" {% if pays == country.code %}selected{% endif %}>
+                                                                    {{ country.name }} ({{ country.flag }})
+                                                                </option>
+                                                            {% endfor %}
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-6 col-md-12">
+                                                    <div class="form-group">
+                                                        <input type="tel" name="phone_number" placeholder="Numéro de téléphone" class="form-control">
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-6 col-md-12">
+                                                    <div class="form-group">
+                                                        <input type="email" name="email" placeholder="Email" class="form-control">
                                                     </div>
                                                 </div>
                                                 <div class="col-lg-12 col-md-12">
                                                     <div class="form-group">
-                                                        <input type="file" name="document" class="dropify" data-height="100">
+                                                        <textarea name="address" cols="30" rows="3" placeholder="Adresse" class="form-control no-resize"></textarea>
                                                     </div>
                                                 </div>
                                             </div>
                                         </fieldset>
-                                        <h3>Termes et Conditions - Finaliser</h3>
+                                        <h3>Questions</h3>
                                         <fieldset>
+                                            <div id="questions-container">
+                                                {% for question in questions %}
+                                                    <div class="form-group">
+                                                        <label>{{ question.question }}</label>
+                                                        {% if question.type == "text" %}
+                                                            <input type="text" name="questions[{{ forloop.counter0 }}]" class="form-control" placeholder="Votre réponse">
+                                                        {% elif question.type == "text-area" %}
+                                                            <textarea name="questions[{{ forloop.counter0 }}]" class="form-control" rows="4" placeholder="Votre réponse"></textarea>
+                                                        {% endif %}
+                                                    </div>
+                                                {% endfor %}
+                                            </div>
                                             <div class="form-group">
                                                 <div class="fancy-checkbox">
-                                                    <label><input type="checkbox" name="acceptTerms"><span>J'accepte les termes et conditions.</span></label>
+                                                    <label><input type="checkbox" name="acceptTerms" required><span>J'accepte les termes et conditions.</span></label>
                                                 </div>
                                             </div>
                                             <div class="text-center">
                                                 <button type="submit" class="btn btn-primary">Soumettre</button>
+                                            </div>
+                                            <div class="col-lg-12 col-md-12">
+                                                <div class="form-group">
+                                                    <input type="file" name="document" class="dropify" data-height="100">
+                                                </div>
+                                            </div>
+                                        </fieldset>
+                                        <h3>Finalisation</h3>
+                                        <fieldset>
+                                            <div class="text-center">
+                                                <h2>Merci pour votre soumission</h2>
+                                                <p>Votre candidature a été reçue avec succès.</p>
                                             </div>
                                         </fieldset>
                                     </form>
@@ -147,17 +204,12 @@
 
     <script src="{% static 'bundles/libscripts.bundle.js' %}"></script>
     <script src="{% static 'bundles/vendorscripts.bundle.js' %}"></script>
-    <script src="{% static 'bundles/mainscripts.bundle.js' %}"></script>
-    <script src="{% static 'vendor/dropify/js/dropify.min.js' %}"></script>
-    <script src="{% static 'js/pages/forms/dropify.js' %}"></script>
     <script src="{% static 'vendor/jquery-steps/jquery.steps.js' %}"></script>
     <script src="{% static 'vendor/jquery-validation/jquery.validate.js' %}"></script>
+    <script src="{% static 'vendor/dropify/js/dropify.min.js' %}"></script>
+    <script src="{% static 'js/pages/forms/dropify.js' %}"></script>
     <script src="{% static 'js/pages/forms/form-wizard.js' %}"></script>
     <script>
-        $(document).ready(function() {
-            $('.dropify').dropify();
-        });
-
         function goBack() {
             window.history.back();
         }

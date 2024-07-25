@@ -120,23 +120,45 @@ def job_offer_update(request, id):
     return render(request, 'admin/job_offer_create.html', {'form': form, 'title': title, 'job_offer': job_offer, 'questions': questions})
 
 def client_job_submission(request, id):
-    title = 'Submit'
+    title = 'Soumettre'
     job_offer = get_object_or_404(JobOffer, id=id)
     questions = json.loads(job_offer.questions)
+    
     if request.method == 'POST':
+        prenom = request.POST.get('prenom')
+        nom = request.POST.get('nom')
+        postnom = request.POST.get('postnom')
+        email = request.POST.get('email')
+        dateNaissance = request.POST.get('dateNaissance')
+        pays = request.POST.get('pays')
+        phone_number = request.POST.get('phone_number')
         document = request.FILES.get('document', None)
         answers_json = request.POST.get('questions')
         answers = answers_json.replace('\\', '')
-        JobSubmission.objects.create(jobOffer=job_offer, document=document, answer=answers)
+        
+        JobSubmission.objects.create(
+            jobOffer=job_offer,
+            prenom=prenom,
+            nom=nom,
+            postnom=postnom,
+            email=email,
+            dateNaissance=dateNaissance,
+            pays=pays,
+            phone_number=phone_number,
+            document=document,
+            answer=answers
+        )
+        
         next_url = request.GET.get('next', None)
         if next_url:
             return HttpResponseRedirect(next_url)
         else:
             return redirect('offre', job_offer.id)
+    
     context = {
         'title': title,
         'offre': job_offer,
-        'questions': questions,
+        'questions': json.dumps(questions),  # Convert questions to JSON string
     }
     return render(request, 'recrutement/submission.html', context)
 
