@@ -1,5 +1,6 @@
 from django.db import models
 from django_countries.fields import CountryField
+from django.core.validators import RegexValidator
 
 class JobOffer(models.Model):
     code = models.CharField(max_length=50)
@@ -26,7 +27,18 @@ class JobSubmission(models.Model):
     nom = models.CharField(max_length=255)
     postnom = models.CharField(max_length=255, blank=True, null=True)
     dateNaissance = models.DateField()
-    pays = models.CharField(max_length=255, choices=)
+    pays = CountryField()
+    phone_number = models.CharField(
+        max_length=20,
+        validators=[
+            RegexValidator(
+                regex=r'^\+?1?\d{9,15}$',
+                message="Phone number must be entered in the format: '+999999999'. Up to 15 digits allowed."
+            )
+        ],
+        blank=True,
+        null=True
+    )
     document = models.FileField(upload_to='job_submissions/')
     answer = models.TextField()
     status = models.CharField(max_length=50, choices=[('attente', 'En attente'), ('accepte', 'Accepté'), ('refuse', 'Refusé')], default='En attente')
