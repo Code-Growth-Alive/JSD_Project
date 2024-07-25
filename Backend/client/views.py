@@ -18,6 +18,7 @@ recent_articles = Article.objects.order_by('-created_at')[:3]
 
 register = template.Library()
 
+
 @register.filter
 def timeuntil(value):
     now = datetime.now()

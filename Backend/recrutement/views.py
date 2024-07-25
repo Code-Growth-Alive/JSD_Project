@@ -6,6 +6,9 @@ from django.http import HttpResponseRedirect
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 import json
 
+from datetime import datetime
+from django.utils.timezone import make_aware
+
 def job_offers(request):
     offers_list = JobOffer.objects.order_by('-dateEmission')  # Order by date descending
     paginator = Paginator(offers_list, 10)
@@ -139,7 +142,7 @@ def job_offer_delete(request, id):
     return redirect('job_offers')
 
 def client_job_offers(request):
-    offers_list = JobOffer.objects.order_by('deadline')  # Order by deadline ascending
+    offers_list = JobOffer.objects.order_by('deadline').filter(deadline < datetime.today())  # Order by deadline ascending
     paginator = Paginator(offers_list, 10)
     
     page = request.GET.get('page')
