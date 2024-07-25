@@ -40,15 +40,16 @@
                 {% for offer in offers %}
                 <div class="col-md-4 col-sm-6 col-xs-12">
                     <div class="single-event">
-                        <div class="event-info">
+                        <div class="event-info" style="height: 330px;">
                             <h4><a href="{% url 'offre' offer.id %}">{{ offer.poste }}</a></h4>
                             <p>{{ offer.description|truncatewords:20 }}</p>
+                            {% if offer.deadline|days_until_deadline < 10 %}
+                                <div class="banner-expiring-soon">Expire bientôt</div>
+                            {% endif %}</li>
                             <span class="{% if offer.deadline|days_until_deadline < 10 %}red-text{% endif %}">
                                 <i class="fa fa-clock-o" aria-hidden="true"></i> 
                                 Deadline: {{ offer.deadline }}
-                                {% if offre.deadline|days_until_deadline < 10 %}
-                                    <p class="banner-expiring-soon">Expire bientôt</p>
-                                {% endif %}</li>
+                                
                             </span>
                             <span><i class="fa fa-calendar" aria-hidden="true"></i> Emission: {{ offer.dateEmission }}</span>
                         </div>

@@ -1,3 +1,5 @@
+from django.conf import settings
+
 from django.shortcuts import render, redirect, get_object_or_404
 from .models import JobOffer, JobSubmission
 from .forms import JobOfferForm
@@ -8,6 +10,8 @@ import json
 
 from datetime import datetime
 from django.utils.timezone import make_aware
+
+today = make_aware(datetime.today()) if settings.USE_TZ else datetime.today()
 
 def job_offers(request):
     offers_list = JobOffer.objects.order_by('-dateEmission')  # Order by date descending
@@ -142,7 +146,8 @@ def job_offer_delete(request, id):
     return redirect('job_offers')
 
 def client_job_offers(request):
-    offers_list = JobOffer.objects.order_by('deadline').filter(deadline < datetime.today())  # Order by deadline ascending
+
+    offers_list = JobOffer.objects.filter(deadline__gte=today).order_by('deadline')  
     paginator = Paginator(offers_list, 10)
     
     page = request.GET.get('page')
@@ -163,7 +168,7 @@ def client_job_offers(request):
 def client_job_offer(request, id):
     offer = get_object_or_404(JobOffer, id=id)
     title = 'Offre'
-    recent_offers = JobOffer.objects.exclude(id=id).order_by('deadline')[:3]
+    recent_offers = JobOffer.objects.filter(deadline__gte=today).exclude(id=id).order_by('deadline')[:3]
     context = {
         'offre': offer,
         'title': title,
