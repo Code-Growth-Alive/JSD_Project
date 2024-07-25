@@ -1,4 +1,5 @@
 from django.db import models
+from django_countries.fields import CountryField
 
 class JobOffer(models.Model):
     code = models.CharField(max_length=50)
@@ -21,7 +22,11 @@ class JobOffer(models.Model):
 class JobSubmission(models.Model):
     jobOffer = models.ForeignKey(JobOffer,related_name='candidatures', on_delete=models.CASCADE)
     date = models.DateField(auto_now_add=True)
-    # finish = models.BooleanField(default=False)
+    prenom = models.CharField(max_length=255, blank=True, null=True)
+    nom = models.CharField(max_length=255)
+    postnom = models.CharField(max_length=255, blank=True, null=True)
+    dateNaissance = models.DateField()
+    pays = models.CharField(max_length=255, choices=)
     document = models.FileField(upload_to='job_submissions/')
     answer = models.TextField()
     status = models.CharField(max_length=50, choices=[('attente', 'En attente'), ('accepte', 'Accepté'), ('refuse', 'Refusé')], default='En attente')

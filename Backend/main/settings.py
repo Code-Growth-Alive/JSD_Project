@@ -33,6 +33,7 @@ INSTALLED_APPS = [
     'recrutement',
     'volontaire',
     'django_summernote',
+    'django_countries',
 ]
 
 MIDDLEWARE = [
