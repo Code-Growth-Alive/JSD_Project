@@ -29,7 +29,7 @@ class JobSubmission(models.Model):
     nom = models.CharField(max_length=255)
     postnom = models.CharField(max_length=255, blank=True, null=True)
     dateNaissance = models.DateField(null=True)
-    pays = CountryField(null=True)
+    pays = CountryField(blank_label=_('(Pays de naissance)'), null=True)
     phone_number = models.CharField(
         max_length=20,
         validators=[

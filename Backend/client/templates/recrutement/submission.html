@@ -15,8 +15,7 @@
     <link rel="stylesheet" href="{% static 'vendor/jquery-steps/jquery.steps.css' %}" />
     <link rel="stylesheet" href="{% static 'vendor/dropify/css/dropify.min.css' %}" />
     <link rel="stylesheet" href="{% static 'css/color_skins.css' %}" />
-    <link rel="stylesheet" href="{% static 'css/custom_styles.css' %}" />
-    <link rel="stylesheet" href="{% static 'flags/sprite.css' %}">
+    
     <style>
         .wizard > .content { 
             overflow: scroll;
@@ -72,35 +71,43 @@
                                         {% csrf_token %}
                                         <h3>Informations sur l'offre</h3>
                                         <fieldset>
-                                            <div class="row clearfix">
-                                                <div class="col-lg-4 col-md-12">
-                                                    <div class="form-group">
-                                                        <p>Code : {{ offre.code }}</p>
+                                            <div class="container">
+                                                <div class="row clearfix">
+                                                    <div class="col-lg-4 col-md-6 col-sm-12 mb-3">
+                                                        <div class="form-group bg-light p-3 rounded shadow-sm">
+                                                            <label for="code" class="font-weight-bold text-primary">Numero de l'Offre :</label>
+                                                            <p id="code" class="text-dark">{{ offre.code }}</p>
+                                                        </div>
                                                     </div>
-                                                </div>
-                                                <div class="col-lg-4 col-md-12">
-                                                    <div class="form-group">
-                                                        <p>Poste : {{ offre.poste }}</p>
+                                                    <div class="col-lg-4 col-md-6 col-sm-12 mb-3">
+                                                        <div class="form-group bg-light p-3 rounded shadow-sm">
+                                                            <label for="poste" class="font-weight-bold text-success">Poste :</label>
+                                                            <p id="poste" class="text-dark">{{ offre.poste }}</p>
+                                                        </div>
                                                     </div>
-                                                </div>
-                                                <div class="col-lg-4 col-md-12">
-                                                    <div class="form-group">
-                                                        <p>Date d'émission : {{ offre.dateEmission }}</p>
+                                                    <div class="col-lg-4 col-md-6 col-sm-12 mb-3">
+                                                        <div class="form-group bg-light p-3 rounded shadow-sm">
+                                                            <label for="dateEmission" class="font-weight-bold text-info">Date d'émission :</label>
+                                                            <p id="dateEmission" class="text-dark">{{ offre.dateEmission }}</p>
+                                                        </div>
                                                     </div>
-                                                </div>
-                                                <div class="col-lg-4 col-md-12">
-                                                    <div class="form-group">
-                                                        <p>Description : {{ offre.description }}</p>
+                                                    <div class="col-lg-4 col-md-6 col-sm-12 mb-3">
+                                                        <div class="form-group bg-light p-3 rounded shadow-sm">
+                                                            <label for="description" class="font-weight-bold text-warning">Description :</label>
+                                                            <p id="description" class="text-dark">{{ offre.description }}</p>
+                                                        </div>
                                                     </div>
-                                                </div>
-                                                <div class="col-lg-4 col-md-12">
-                                                    <div class="form-group">
-                                                        <p>Critères : {{ offre.criteres }}</p>
+                                                    <div class="col-lg-4 col-md-6 col-sm-12 mb-3">
+                                                        <div class="form-group bg-light p-3 rounded shadow-sm">
+                                                            <label for="criteres" class="font-weight-bold text-danger">Critères :</label>
+                                                            <p id="criteres" class="text-dark">{{ offre.criteres }}</p>
+                                                        </div>
                                                     </div>
-                                                </div>
-                                                <div class="col-lg-4 col-md-12">
-                                                    <div class="form-group">
-                                                        <p>Date limite : {{ offre.deadline }}</p>
+                                                    <div class="col-lg-4 col-md-6 col-sm-12 mb-3">
+                                                        <div class="form-group bg-light p-3 rounded shadow-sm">
+                                                            <label for="deadline" class="font-weight-bold text-secondary">Date limite :</label>
+                                                            <p id="deadline" class="text-dark">{{ offre.deadline }}</p>
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </div>
@@ -133,7 +140,7 @@
                                                         <select name="pays" class="form-control">
                                                             {% for country in countries %}
                                                                 <option value="{{ country.code }}">
-                                                                    {{ country.name }}
+                                                                    {{ country.name }} 
                                                                 </option>
                                                             {% endfor %}
                                                         </select>
