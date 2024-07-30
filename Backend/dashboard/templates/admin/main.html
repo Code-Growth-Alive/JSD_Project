@@ -5,7 +5,9 @@
 {% block title %}Admin{% endblock %}
 
 {% block content %}
-      
+<!-- Espace pour les messages -->
+<div id="message-container" class="message-container"></div>
+
 <!-- Overlay For Sidebars -->
 <div class="overlay"></div>
 <div id="wrapper">
@@ -19,7 +21,6 @@
           </button>
         </div>
         <a href="javascript:void(0);" class="icon-menu btn-toggle-fullwidth"><i class="fa fa-arrow-left"></i></a>
-        
       </div>
     
       <div class="navbar-right">
@@ -86,8 +87,56 @@
     </div>
   </div>
 
-  {% block main %} {% endblock %}
-  
-</div>
+  <style>
+    .message-container {
+      position: fixed;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 15px;
+      border-radius: 5px;
+      color: #fff;
+      font-size: 16px;
+      z-index: 1000;
+      display: none;
+      transition: opacity 0.5s ease;
+    }
+    .message-success {
+      background-color: #4caf50; /* Vert pour succès */
+    }
+    .message-error {
+      background-color: #f44336; /* Rouge pour erreur */
+    }
+    .message-info {
+      background-color: #2196f3; /* Bleu pour information */
+    }
+  </style>
 
+  {% block main %} {% endblock %}
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      function showMessage(message, type) {
+        var messageElement = document.createElement('div');
+        messageElement.className = 'message-container ' + type;
+        messageElement.textContent = message;
+        document.getElementById('message-container').appendChild(messageElement);
+        messageElement.style.display = 'block';
+
+        // Masquer le message après 10 secondes
+        setTimeout(function() {
+          messageElement.style.opacity = '0';
+          setTimeout(function() {
+            messageElement.remove();
+          }, 500); // Attendre la fin de la transition avant de retirer l'élément
+        }, 10000); // 10 secondes
+      }
+
+      {% if messages %}
+        {% for message in messages %}
+          showMessage("{{ message.message }}", "{{ message.tags }}");
+        {% endfor %}
+      {% endif %}
+    });
+  </script>
 {% endblock %}
