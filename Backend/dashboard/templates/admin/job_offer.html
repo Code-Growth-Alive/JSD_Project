@@ -282,33 +282,71 @@
         <div class="row clearfix">
             <div class="col-lg-8 col-md-12 left-box">
                 <div class="" id="submission-detail"></div>
-                <div class="card single_post2">
-                    <div class="body">                    
-                        <div class="content" style="padding: 0 !important;">
-                            <h4 class="title">{{ submission.jobOffer.poste }}</h4>
-                            <p class="date">
-                                <small>{{ submission.date }}</small>
+                <div class="container">
+                    <div class="card p-4">
+                        <div class="card-body">
+                            <!-- Job Offer Title -->
+                            <h4 class="card-title mb-3">{{ submission.jobOffer.poste }}</h4>
+                            <p class="card-subtitle text-muted mb-4">
+                                <small>Date de soumission: {{ submission.date }}</small>
                             </p>
-        
-                            <p><strong>Nom:</strong> {{ submission.nom }}</p>
-                            <p><strong>Prénom:</strong> {{ submission.prenom }}</p>
-                            <p><strong>Email:</strong> {{ submission.email }}</p>
-                            <p><strong>Téléphone:</strong> {{ submission.phone }}</p>
-                            <p><strong>Réponses:</strong></p>
-                            <ul>
-                                {% for item in submission.answer %}
-                                    <li><strong>{{ item.question }}:</strong> {{ item.reponse }}</li>
-                                {% endfor %}
-                            </ul>
-                            <p><strong>Statut:</strong> 
-                                <span class="badge {% if submission.status == 'En attente' %}badge-warning{% elif submission.status == 'Accepté' %}badge-success{% else %}badge-danger{% endif %}">
-                                    {{ submission.status }}
-                                </span>
-                            </p>
-                            <p><a href="{{ submission.cv.url }}">Télécharger le CV</a></p>
+                
+                            <!-- Candidate Details -->
+                            <div class="row mb-4">
+                                <div class="col-md-6">
+                                    <p><strong>Nom:</strong> {{ submission.nom }}</p>
+                                    <p><strong>Prénom:</strong> {{ submission.prenom }}</p>
+                                    <p><strong>Postnom:</strong> {{ submission.postnom }}</p>
+                                    <p><strong>Email:</strong> {{ submission.email }}</p>
+                                </div>
+                                <div class="col-md-6">
+                                    <p><strong>Téléphone:</strong> {{ submission.phone_number }}</p>
+                                    <p><strong>Pays:</strong> {{ submission.pays.name }}</p>
+                                    <p><strong>Adresse:</strong> {{ submission.adresse }}</p>
+                                    <p><strong>Date de Naissance:</strong> {{ submission.dateNaissance }}</p>
+                                </div>
+                            </div>
+                
+                            <!-- Document -->
+                            <div class="mb-4">
+                                <p><strong>Document:</strong> 
+                                    {% if submission.document %}
+                                        {{ submission.document.name }}    
+                                        <a href="{{ submission.document.url }}" class="download-button" download>
+                                            <i class="fa fa-download"></i> 
+                                        </a>
+                                    {% else %}
+                                        Aucune pièce jointe
+                                    {% endif %}
+                                </p>
+                            </div>
+                
+                            <!-- Answers -->
+                            <div class="mb-4">
+                                <p><strong>Réponses:</strong></p>
+                                <ul class="list-unstyled">
+                                    {% for item in answer %}
+                                        <li class="mb-2">
+                                            <strong>{{ item.question }}:</strong>
+                                            <div class="bg-light p-2 rounded border">
+                                                <p>{{ item.answer }}</p>
+                                            </div>
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                
+                            <!-- Status -->
+                            <div class="mb-4">
+                                <p><strong>Statut:</strong> 
+                                    <span class="badge {% if submission.status == 'En attente' %}bg-warning text-dark{% elif submission.status == 'Accepté' %}bg-success text-white{% else %}bg-danger text-white{% endif %}">
+                                        {{ submission.status }}
+                                    </span>
+                                </p>
+                            </div>
                         </div>
-                    </div>                        
-                </div>
+                    </div>
+                </div>                
             </div>
             <div class="col-lg-4 col-md-12 right-box">
                 <div class="card">

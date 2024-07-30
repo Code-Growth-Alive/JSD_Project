@@ -167,20 +167,20 @@
                                         <fieldset>
                                             <div id="questions-container">
                                                 {% for question in questions %}
-                                                    <div class="form-group">
+                                                    <div class="form-group question-template">
                                                         <label>{{ question.question }}</label>
                                                         {% if question.type == "text" %}
-                                                            <input type="text" name="questions[{{ forloop.counter0 }}]" class="form-control" placeholder="Votre réponse">
+                                                            <input type="text" name="answer[{{ forloop.counter0 }}]" class="form-control" placeholder="Votre réponse">
                                                         {% elif question.type == "text-area" %}
-                                                            <textarea name="questions[{{ forloop.counter0 }}]" class="form-control" rows="4" placeholder="Votre réponse"></textarea>
+                                                            <textarea name="answer[{{ forloop.counter0 }}]" class="form-control" rows="4" placeholder="Votre réponse"></textarea>
                                                         {% elif question.type == "choix_unique" %}
-                                                            <select name="questions[{{ forloop.counter0 }}]" class="form-control">
+                                                            <select name="answer[{{ forloop.counter0 }}]" class="form-control">
                                                                 {% for option in question.choices %}
                                                                     <option value="{{ option }}">{{ option }}</option>
                                                                 {% endfor %}
                                                             </select>
                                                         {% elif question.type == "choix_multiple" %}
-                                                            <select name="questions[{{ forloop.counter0 }}][]" class="form-control" multiple>
+                                                            <select name="answer[{{ forloop.counter0 }}][]" class="form-control" multiple>
                                                                 {% for option in question.choices %}
                                                                     <option value="{{ option }}">{{ option }}</option>
                                                                 {% endfor %}
@@ -190,17 +190,17 @@
                                                 {% endfor %}
                                             </div>
                                             <div class="form-group">
+                                                <label for="document">Votre dossier sous format PDF</label>
+                                                <input type="file" class="dropify" data-allowed-file-extensions="pdf" name="document"/>
+                                            </div>
+                                            <div class="form-group">
                                                 <div class="fancy-checkbox">
                                                     <label><input type="checkbox" name="acceptTerms" required><span>J'accepte les termes et conditions.</span></label>
                                                 </div>
                                             </div>
+                                            <input type="hidden" id="questions" name="questions">
                                             <div class="text-center">
                                                 <button type="submit" class="btn btn-primary">Soumettre</button>
-                                            </div>
-                                            <div class="col-lg-12 col-md-12">
-                                                <div class="form-group">
-                                                    <input type="file" name="document" class="dropify" data-height="100">
-                                                </div>
                                             </div>
                                         </fieldset>
                                         <h3>Finalisation</h3>
@@ -231,6 +231,22 @@
         function goBack() {
             window.history.back();
         }
+
+        document.getElementById('wizard_with_validation').addEventListener('submit', function(event) {
+            var questionsContainer = document.getElementById('questions-container');
+            var questions = [];
+
+            var questionTemplates = questionsContainer.getElementsByClassName('question-template');
+            for (var i = 0; i < questionTemplates.length; i++) {
+                var question = {
+                    question: questionTemplates[i].querySelector('label').innerText,
+                    answer: questionTemplates[i].querySelector('input, textarea, select').value,
+                };
+                questions.push(question);
+            }
+
+            document.getElementById('questions').value = JSON.stringify(questions);
+        });
     </script>
 </body>
 </html>

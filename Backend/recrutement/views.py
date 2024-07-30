@@ -1,11 +1,13 @@
 from django.conf import settings
 
 from django.shortcuts import render, redirect, get_object_or_404
+from django.urls import reverse
 from .models import JobOffer, JobSubmission
 from .forms import JobOfferForm
 
 from django.http import HttpResponseRedirect
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
+from django.contrib import messages
 import json
 
 from datetime import datetime
@@ -60,8 +62,9 @@ def job_submission_offer(request, id):
 
 def job_submission(request, id):
     submission = get_object_or_404(JobSubmission, id=id)
+    answer = json.loads(submission.answer)
     title = 'Candidature'
-    return render(request, 'admin/job_offer.html', {'submission': submission, 'title': title})
+    return render(request, 'admin/job_offer.html', {'submission': submission, 'title': title, 'answer': answer})
 
 def accepter_candidature(request, id):
     submission = JobSubmission.objects.get(id=id)
@@ -132,11 +135,12 @@ def client_job_submission(request, id):
         dateNaissance = request.POST.get('dateNaissance')
         pays = request.POST.get('pays')
         phone_number = request.POST.get('phone_number')
+        adresse = request.POST.get('address')
         document = request.FILES.get('document', None)
         answers_json = request.POST.get('questions')
         answers = answers_json.replace('\\', '')
         
-        JobSubmission.objects.create(
+        sub = JobSubmission.objects.create(
             jobOffer=job_offer,
             prenom=prenom,
             nom=nom,
@@ -146,14 +150,16 @@ def client_job_submission(request, id):
             pays=pays,
             phone_number=phone_number,
             document=document,
-            answer=answers
+            answer=answers,
+            adresse=adresse,
         )
         
-        next_url = request.GET.get('next', None)
-        if next_url:
-            return HttpResponseRedirect(next_url)
-        else:
-            return redirect('offre', job_offer.id)
+        sub.save()
+        
+        print(sub)
+        
+        messages.success(request, 'Votre candidature a été soumise avec succès.')
+        return redirect(reverse('offre', args=[job_offer.id]))
     
     context = {
         'title': title,
