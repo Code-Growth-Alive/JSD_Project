@@ -1,6 +1,7 @@
 {% extends "admin/main.html" %}
 
 {% load static %}
+{% load custom_filters %}
 
 {% block title %}Admin-Offres{% endblock %}
 
@@ -311,7 +312,7 @@
                             <div class="mb-4">
                                 <p><strong>Document:</strong> 
                                     {% if submission.document %}
-                                        {{ submission.document.name }}    
+                                        {{ submission.document.name|file_name }}    
                                         <a href="{{ submission.document.url }}" class="download-button" download>
                                             <i class="fa fa-download"></i> 
                                         </a>
@@ -357,8 +358,9 @@
                         <div class="list-group">
                             {% if submission.status == 'En attente' or submission.status == 'Refusé' %}
                             <a href="{% url 'accepter_candidature' submission.id %}" class="list-group-item list-group-item-action btn btn-success">Accepter la candidature</a>
-                            {% elif submission.status == 'En attente' or submission.status == 'Accepté' %}
                             <a href="{% url 'refuser_candidature' submission.id %}" class="list-group-item list-group-item-action btn btn-danger">Refuser la candidature</a>
+                            {% elif submission.status == 'En attente' or submission.status == 'Accepté' %}
+                           
                             {% endif %}
                         </div>
                     </div>

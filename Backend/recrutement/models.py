@@ -38,11 +38,11 @@ class JobSubmission(models.Model):
     status = models.CharField(
         max_length=50,
         choices=[
-            ('attente', 'En attente'),
-            ('accepte', 'Accepté'),
-            ('refuse', 'Refusé')
+            ('En attente', 'En attente'),
+            ('Accepté', 'Accepté'),
+            ('Refusé', 'Refusé')
         ],
-        default='attente'
+        default='En attente'
     )
     
     def __str__(self):
