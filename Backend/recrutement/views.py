@@ -71,6 +71,7 @@ def accepter_candidature(request, id):
     submission.status = 'Accepté'
     submission.save()
     title = f'Candidature'
+    messages.warning = 'La candidature a été acceptée'
     return render(request, 'admin/job_offer.html', {'submission': submission, 'title': title})
 
 def refuser_candidature(request, id):
@@ -78,6 +79,15 @@ def refuser_candidature(request, id):
     submission.status = 'Refusé'
     submission.save()
     title = f'Candidature'
+    messages.success = 'La candidature a été réfusée'
+    return render(request, 'admin/job_offer.html', {'submission': submission, 'title': title})
+
+def mettre_en_attente_candidature(request, id):
+    submission = JobSubmission.objects.get(id=id)
+    submission.status = 'En attente'
+    submission.save()
+    title = f'Candidature'
+    messages.success = 'La candidature a été mis en attente'
     return render(request, 'admin/job_offer.html', {'submission': submission, 'title': title})
 
 def job_offer_create(request):

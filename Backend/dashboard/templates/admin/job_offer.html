@@ -356,11 +356,12 @@
                     </div>
                     <div class="body widget">
                         <div class="list-group">
-                            {% if submission.status == 'En attente' or submission.status == 'Refusé' %}
+                            {% if submission.status == 'En attente'%}
                             <a href="{% url 'accepter_candidature' submission.id %}" class="list-group-item list-group-item-action btn btn-success">Accepter la candidature</a>
                             <a href="{% url 'refuser_candidature' submission.id %}" class="list-group-item list-group-item-action btn btn-danger">Refuser la candidature</a>
-                            {% elif submission.status == 'En attente' or submission.status == 'Accepté' %}
-                           
+                            {% elif submission.status == 'Accepté' %}
+                            <a href="{% url 'refuser_candidature' submission.id %}" class="list-group-item list-group-item-action btn btn-danger">Refuser la candidature</a>
+                            <a href="{% url 'refuser_candidature' submission.id %}" class="list-group-item list-group-item-action btn btn-danger">Refuser la candidature</a>
                             {% endif %}
                         </div>
                     </div>
