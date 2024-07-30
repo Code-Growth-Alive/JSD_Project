@@ -25,6 +25,7 @@ urlpatterns = [
     path('job_submission/<int:id>/', job_submission, name='admin_job_submission'),
     path('job_submission/<int:id>/accept/', accepter_candidature, name='accepter_candidature'),
     path('job_submission/<int:id>/refuse/', refuser_candidature, name='refuser_candidature'),
+    path('job_submission/<int:id>/waiting/', mettre_en_attente_candidature, name='attente_candidature'),
     path('job_offer/create/', job_offer_create, name='create_offer'),
     path('job_offer/<int:id>/update/', job_offer_update, name='job_offer_update'),
     path('job_offer/delete/<int:id>/', job_offer_delete, name='job_offer_delete'),
