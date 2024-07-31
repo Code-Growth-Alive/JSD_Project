@@ -188,7 +188,7 @@ def job_offer_delete(request, id):
 
 def client_job_offers(request):
 
-    offers_list = JobOffer.objects.filter(deadline__gte=today).order_by('deadline')  
+    offers_list = JobOffer.objects.filter(archive=False).filter(deadline__gte=today).order_by('deadline')  
     paginator = Paginator(offers_list, 9)
     
     page = request.GET.get('page')
