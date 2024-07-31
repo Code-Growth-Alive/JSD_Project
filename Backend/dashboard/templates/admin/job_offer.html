@@ -194,9 +194,9 @@
                     </div>
                     <div class="body widget">
                         <div class="list-group">
-                            <a href="{% url 'maintenance' %}" class="list-group-item list-group-item-action btn btn-danger">Les candidatures refusées</a>
-                            <a href="{% url 'maintenance' %}" class="list-group-item list-group-item-action btn btn-success">Les candidatures acceptées</a>
-                            <a href="{% url 'maintenance' %}" class="list-group-item list-group-item-action btn btn-warning">Les candidatures en attente</a>
+                            <a href="{% url 'refuse_submissions' offer.id %}" class="list-group-item list-group-item-action btn btn-danger">Les candidatures refusées</a>
+                            <a href="{% url 'accept_submissions' offer.id %}" class="list-group-item list-group-item-action btn btn-success">Les candidatures acceptées</a>
+                            <a href="{% url 'attente_submissions' offer.id %}" class="list-group-item list-group-item-action btn btn-warning">Les candidatures en attente</a>
                         </div>
                     </div>
                 </div>
@@ -278,9 +278,9 @@
                     </div>
                     <div class="body widget">
                         <div class="list-group">
-                            <a href="{% url 'maintenance' %}" class="list-group-item list-group-item-action btn btn-danger">Les candidatures refusées</a>
-                            <a href="{% url 'maintenance' %}" class="list-group-item list-group-item-action btn btn-success">Les candidatures acceptées</a>
-                            <a href="{% url 'maintenance' %}" class="list-group-item list-group-item-action btn btn-warning">Les candidatures en attente</a>
+                            <a href="{% url 'refuse_submissions' offre.id %}" class="list-group-item list-group-item-action btn btn-danger">Les candidatures refusées</a>
+                            <a href="{% url 'accept_submissions' offre.id %}" class="list-group-item list-group-item-action btn btn-success">Les candidatures acceptées</a>
+                            <a href="{% url 'attente_submissions' offre.id %}" class="list-group-item list-group-item-action btn btn-warning">Les candidatures en attente</a>
                         </div>
                     </div>
                 </div>
@@ -382,9 +382,9 @@
                     </div>
                     <div class="body widget">
                         <div class="list-group">
-                            <a href="{% url 'maintenance' %}" class="list-group-item list-group-item-action btn btn-danger">Les candidatures refusées</a>
-                            <a href="{% url 'maintenance' %}" class="list-group-item list-group-item-action btn btn-success">Les candidatures acceptées</a>
-                            <a href="{% url 'maintenance' %}" class="list-group-item list-group-item-action btn btn-warning">Les candidatures en attente</a>
+                            <a href="{% url 'refuse_submissions' submission.jobOffer.id %}" class="list-group-item list-group-item-action btn btn-danger">Les candidatures refusées</a>
+                            <a href="{% url 'accept_submissions' submission.jobOffer.id %}" class="list-group-item list-group-item-action btn btn-success">Les candidatures acceptées</a>
+                            <a href="{% url 'attente_submissions' submission.jobOffer.id %}" class="list-group-item list-group-item-action btn btn-warning">Les candidatures en attente</a>
                         </div>
                     </div>
                 </div>
