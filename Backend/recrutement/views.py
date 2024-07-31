@@ -72,6 +72,18 @@ def job_submission_offer_accept(request, id):
     title = 'Candidatures'
     return render(request, 'admin/job_offer.html', {'submissions': submissions, 'title': title, 'offre': offer})
 
+def job_submission_offer_delete(request, id):
+    offer = get_object_or_404(JobOffer, id=id)
+    submissions_list = JobSubmission.objects.filter(jobOffer=offer).filter(status='Refusé')
+    
+    # Pagination
+    paginator = Paginator(submissions_list, 10)  # 10 submissions per page
+    page_number = request.GET.get('page')
+    submissions = paginator.get_page(page_number)
+    
+    title = 'Candidatures'
+    return render(request, 'admin/job_offer.html', {'submissions': submissions, 'title': title, 'offre': offer})
+
 def job_submission(request, id):
     submission = get_object_or_404(JobSubmission, id=id)
     answer = json.loads(submission.answer)
