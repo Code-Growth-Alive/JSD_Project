@@ -361,7 +361,10 @@
                             <a href="{% url 'refuser_candidature' submission.id %}" class="list-group-item list-group-item-action btn btn-danger">Refuser la candidature</a>
                             {% elif submission.status == 'Accepté' %}
                             <a href="{% url 'refuser_candidature' submission.id %}" class="list-group-item list-group-item-action btn btn-danger">Refuser la candidature</a>
-                            <a href="{% url 'refuser_candidature' submission.id %}" class="list-group-item list-group-item-action btn btn-danger">Refuser la candidature</a>
+                            <a href="{% url 'attente_candidature' submission.id %}" class="list-group-item list-group-item-action btn btn-warning">Mettre en attente</a>
+                            {% elif submission.status == 'Refusé' %}
+                            <a href="{% url 'accepter_candidature' submission.id %}" class="list-group-item list-group-item-action btn btn-success">Accepter la candidature</a>
+                            <a href="{% url 'attente_candidature' submission.id %}" class="list-group-item list-group-item-action btn btn-warning">Mettre en attente</a>
                             {% endif %}
                         </div>
                     </div>

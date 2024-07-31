@@ -5,10 +5,21 @@
 {% block title %}Admin{% endblock %}
 
 {% block content %}
-<!-- Espace pour les messages -->
-<div id="message-container" class="message-container"></div>
 
-<!-- Overlay For Sidebars -->
+<!-- Espace pour les messages -->
+<div id="message-container" class="position-fixed top-0 start-50 translate-middle-x p-3 z-index-1050">
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+        {{ message.message }}
+        <button type="button" class="btn-close" aria-label="Close">
+          <i class="fa fa-times"></i>
+        </button>
+      </div>
+    {% endfor %}
+  {% endif %}
+</div>
+
 <div class="overlay"></div>
 <div id="wrapper">
   <nav class="navbar navbar-fixed-top">
@@ -87,56 +98,20 @@
     </div>
   </div>
 
-  <style>
-    .message-container {
-      position: fixed;
-      top: 10px;
-      left: 50%;
-      transform: translateX(-50%);
-      padding: 15px;
-      border-radius: 5px;
-      color: #fff;
-      font-size: 16px;
-      z-index: 1000;
-      display: none;
-      transition: opacity 0.5s ease;
-    }
-    .message-success {
-      background-color: #4caf50; /* Vert pour succès */
-    }
-    .message-error {
-      background-color: #f44336; /* Rouge pour erreur */
-    }
-    .message-info {
-      background-color: #2196f3; /* Bleu pour information */
-    }
-  </style>
-
   {% block main %} {% endblock %}
 
-  <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      function showMessage(message, type) {
-        var messageElement = document.createElement('div');
-        messageElement.className = 'message-container ' + type;
-        messageElement.textContent = message;
-        document.getElementById('message-container').appendChild(messageElement);
-        messageElement.style.display = 'block';
+</div>
 
-        // Masquer le message après 10 secondes
-        setTimeout(function() {
-          messageElement.style.opacity = '0';
-          setTimeout(function() {
-            messageElement.remove();
-          }, 500); // Attendre la fin de la transition avant de retirer l'élément
-        }, 10000); // 10 secondes
-      }
-
-      {% if messages %}
-        {% for message in messages %}
-          showMessage("{{ message.message }}", "{{ message.tags }}");
-        {% endfor %}
-      {% endif %}
-    });
-  </script>
 {% endblock %}
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const alerts = document.querySelectorAll('.alert');
+    alerts.forEach(alert => {
+      setTimeout(() => {
+        const bsAlert = new bootstrap.Alert(alert);
+        bsAlert.close();
+      }, 10000); // 10 secondes
+    });
+  });
+</script>

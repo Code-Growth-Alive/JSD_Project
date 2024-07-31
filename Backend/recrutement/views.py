@@ -70,25 +70,28 @@ def accepter_candidature(request, id):
     submission = JobSubmission.objects.get(id=id)
     submission.status = 'Accepté'
     submission.save()
+    answer = json.loads(submission.answer)
     title = f'Candidature'
     messages.success(request, 'La candidature a été acceptée')
-    return render(request, 'admin/job_offer.html', {'submission': submission, 'title': title})
+    return render(request, 'admin/job_offer.html', {'submission': submission, 'title': title, 'answer': answer})
 
 def refuser_candidature(request, id):
     submission = JobSubmission.objects.get(id=id)
     submission.status = 'Refusé'
     submission.save()
+    answer = json.loads(submission.answer)
     title = f'Candidature'
     messages.success(request, 'La candidature a été réfusée')
-    return render(request, 'admin/job_offer.html', {'submission': submission, 'title': title})
+    return render(request, 'admin/job_offer.html', {'submission': submission, 'title': title, 'answer': answer})
 
 def mettre_en_attente_candidature(request, id):
     submission = JobSubmission.objects.get(id=id)
     submission.status = 'En attente'
     submission.save()
+    answer = json.loads(submission.answer)
     title = f'Candidature'
     messages.success(request, 'La candidature a été mis en attente')
-    return render(request, 'admin/job_offer.html', {'submission': submission, 'title': title})
+    return render(request, 'admin/job_offer.html', {'submission': submission, 'title': title, 'answer': answer})
 
 def job_offer_create(request):
     title = 'Create'
