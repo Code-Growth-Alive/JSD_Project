@@ -109,7 +109,12 @@
                 <div class="card single_post2">
                     <div class="body">                    
                         <div class="content" style="padding: 0 !important;">
-                            <h4 class="title">{{ offer.poste }}</h4>
+                            <h4 class="title">
+                                {{ offer.poste }}
+                            </h4>
+                            {% if offer.archive %}
+                            <small class="text-black btn-secondary p-2">ARCHIVEE</small>
+                            {% endif %}
                             <p class="date">
                                 <small>{{ offer.dateEmission|date:"d/m/Y" }}</small>
                             </p>
@@ -175,7 +180,9 @@
                     </div>
                     <div class="body widget">
                         <div class="list-group">
-                            <a href="{% url 'job_offer_update' offer.id %}" class="mb-2 btn btn-secondary">Archiver l'offre</a>
+                            {% if offer.archive == False %}
+                            <a href="{% url 'job_offer_archive' offer.id %}" class="mb-2 btn btn-secondary">Archiver l'offre</a>
+                            {% endif %}
                             <a href="{% url 'job_offer_update' offer.id %}" class="mb-2 btn btn-warning">Modifier l'offre</a>
                             <a href="{% url 'job_offer_delete' offer.id %}" class="mb-2 btn btn-danger">Effacer l'offre</a>
                         </div>
