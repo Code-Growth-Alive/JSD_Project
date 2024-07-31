@@ -46,7 +46,7 @@ def archive_job_offer(request, id):
     offer = JobOffer.objects.get(id=id)
     offer.archived()
     offer.save()
-    return redirect('job_offer', id=id)
+    return redirect('admin_job_offer', id=id)
 
 def job_submission_offer(request, id):
     offer = get_object_or_404(JobOffer, id=id)
@@ -189,7 +189,7 @@ def job_offer_delete(request, id):
 def client_job_offers(request):
 
     offers_list = JobOffer.objects.filter(deadline__gte=today).order_by('deadline')  
-    paginator = Paginator(offers_list, 10)
+    paginator = Paginator(offers_list, 9)
     
     page = request.GET.get('page')
     try:
