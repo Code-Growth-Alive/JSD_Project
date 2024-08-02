@@ -365,6 +365,7 @@ def admin_volontaire(request, id):
 
 def volontaire_create(request):
     title = 'Create'
+    cat = 'Volontaire'
     if request.method == 'POST':
         job_offer_form = JobOfferForm(request.POST, request.FILES)
         
@@ -381,15 +382,19 @@ def volontaire_create(request):
     context = {
         'job_offer_form': job_offer_form,
         'title': title,
+        'cat': cat
     }
     return render(request, 'admin/job_offer_create.html', context)
 
 def volontaire_update(request, id):
     title = 'Edit'
+    cat = 'Offre'
     job_offer = get_object_or_404(JobOffer, id=id)
+    questions = json.loads(job_offer.questions)
     if request.method == 'POST':
         form = JobOfferForm(request.POST, request.FILES, instance=job_offer)
         if form.is_valid():
+            # Enregistrer les données de l'offre d'emploi
             updated_job_offer = form.save(commit=False)
             questions_json = request.POST.get('questions')
             updated_job_offer.questions = questions_json.replace('\\', '')
@@ -402,7 +407,10 @@ def volontaire_update(request, id):
         'form': form,
         'title': title,
         'job_offer': job_offer,
+        'questions': questions,
+        'cat': cat
     }
+    
     return render(request, 'admin/job_offer_create.html', context)
 
 def volontaires_submissions(request, id):
