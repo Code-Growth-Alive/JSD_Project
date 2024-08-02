@@ -328,3 +328,26 @@ def volontaire(request, id):
     }
     return render(request, 'recrutement/volontaire.html', context)
 
+def admin_volontaires(request):
+    offers_list = JobOffer.objects.filter(categorie='Volontaire').order_by('-dateEmission')
+    paginator = Paginator(offers_list, 10)
+    
+    page = request.GET.get('page')
+    try:
+        offers = paginator.page(page)
+    except PageNotAnInteger:
+        offers = paginator.page(1)
+    except EmptyPage:
+        offers = paginator.page(paginator.num_pages)
+        
+    title = 'Admin - Offres de Volontariat'
+    context = {
+        'offers': offers,
+        'title': title,
+    }
+    return render(request, 'admin/volontaires.html', context)
+
+def admin_volontaire(request, id):
+    offer = get_object_or_404(JobOffer, id=id)
+    title = 'Admin - Offre de Volontariat'
+    return render(request, 'admin/volontaire.html', {'offer': offer, 'title': title})
