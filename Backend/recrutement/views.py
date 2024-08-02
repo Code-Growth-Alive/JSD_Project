@@ -206,7 +206,37 @@ def client_job_submission(request, id):
         
         sub.save()
         
-        print(sub)
+        subject = "Confirmation de réception de votre candidature"
+        message = f"""
+        <html>
+        <body>
+            <p>Bonjour {prenom},</p>
+            <p style="color: #87CEEB;">Merci d'avoir soumis votre candidature pour le poste de {job_offer.title}. Nous avons bien reçu vos informations et nous les examinerons avec attention.</p>
+            <p style="color: #87CEEB;">Si votre profil correspond à nos attentes, nous vous contacterons dans les plus brefs délais.</p>
+            <p>Vous pouvez suivre l'évolution de votre candidature en vous connectant à votre compte sur notre site web.</p>
+            <br>
+            <p>Cordialement,</p>
+            <p>L'équipe de JSD Grands Lacs</p>
+        </body>
+        </html>
+        """
+        footer = """
+        <html>
+        <body>
+            <footer style="background-color: #f1f1f1; padding: 10px;">
+                <p>Contactez-nous:</p>
+                <p>Adresse: 123 Rue Exemple, Ville, Pays</p>
+                <p>Téléphone: +123 456 7890</p>
+                <p>Email: contact@jsdgrandslacs.org</p>
+                <p>Inscrivez-vous à notre <a href="https://www.jsdgrandslacs.org/newsletter">newsletter</a></p>
+            </footer>
+        </body>
+        </html>
+        """
+        
+        send_email(email, subject, message, footer)
+        
+        
         
         messages.success(request, 'Votre candidature a été soumise avec succès.')
         return redirect(reverse('offre', args=[job_offer.id]))
@@ -260,6 +290,7 @@ def job_offer_archive(request, id):
     offer.save()
     return redirect('admin_job_offer', id=id)
 
-def send_email(email, subject, message):
-    mail = EmailMessage(subject, message, from_email='newsletter@jsdgrandslacs.org', to=[email])
+def send_email(email, subject, message, footer):
+    mail = EmailMessage(subject, message + footer, from_email='newsletter@jsdgrandslacs.org', to=[email])
+    mail.content_subtype = "html"  # Indique que le message est en HTML
     mail.send()
