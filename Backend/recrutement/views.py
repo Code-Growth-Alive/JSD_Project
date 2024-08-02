@@ -372,3 +372,23 @@ def volontaire_create(request):
     }
     return render(request, 'admin/job_offer_create.html', context)
 
+def volontaire_update(request, id):
+    title = 'Modifier une Offre'
+    job_offer = get_object_or_404(JobOffer, id=id)
+    if request.method == 'POST':
+        form = JobOfferForm(request.POST, request.FILES, instance=job_offer)
+        if form.is_valid():
+            updated_job_offer = form.save(commit=False)
+            questions_json = request.POST.get('questions')
+            updated_job_offer.questions = questions_json.replace('\\', '')
+            updated_job_offer.save()
+            return redirect('admin_volontaire', id=updated_job_offer.id)
+    else:
+        form = JobOfferForm(instance=job_offer)
+        
+    context = {
+        'form': form,
+        'title': title,
+        'job_offer': job_offer,
+    }
+    return render(request, 'admin/job_offer_create.html', context)
