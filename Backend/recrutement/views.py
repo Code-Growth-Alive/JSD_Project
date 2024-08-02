@@ -17,7 +17,7 @@ from django.utils.timezone import make_aware
 today = make_aware(datetime.today()) if settings.USE_TZ else datetime.today()
 
 def job_offers(request):
-    offers_list = JobOffer.objects.order_by('-dateEmission')  # Order by date descending
+    offers_list = JobOffer.objects.filter(categorie='Emploi').order_by('-dateEmission')  # Order by date descending
     paginator = Paginator(offers_list, 10)
     
     page = request.GET.get('page')
@@ -258,7 +258,7 @@ def job_offer_delete(request, id):
 
 def client_job_offers(request):
 
-    offers_list = JobOffer.objects.filter(archive=False).filter(deadline__gte=today).order_by('deadline')  
+    offers_list = JobOffer.objects.filter(archive=False).filter(deadline__gte=today).filter(categorie='Emploi').order_by('deadline')
     paginator = Paginator(offers_list, 9)
     
     page = request.GET.get('page')
@@ -297,3 +297,22 @@ def send_email(email, subject, message):
     mail = EmailMessage(subject, message, from_email='newsletter@jsdgrandslacs.org', to=[email])
     mail.content_subtype = "html"  # Indique que le message est en HTML
     mail.send()
+    
+def volontaires(request):
+    offers_list = JobOffer.objects.filter(categorie='Volontaire', archive=False).filter(deadline__gte=today).order_by('deadline')
+    paginator = Paginator(offers_list, 9)
+    
+    page = request.GET.get('page')
+    try:
+        offers = paginator.page(page)
+    except PageNotAnInteger:
+        offers = paginator.page(1)
+    except EmptyPage:
+        offers = paginator.page(paginator.num_pages)
+        
+    title = 'Offres de Volontariat'
+    context = {
+        'offers': offers,
+        'title': title,
+    }
+    return render(request, 'recrutement/volontaires.html', context)
