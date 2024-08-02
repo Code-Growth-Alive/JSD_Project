@@ -430,7 +430,7 @@ def volontaires_submissions(request, id):
     }
     return render(request, 'volontariat/volontaires_submissions.html', context)
 
-def volontaires_submission_detail(request, id):
+def volontaires_submission(request, id):
     submission = get_object_or_404(JobSubmission, id=id)
     answer = json.loads(submission.answer)  # Si les réponses sont stockées en JSON
     
