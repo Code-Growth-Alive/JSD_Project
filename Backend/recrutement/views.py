@@ -133,6 +133,7 @@ def mettre_en_attente_candidature(request, id):
 
 def job_offer_create(request):
     title = 'Create'
+    cat = 'Offre'
     if request.method == 'POST':
         job_offer_form = JobOfferForm(request.POST, request.FILES)
         
@@ -149,11 +150,13 @@ def job_offer_create(request):
     context = {
         'job_offer_form': job_offer_form,
         'title': title,
+        'cat': cat,
     }
     return render(request, 'admin/job_offer_create.html', context)
 
 def job_offer_update(request, id):
     title = 'Edit'
+    cat = 'Offre'
     job_offer = get_object_or_404(JobOffer, id=id)
     questions = json.loads(job_offer.questions)
     if request.method == 'POST':
@@ -170,7 +173,16 @@ def job_offer_update(request, id):
             return redirect('job_offer', id=updated_job_offer.id)
     else:
         form = JobOfferForm(instance=job_offer)
-    return render(request, 'admin/job_offer_create.html', {'form': form, 'title': title, 'job_offer': job_offer, 'questions': questions})
+        
+    context = {
+        'form': form,
+        'title': title,
+        'job_offer': job_offer,
+        'questions': questions,
+        'cat': cat
+    }
+    
+    return render(request, 'admin/job_offer_create.html', context)
 
 def client_job_submission(request, id):
     title = 'Soumettre'
@@ -352,7 +364,7 @@ def admin_volontaire(request, id):
     return render(request, 'admin/volontaire.html', {'offer': offer, 'title': title})
 
 def volontaire_create(request):
-    title = 'Créer une Offre'
+    title = 'Create'
     if request.method == 'POST':
         job_offer_form = JobOfferForm(request.POST, request.FILES)
         
@@ -373,7 +385,7 @@ def volontaire_create(request):
     return render(request, 'admin/job_offer_create.html', context)
 
 def volontaire_update(request, id):
-    title = 'Modifier une Offre'
+    title = 'Edit'
     job_offer = get_object_or_404(JobOffer, id=id)
     if request.method == 'POST':
         form = JobOfferForm(request.POST, request.FILES, instance=job_offer)
