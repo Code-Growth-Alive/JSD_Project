@@ -19,6 +19,7 @@ today = make_aware(datetime.today()) if settings.USE_TZ else datetime.today()
 def job_offers(request):
     offers_list = JobOffer.objects.filter(categorie='Emploi').order_by('-dateEmission')  # Order by date descending
     paginator = Paginator(offers_list, 10)
+    cat = 'Offre'
     
     page = request.GET.get('page')
     try:
@@ -32,6 +33,7 @@ def job_offers(request):
     context = {
         'offers': offers,
         'title': title,
+        'cat': cat
     }
     return render(request, 'admin/job_offer.html', context)
 
@@ -40,8 +42,9 @@ def job_offer(request, id):
     quest = offer.questions
     questions = json.loads(quest)
     title = 'Offre'
+    cat = 'Offre'
     candidatures = JobSubmission.objects.filter(jobOffer=offer)
-    return render(request, 'admin/job_offer.html', {'offer': offer, 'title': title, 'candidatures': candidatures, 'questions': questions}) 
+    return render(request, 'admin/job_offer.html', {'offer': offer, 'title': title, 'cat': cat, 'candidatures': candidatures, 'questions': questions}) 
 
 def archive_job_offer(request, id):
     offer = JobOffer.objects.get(id=id)
@@ -342,6 +345,7 @@ def volontaire(request, id):
 def admin_volontaires(request):
     offers_list = JobOffer.objects.filter(categorie='Volontaire').order_by('-dateEmission')
     paginator = Paginator(offers_list, 10)
+    cat = 'Volontaire'
     
     page = request.GET.get('page')
     try:
@@ -351,17 +355,19 @@ def admin_volontaires(request):
     except EmptyPage:
         offers = paginator.page(paginator.num_pages)
         
-    title = 'Admin - Offres de Volontariat'
+    title = 'Offres'
     context = {
         'offers': offers,
         'title': title,
+        'cat': cat
     }
-    return render(request, 'admin/volontaires.html', context)
+    return render(request, 'admin/job_offer.html', context)
 
 def admin_volontaire(request, id):
     offer = get_object_or_404(JobOffer, id=id)
-    title = 'Admin - Offre de Volontariat'
-    return render(request, 'admin/volontaire.html', {'offer': offer, 'title': title})
+    cat = 'Volontaire'
+    title = 'Offre'
+    return render(request, 'admin/volontaire.html', {'offer': offer, 'title': title, 'cat': cat})
 
 def volontaire_create(request):
     title = 'Create'

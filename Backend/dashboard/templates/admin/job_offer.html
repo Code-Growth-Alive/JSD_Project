@@ -3,24 +3,47 @@
 {% load static %}
 {% load custom_filters %}
 
-{% block title %}Admin-Offres{% endblock %}
+{% block title %}Admin-Recrutements{% endblock %}
 
 {% block main %}
 {% if title == 'Offres' %}
 <div id="main-content">
     <div class="block-header">
+        {% if cat == 'Offre' %}
         <div class="row clearfix">
             <div class="col-md-6 col-sm-12">
-                <h2>Offres</h2>
-            </div>            
+                <h2>Nouvelle offre</h2>
+            </div>
             <div class="col-md-6 col-sm-12 text-right">
                 <ul class="breadcrumb">
-                    <li class="breadcrumb-item"><a href="{% url 'admin' %}"><i class="icon-home"></i></a></li>
-                    <li class="breadcrumb-item"><a href="{% url 'admin_job_offers' %}">Offres</a></li>
+                    <li class="breadcrumb-item">
+                        <a href="{% url 'admin' %}"><i class="icon-home"></i></a>
+                    </li>
+                    <li class="breadcrumb-item">
+                        <a href="{% url 'admin_job_offers' %}">Offres</a>
+                    </li>
                 </ul>
-                <a href="{% url 'create_offer' %}" class="btn btn-sm btn-primary" title="">Nouvel offre</a>
+                <a href="{% url 'create_offer' %}" class="btn btn-sm btn-primary">Modifier Offre</a>
             </div>
         </div>
+        {% else %}
+        <div class="row clearfix">
+            <div class="col-md-6 col-sm-12">
+                <h2>Nouvelle offre des volontaires</h2>
+              </div>
+              <div class="col-md-6 col-sm-12 text-right">
+                <ul class="breadcrumb">
+                  <li class="breadcrumb-item">
+                    <a href="{% url 'admin' %}"><i class="icon-home"></i></a>
+                  </li>
+                  <li class="breadcrumb-item">
+                    <a href="{% url 'admin_job_offers' %}">Campagnes</a>
+                  </li>
+                </ul>
+                <a href="{% url 'create_volontaire' %}" class="btn btn-sm btn-primary">Creer une campagne</a>
+            </div>
+        </div>
+        {% endif %}
     </div>
     <div class="container-fluid">
         <div class="row clearfix">
@@ -87,6 +110,7 @@
 {% elif title == 'Offre' or title == 'Candidatures' or title == 'Candidature' %}
 <div id="main-content">
     <div class="block-header">
+        {% if cat == 'Offre' %}
         <div class="row clearfix">
             <div class="col-md-6 col-sm-12">
                 <h2>{{ offer.nom }}</h2>
@@ -100,6 +124,21 @@
                 <a href="{% url 'create_offer' %}" class="btn btn-sm btn-primary" title="">Nouvel offre</a>
             </div>
         </div>
+        {% else %}
+        <div class="row clearfix">
+            <div class="col-md-6 col-sm-12">
+                <h2>{{ offer.nom }}</h2>
+            </div>            
+            <div class="col-md-6 col-sm-12 text-right">
+                <ul class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{% url 'admin' %}"><i class="icon-home"></i></a></li>
+                    <li class="breadcrumb-item"><a href="{% url 'admin_volontaires' %}">Campagnes</a></li>
+                    <li class="breadcrumb-item active">{{ offer.poste|truncatechars:10 }} </li>
+                </ul>
+                <a href="{% url 'create_offer' %}" class="btn btn-sm btn-primary" title="">Nouvel offre</a>
+            </div>
+        </div>
+        {% endif %}
     </div>
     <div class="container-fluid">
         {% if title == 'Offre' %}

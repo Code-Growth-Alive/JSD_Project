@@ -18,7 +18,7 @@ class JobOffer(models.Model):
             ('Volontaire', 'Volontaire'),
             ('Emploi', 'Emploi')
         ],
-        default='Volontaire')
+        default='Emploi')
     
     def __str__(self):
         return f'{self.poste} - {self.code}'
