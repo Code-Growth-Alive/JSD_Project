@@ -258,3 +258,4 @@ def job_offer_archive(request, id):
     offer.archived()
     offer.save()
     return redirect('admin_job_offer', id=id)
+
