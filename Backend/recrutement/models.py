@@ -14,6 +14,11 @@ class JobOffer(models.Model):
     questions = models.TextField()
     deadline = models.DateField(null=True, blank=True)
     archive = models.BooleanField(default=False)
+    categorie = models.CharField(max_length=100, choices=[
+            ('Volontaire', 'Volontaire'),
+            ('Emploi', 'Emploi')
+        ],
+        default='Volontaire')
     
     def __str__(self):
         return f'{self.poste} - {self.code}'

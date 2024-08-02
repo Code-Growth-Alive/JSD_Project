@@ -110,6 +110,7 @@ def accepter_candidature(request, id):
     answer = json.loads(submission.answer)
     title = f'Candidature'
     messages.success(request, 'La candidature a été acceptée')
+    
     return render(request, 'admin/job_offer.html', {'submission': submission, 'title': title, 'answer': answer})
 
 def refuser_candidature(request, id):
