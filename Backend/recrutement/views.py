@@ -316,3 +316,15 @@ def volontaires(request):
         'title': title,
     }
     return render(request, 'recrutement/volontaires.html', context)
+
+def volontaire(request, id):
+    offer = get_object_or_404(JobOffer, id=id)
+    title = 'Offre de Volontariat'
+    recent_offers = JobOffer.objects.filter(categorie='Volontaire', deadline__gte=today).exclude(id=id).order_by('deadline')[:3]
+    context = {
+        'offre': offer,
+        'title': title,
+        'recent_offers': recent_offers,
+    }
+    return render(request, 'recrutement/volontaire.html', context)
+
