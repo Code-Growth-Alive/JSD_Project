@@ -8,6 +8,7 @@ from .forms import JobOfferForm
 from django.http import HttpResponseRedirect
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 from django.contrib import messages
+from django.core.mail import EmailMessage
 import json
 
 from datetime import datetime
@@ -259,3 +260,6 @@ def job_offer_archive(request, id):
     offer.save()
     return redirect('admin_job_offer', id=id)
 
+def send_email(email, subject, message):
+    mail = EmailMessage(subject, message, from_email='newsletter@jsdgrandslacs.org', to=[email])
+    mail.send()
