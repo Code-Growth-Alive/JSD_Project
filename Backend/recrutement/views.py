@@ -139,7 +139,6 @@ def job_offer_create(request):
         if job_offer_form.is_valid():
             # Récupérer les questions depuis le POST
             questions = request.POST.get('questions')
-            # Enregistrer les questions dans le formulaire
             job_offer = job_offer_form.save(commit=False)
             job_offer.questions = questions.replace('\\', '')
             job_offer.save()
@@ -351,3 +350,25 @@ def admin_volontaire(request, id):
     offer = get_object_or_404(JobOffer, id=id)
     title = 'Admin - Offre de Volontariat'
     return render(request, 'admin/volontaire.html', {'offer': offer, 'title': title})
+
+def volontaire_create(request):
+    title = 'Créer une Offre'
+    if request.method == 'POST':
+        job_offer_form = JobOfferForm(request.POST, request.FILES)
+        
+        if job_offer_form.is_valid():
+            job_offer = job_offer_form.save(commit=False)
+            job_offer.categorie = 'Volontaire'
+            questions = request.POST.get('questions')
+            job_offer.questions = questions.replace('\\', '')
+            job_offer.save()
+            return redirect('admin_volontaires')
+    else:
+        job_offer_form = JobOfferForm()
+        
+    context = {
+        'job_offer_form': job_offer_form,
+        'title': title,
+    }
+    return render(request, 'admin/job_offer_create.html', context)
+
