@@ -210,10 +210,10 @@ def client_job_submission(request, id):
         message = f"""
         <html>
         <body>
-            <p>Bonjour {prenom},</p>
+            <p>Félicitation {prenom},</p>
             <p style="color: #87CEEB;">Merci d'avoir soumis votre candidature pour le poste de {job_offer.title}. Nous avons bien reçu vos informations et nous les examinerons avec attention.</p>
             <p style="color: #87CEEB;">Si votre profil correspond à nos attentes, nous vous contacterons dans les plus brefs délais.</p>
-            <p>Vous pouvez suivre l'évolution de votre candidature en vous connectant à votre compte sur notre site web.</p>
+            <p>Vous pouvez suivre l'évolution de votre candidature en vous connectant à notre newsletter et ainsi recevoir toutes les informations.</p>
             <br>
             <p>Cordialement,</p>
             <p>L'équipe de JSD Grands Lacs</p>
@@ -225,9 +225,9 @@ def client_job_submission(request, id):
         <body>
             <footer style="background-color: #f1f1f1; padding: 10px;">
                 <p>Contactez-nous:</p>
-                <p>Adresse: 123 Rue Exemple, Ville, Pays</p>
-                <p>Téléphone: +123 456 7890</p>
-                <p>Email: contact@jsdgrandslacs.org</p>
+                <p>Adresse: Bukavu, Sud-Kivu, RDC</p>
+                <p>Téléphone: +243 991 539 692 ou +243 812 263 542</p>
+                <p>Email: info@jsdgrandslacs.org</p>
                 <p>Inscrivez-vous à notre <a href="https://www.jsdgrandslacs.org/newsletter">newsletter</a></p>
             </footer>
         </body>
@@ -235,8 +235,6 @@ def client_job_submission(request, id):
         """
         
         send_email(email, subject, message, footer)
-        
-        
         
         messages.success(request, 'Votre candidature a été soumise avec succès.')
         return redirect(reverse('offre', args=[job_offer.id]))
