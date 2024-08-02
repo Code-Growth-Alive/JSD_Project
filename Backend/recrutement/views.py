@@ -209,85 +209,33 @@ def client_job_submission(request, id):
         subject = "Confirmation de réception de votre candidature"
         message = f"""
         <html>
-            <head>
-                <style>
-                    body {
-                        font-family: Arial, sans-serif;
-                        background-color: #f4f4f9;
-                        margin: 0;
-                        padding: 0;
-                        color: #333333;
-                    }
-                    .container {
-                        width: 100%;
-                        padding: 20px;
-                        display: flex;
-                        justify-content: center;
-                    }
-                    .card {
-                        background-color: #ffffff;
-                        border-radius: 10px;
-                        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-                        max-width: 600px;
-                        width: 100%;
-                        padding: 20px;
-                        margin: 20px;
-                        border: 1px solid #d3d3d3;
-                    }
-                    .card-header {
-                        font-size: 1.5em;
-                        color: #333333;
-                        text-align: center;
-                    }
-                    .card-body {
-                        font-size: 1em;
-                        padding: 20px 0;
-                    }
-                    .card-body p {
-                        margin: 10px 0;
-                    }
-                    .highlight {
-                        color: #87CEEB;
-                    }
-                    .footer {
-                        background-color: #ffffff;
-                        padding: 10px;
-                        border-top: 1px solid #dddddd;
-                        text-align: center;
-                        font-size: 0.9em;
-                        color: #666666;
-                        border-radius: 0 0 10px 10px;
-                    }
-                    .footer a {
-                        color: #87CEEB;
-                        text-decoration: none;
-                    }
-                </style>
-            </head>
-            <body>
-                <div class="container">
-                    <div class="card">
-                        <div class="card-header">
-                            🎉 Félicitation {prenom} 🎉
-                        </div>
-                        <div class="card-body">
-                            <p>Merci d'avoir soumis votre candidature pour le poste de <span class="highlight">{job_offer.poste}</span>. Nous avons bien reçu vos informations et nous les examinerons avec attention.</p>
-                            <p>Si votre profil correspond à nos attentes, nous vous contacterons dans les plus brefs délais.</p>
-                            <p>Vous pouvez suivre l'évolution de votre candidature en vous connectant à notre <span class="highlight">newsletter</span> et ainsi recevoir toutes les informations.</p>
-                            <p>Cordialement,</p>
-                            <p>L'équipe de JSD Grands Lacs</p>
-                        </div>
-                        <div class="footer">
-                            <p>Contactez-nous:</p>
-                            <p>Adresse: Bukavu, Sud-Kivu, RDC</p>
-                            <p>Téléphone: +243 991 539 692 ou +243 812 263 542</p>
-                            <p>Email: info@jsdgrandslacs.org</p>
-                            <p>Inscrivez-vous à notre <a href="https://www.jsdgrandslacs.org/newsletter">newsletter</a></p>
-                        </div>
+        <head>
+        </head>
+        <body style="font-family: Arial, sans-serif; background-color: #f4f4f9; margin: 0; padding: 0; color: #333333;">
+            <div style="width: 100%; padding: 20px; display: flex; justify-content: center;">
+                <div style="background-color: #ffffff; border-radius: 10px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); max-width: 600px; width: 100%; padding: 20px; margin: 20px; border: 1px solid #d3d3d3;">
+                    <div style="font-size: 1.5em; color: #333333; text-align: center;">
+                        🎉 Félicitation {prenom} 🎉
+                    </div>
+                    <div style="font-size: 1em; padding: 20px 0;">
+                        <p style="margin: 10px 0;">Merci d'avoir soumis votre candidature pour le poste de <span style="color: #87CEEB;">{job_offer.poste}</span>. Nous avons bien reçu vos informations et nous les examinerons avec attention.</p>
+                        <p style="margin: 10px 0;">Si votre profil correspond à nos attentes, nous vous contacterons dans les plus brefs délais.</p>
+                        <p style="margin: 10px 0;">Vous pouvez suivre l'évolution de votre candidature en vous connectant à notre <span style="color: #000">newsletter</span> et ainsi recevoir toutes les informations.</p>
+                        <p style="margin: 10px 0;">Cordialement,</p>
+                        <p style="margin: 10px 0;">L'équipe de JSD Grands Lacs</p>
+                    </div>
+                    <div style="background-color: #3eb6ff; padding: 10px; border-top: 1px solid #dddddd; text-align: center; font-size: 0.9em; color: #000; border-radius: 0 0 10px 10px;">
+                        <p style="margin: 5px 0;">Contactez-nous:</p>
+                        <p style="margin: 5px 0;">Adresse: Bukavu, Sud-Kivu, RDC</p>
+                        <p style="margin: 5px 0;">Téléphone: +243 991 539 692 ou +243 812 263 542</p>
+                        <p style="margin: 5px 0;">Email: info@jsdgrandslacs.org</p>
+                        <p style="margin: 5px 0;">Inscrivez-vous à notre <a href="https://www.jsdgrandslacs.org/newsletter" style="text-decoration: none; color: #000; background-color: #3eb6ff; padding: 4px">NEWSLETTER</a></p>
                     </div>
                 </div>
-            </body>
-            </html>
+            </div>
+        </body>
+        </html>
+
         """
         
         send_email(email, subject, message)
@@ -348,4 +296,3 @@ def send_email(email, subject, message):
     mail = EmailMessage(subject, message, from_email='newsletter@jsdgrandslacs.org', to=[email])
     mail.content_subtype = "html"  # Indique que le message est en HTML
     mail.send()
-    return print("SEND")
