@@ -435,32 +435,3 @@ def volontaires_submissions(request, id):
         'offer': offer,
     }
     return render(request, 'volontariat/volontaires_submissions.html', context)
-
-def volontaires_submission(request, id):
-    submission = get_object_or_404(JobSubmission, id=id)
-    answer = json.loads(submission.answer)  # Si les réponses sont stockées en JSON
-    
-    title = 'Détails de la Soumission'
-    context = {
-        'submission': submission,
-        'title': title,
-        'answer': answer,
-    }
-    return render(request, 'volontariat/volontaires_submission_detail.html', context)
-
-def volontaires_submissions_offer(request, id):
-    offer = get_object_or_404(JobOffer, id=id, categorie='Volontaire')
-    submissions_list = JobSubmission.objects.filter(jobOffer=offer)
-    
-    # Pagination
-    paginator = Paginator(submissions_list, 10)  # 10 soumissions par page
-    page_number = request.GET.get('page')
-    submissions = paginator.get_page(page_number)
-    
-    title = 'Soumissions pour l\'Offre de Volontariat'
-    context = {
-        'submissions': submissions,
-        'title': title,
-        'offer': offer,
-    }
-    return render(request, 'volontariat/volontaires_submissions.html', context)

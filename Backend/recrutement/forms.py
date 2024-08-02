@@ -27,7 +27,7 @@ class JobOfferForm(forms.ModelForm):
             'poste': forms.TextInput(attrs={'class': 'form-control'}),
             'description': forms.Textarea(attrs={'class': 'form-control', 'rows': '4'}),
             'criteres': forms.Textarea(attrs={'class': 'form-control', 'rows': '4'}),
-            'deadline': forms.DateInput(attrs={'class': 'form-control'}),
+            'deadline': forms.DateInput(attrs={'class': 'form-control', 'type':"date"}),
             'document': forms.FileInput(attrs={'type':"file", 'class':"dropify", 'data-allowed-file-extensions':"pdf", 'name':"document"}),
         }
         
