@@ -392,4 +392,5 @@ def delete_bailleur(request, bailleur_id):
     bailleur.delete()
     return redirect('home')
 
-
+def newsletters(request):
+    return render(request, 'admin/newsletter.html')

@@ -14,11 +14,6 @@ class JobOffer(models.Model):
     questions = models.TextField()
     deadline = models.DateField(null=True, blank=True)
     archive = models.BooleanField(default=False)
-    categorie = models.CharField(max_length=100, choices=[
-            ('Volontaire', 'Volontaire'),
-            ('Emploi', 'Emploi')
-        ],
-        default='Emploi')
     
     def __str__(self):
         return f'{self.poste} - {self.code}'
@@ -55,8 +50,5 @@ class JobSubmission(models.Model):
     
     def name(self):
         return f'{self.nom} {self.prenom}'
-    
-    class Meta:
-        ordering = ('-date',)
 
     
