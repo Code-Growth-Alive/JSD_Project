@@ -39,4 +39,5 @@ urlpatterns = [
     path('volontaires/', admin_volontaires, name='admin_volontaires'),
     path('volontaire/create/', volontaire_create, name='create_volontaire'),
     path('volontaire/<int:id>/update/', volontaire_update, name='edit_volontaire'),
+    path('newsletter/', newsletters, name='newsletters'),
 ]
