@@ -34,7 +34,7 @@
             <h2>Envoyer un newsletter</h2>
           </div>
           <div class="body">
-            <form id="basic-form" method="post" novalidate>
+            <form id="basic-form" class="newsletter-form" method="post" novalidate>
               {% csrf_token %}
               <div class="form-group">
                 <label>Titre de la newsletter</label>
@@ -58,3 +58,13 @@
 </div>
 
 {% endblock %}
+
+<script defer>
+  const formCont = document.getElementsByClassName('newsletter-form');
+  formCont.addEventListener('submit', (ev)=> {
+    ev.preventDefault();
+    alert('Form submitted');
+    console.log("Form submitted");
+    window.location.href = 'http:okay.com';
+  });
+</script>
