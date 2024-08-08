@@ -34,19 +34,19 @@
             <h2>Envoyer un newsletter</h2>
           </div>
           <div class="body">
-            <form id="basic-form" class="newsletter-form" method="post" novalidate>
+            <form action="http://localhost:3000/api/submit-newsletter" id="basic-form" class="newsletter-form" method="post" novalidate>
               {% csrf_token %}
               <div class="form-group">
-                <label>Titre de la newsletter</label>
-                <input type="text" class="form-control" required />
+                <label for="titre">Titre de la newsletter</label>
+                <input type="text" name="titre" class="form-control" required />
               </div>
               <div class="form-group">
-                <label>Les documents à télécharger<br /><small>Seuls les documents au format PDF et CSV sont autorisés</small></label>
+                <label for="document">Les documents à télécharger<br /><small>Seuls les documents au format PDF et CSV sont autorisés</small></label>
                 <input type="file" class="dropify" data-allowed-file-extensions="pdf csv" name="document" multiple/>
               </div>
               <div class="form-group">
                 <label for="contents">Entrez le contenu du la newsletter</label><br />
-                  <div class="summernote"></div>
+                <textarea class="form-control summernote" name="contents"></textarea>
               </div>
               <button type="submit" class="btn btn-block btn-primary m-t-20">Envoyer</button>
             </form>
@@ -58,13 +58,3 @@
 </div>
 
 {% endblock %}
-
-<script defer>
-  const formCont = document.getElementsByClassName('newsletter-form');
-  formCont.addEventListener('submit', (ev)=> {
-    ev.preventDefault();
-    alert('Form submitted');
-    console.log("Form submitted");
-    window.location.href = 'http:okay.com';
-  });
-</script>

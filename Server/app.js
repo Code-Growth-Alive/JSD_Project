@@ -6,6 +6,7 @@ const cors = require("cors");
 require("dotenv").config();
 
 const app = express();
+app.use(bodyParser.urlencoded({ extended: false }));
 app.use(bodyParser.json());
 app.use(cors());
 
@@ -24,7 +25,7 @@ const transporter = nodemailer.createTransport({
   },
 });
 
-const emailTemplate = (email) => 
+const emailTemplate = (email) =>
   `
   <div style="font-family: Arial, sans-serif; text-align: center; background-color: #f9f9f9; padding: 20px;">
     <div style="max-width: 600px; margin: auto; background-color: #ffffff; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);">
@@ -38,6 +39,21 @@ const emailTemplate = (email) =>
     </div>
   </div>
 `;
+const emailTemplateNews = (email, titre, document, contents) =>
+  `
+  <div style="font-family: Arial, sans-serif; text-align: center; background-color: #f9f9f9; padding: 20px;">
+    <div style="max-width: 600px; margin: auto; background-color: #ffffff; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);">
+      <h2 style="color: #333333;">${titre}</h2>
+      <p style="color: #555555;">${contents}</p>
+      <p style="color: #555555;">Vous pouvez également consulter le document associé : <a href="${document}">Voir le document</a></p>
+      <hr style="border: 0; border-top: 1px solid #eeeeee; margin: 20px 0;">
+      <p style="color: #555555;">Meilleures salutations,</p>
+      <p style="color: #555555;">L'équipe de <a href="https://www.jsdgrandslacs.org/" style="color: #e74c3c; text-decoration: none;">JSD Grands Lacs</a></p>
+      <p style="color: #999999;">Si vous ne souhaitez plus recevoir nos emails, vous pouvez vous <a href="http://localhost:3000/api/unsubscribe?email=${email}" style="color: #e74c3c; text-decoration: none;">désabonner ici</a>.</p>
+    </div>
+  </div>
+`;
+
 
 app.post("/api/subscribe", (req, res) => {
   const { email } = req.body;
@@ -77,13 +93,13 @@ app.post("/api/subscribe", (req, res) => {
         }
         res
           .status(201)
-          .send("Abonné avec succès! Un email de confirmation vous a été envoyé.");
+          .send(
+            "Abonné avec succès! Un email de confirmation vous a été envoyé."
+          );
       });
     });
   });
 });
-
-
 
 app.post("/api/send-newsletter", (req, res) => {
   const { subject, text } = req.body;
@@ -113,6 +129,38 @@ app.post("/api/send-newsletter", (req, res) => {
         return res.status(400).send("Erreur lors de l'envoi de la newsletter");
       }
       res.status(200).send("Newsletter envoyée avec succès!");
+    });
+  });
+});
+
+app.post("/api/submit-newsletter", (req, res) => {
+  const { titre, document, contents } = req.body;
+
+  if (!titre || !contents) {
+    return res.status(400).json("Le titre et le contenu sont requis");
+  }
+
+  const query = "SELECT email FROM abonnes";
+
+  db.query(query, (error, results) => {
+    if (error) {
+      return res.status(500).json("Erreur lors de la récupération des abonnés");
+    }
+
+    const emails = results.map((row) => row.email);
+
+    const mailOptions = {
+      from: process.env.EMAIL,
+      bcc: emails.join(","),
+      subject: titre,
+      html: emailTemplateNews("", titre, document, contents),
+    };
+
+    transporter.sendMail(mailOptions, (error, info) => {
+      if (error) {
+        return res.status(500).json("Erreur lors de l'envoi de la newsletter");
+      }
+      res.status(200).json("Newsletter envoyée avec succès!");
     });
   });
 });
