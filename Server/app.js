@@ -168,6 +168,56 @@ app.post("/api/submit-newsletter", (req, res) => {
   });
 });
 
+app.get("/api/unsubscribe", (req, res) => {
+  const email = req.query;
+
+  if (!email) {
+    return res.status(400).send("L'email est requis pour se désabonner.");
+  }
+
+  res.send(`
+    <div style="font-family: Arial, sans-serif; text-align: center; padding: 20px;">
+      <div style="max-width: 600px; margin: auto; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); background-color: #ffffff;">
+        <h2 style="color: #333333;">Êtes-vous sûr de vouloir vous désabonner de notre newsletter?</h2>
+        <p style="color: #555555;">Si vous ne souhaitez plus recevoir nos emails, vous pouvez vous désabonner en cliquant sur le bouton ci-dessous.</p>
+        <form method="POST" action="/api/unsubscribe/confirm?email=${email}" style="display: inline;">
+          <button type="submit" style="background-color: #e74c3c; color: #fff; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer;">Confirmer</button>
+        </form>
+        <a href="https://jsdgrandslacs.org/" style="background-color: #f9f9f9; color: #333333; padding: 10px 20px; border: none; border-radius: 5px; text-decoration: none; display: inline-block; margin-left: 10px;">Annuler</a>
+      </div>
+    </div>
+  `);
+});
+
+app.post("/api/unsubscribe/confirm", (req, res) => {
+  const email = req.query.email;
+
+  if (!email) {
+    return res.status(400).send("L'email est requis pour se désabonner.");
+  }
+
+  const deleteQuery = "DELETE FROM abonnes WHERE email = ?";
+
+  db.query(deleteQuery, [email], (error, results) => {
+    if (error) {
+      return res.status(500).send("Erreur lors de la suppression de l'email");
+    }
+
+    res.send(`
+      <div style="font-family: Arial, sans-serif; text-align: center; padding: 20px;">
+        <div style="max-width: 600px; margin: auto; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); background-color: #ffffff;">
+          <h2 style="color: #333333;">Vous avez été désabonné</h2>
+          <p style="color: #555555;">Vous avez été désabonné avec succès de notre newsletter.</p>
+          <p style="color: #555555;">Merci de nous avoir suivi. Nous espérons vous revoir bientôt.</p>
+          <p style="color: #555555;">Meilleures salutations,</p>
+          <p style="color: #555555;">L'équipe de <a href="https://www.jsdgrandslacs.org/" style="color: #e74c3c; text-decoration: none;">JSD Grands Lacs</a></p>
+          <a href="https://jsdgrandslacs.org/" style="background-color: #e74c3c; color: #fff; padding: 10px 20px; border: none; border-radius: 5px; text-decoration: none; display: inline-block;">Retour au site</a>
+        </div>
+      </div>
+    `);
+  });
+});
+
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
