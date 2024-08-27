@@ -6,8 +6,8 @@ const cors = require("cors");
 require("dotenv").config();
 
 const app = express();
-app.use(bodyParser.urlencoded({ extended: false }));
-app.use(bodyParser.json());
+app.use(bodyParser.urlencoded({ extended: true, limit: "1024mb" }));
+app.use(bodyParser.json({ limit: "1024mb" }));
 app.use(cors());
 
 const db = mysql.createPool({
@@ -53,7 +53,6 @@ const emailTemplateNews = (email, titre, document, contents) =>
     </div>
   </div>
 `;
-
 
 app.post("/api/subscribe", (req, res) => {
   const { email } = req.body;
@@ -135,6 +134,7 @@ app.post("/api/send-newsletter", (req, res) => {
 
 app.post("/api/submit-newsletter", (req, res) => {
   const { titre, document, contents } = req.body;
+  // contents = contents.summernote('code');
 
   if (!titre || !contents) {
     return res.status(400).json("Le titre et le contenu sont requis");
@@ -164,7 +164,6 @@ app.post("/api/submit-newsletter", (req, res) => {
     });
   });
 });
-
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
