@@ -50,11 +50,45 @@
               </div>
               <button type="submit" class="btn btn-block btn-primary m-t-20">Envoyer</button>
             </form>
+
+            <!-- Modal de succès -->
+            <div id="successModal" class="modal" tabindex="-1" role="dialog">
+              <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                  <div class="modal-header">
+                    <h5 class="modal-title">Succès</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                      <span aria-hidden="true">&times;</span>
+                    </button>
+                  </div>
+                  <div class="modal-body">
+                    <p id="modalMessage">Newsletter envoyée avec succès!</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
           </div>
         </div>
       </div>
   </div>
 </div>
 </div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const urlParams = new URLSearchParams(window.location.search);
+  const success = urlParams.get('success');
+
+  if (success === 'true') {
+    $('#successModal').modal('show');
+    setTimeout(function() {
+      $('#successModal').modal('hide');
+    }, 5000);
+  }
+});
+</script>
+
+
 
 {% endblock %}

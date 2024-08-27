@@ -161,6 +161,9 @@ app.post("/api/submit-newsletter", (req, res) => {
         return res.status(500).json("Erreur lors de l'envoi de la newsletter");
       }
       res.status(200).json("Newsletter envoyée avec succès!");
+      // res.redirect(
+      //   "http://127.0.0.1:8000/admin/newsletter.html?success=true"
+      // );
     });
   });
 });
