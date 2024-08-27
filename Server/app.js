@@ -41,9 +41,9 @@ const emailTemplate = (email) =>
 `;
 const emailTemplateNews = (email, titre, document, contents) =>
   `
-  <div style="font-family: Arial, sans-serif; text-align: center; background-color: #f9f9f9; padding: 20px;">
+  <div style="font-family: Arial, sans-serif; background-color: #f9f9f9; padding: 20px;">
     <div style="max-width: 600px; margin: auto; background-color: #ffffff; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);">
-      <h2 style="color: #333333;">${titre}</h2>
+      <h2 style="color: #333333; text-align: center;">${titre}</h2>
       <p style="color: #555555;">${contents}</p>
       <p style="color: #555555;">Vous pouvez également consulter le document associé : <a href="${document}">Voir le document</a></p>
       <hr style="border: 0; border-top: 1px solid #eeeeee; margin: 20px 0;">
