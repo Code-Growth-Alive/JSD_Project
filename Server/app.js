@@ -42,7 +42,7 @@ const emailTemplate = (email) =>
 const emailTemplateNews = (email, titre, document, contents) =>
   `
   <div style="font-family: Arial, sans-serif; background-color: #f9f9f9; padding: 20px;">
-    <div style="max-width: 600px; margin: auto; background-color: #ffffff; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);">
+    <div style="max-width: 800px; margin: auto; background-color: #ffffff; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);">
       <h2 style="color: #333333; text-align: center;">${titre}</h2>
       <p style="color: #555555;">${contents}</p>
       <p style="color: #555555;">Vous pouvez également consulter le document associé : <a href="${document}">Voir le document</a></p>
