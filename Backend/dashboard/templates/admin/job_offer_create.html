@@ -2,13 +2,14 @@
 
 {% load static %}
 
-{% block title %}admin_job_offers{% endblock %}
+{% block title %}Admin-Recrutements{% endblock %}
 
 {% block main %}
 
 {% if title == 'Create' %}
 <div id="main-content">
   <div class="block-header">
+    {% if cat == 'Offre' %}
     <div class="row clearfix">
       <div class="col-md-6 col-sm-12">
         <h2>Nouvelle offre</h2>
@@ -22,9 +23,25 @@
             <a href="{% url 'admin_job_offers' %}">Offres</a>
           </li>
         </ul>
-        <a href="{% url 'create_projet' %}" class="btn btn-sm btn-primary">Nouvelle offre</a>
       </div>
     </div>
+    {% else %}
+    <div class="row clearfix">
+        <div class="col-md-6 col-sm-12">
+          <h2>Nouvelle offre des volontaires</h2>
+        </div>
+        <div class="col-md-6 col-sm-12 text-right">
+          <ul class="breadcrumb">
+            <li class="breadcrumb-item">
+              <a href="{% url 'admin' %}"><i class="icon-home"></i></a>
+            </li>
+            <li class="breadcrumb-item">
+              <a href="{% url 'admin_job_offers' %}">Campagnes</a>
+            </li>
+          </ul>
+        </div>
+    </div>
+    {% endif %}
   </div>
     <form id="questions-form" class="container-fluid" method="post" enctype="multipart/form-data">
         {% csrf_token %}
@@ -193,6 +210,7 @@
 {% elif title == 'Edit' %}
 <div id="main-content">
     <div class="block-header">
+        {% if cat == 'Offre' %}
         <div class="row clearfix">
             <div class="col-md-6 col-sm-12">
                 <h2>Modifier Offre</h2>
@@ -209,6 +227,24 @@
                 <a href="{% url 'create_offer' %}" class="btn btn-sm btn-primary">Modifier Offre</a>
             </div>
         </div>
+        {% else %}
+        <div class="row clearfix">
+            <div class="col-md-6 col-sm-12">
+                <h2>Modifier offre des volontaires</h2>
+              </div>
+              <div class="col-md-6 col-sm-12 text-right">
+                <ul class="breadcrumb">
+                  <li class="breadcrumb-item">
+                    <a href="{% url 'admin' %}"><i class="icon-home"></i></a>
+                  </li>
+                  <li class="breadcrumb-item">
+                    <a href="{% url 'admin_job_offers' %}">Campagnes</a>
+                  </li>
+                </ul>
+                <a href="{% url 'create_volontaire' %}" class="btn btn-sm btn-primary">Modifier Offre</a>
+            </div>
+        </div>
+        {% endif %}
     </div>
     <form id="questions-form" class="container-fluid" method="post" enctype="multipart/form-data">
         {% csrf_token %}

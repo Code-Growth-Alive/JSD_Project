@@ -15,41 +15,8 @@
     <link rel="stylesheet" href="{% static 'vendor/jquery-steps/jquery.steps.css' %}" />
     <link rel="stylesheet" href="{% static 'vendor/dropify/css/dropify.min.css' %}" />
     <link rel="stylesheet" href="{% static 'css/color_skins.css' %}" />
+    
     <style>
-        .wizard .content {
-            min-height: 100vh;
-            overflow-y: auto;
-            border-radius: 0;
-        }
-        .wizard .steps {
-            position: relative;
-            width: 100%;
-            margin-bottom: 1rem;
-        }
-        .wizard .steps a{
-            margin: 0 10px 10px 0;
-        }
-        .wizard .steps a:hover{
-            margin: 0 10px 10px 0;
-            width: auto;
-            padding: 10px;
-            text-decoration: none;
-            border-radius: 0;
-        }
-        .form-check {
-            margin-right: 15px;
-        }
-        .hidden {
-            display: none;
-        }
-        #wizard_with_validation > div.actions.clearfix > ul > li:nth-child(3) a{
-            display: none;
-        }
-        .fixed-button {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-        }
         .wizard > .content { 
             overflow: scroll;
         }
@@ -234,6 +201,13 @@
                                             <input type="hidden" id="questions" name="questions">
                                             <div class="text-center">
                                                 <button type="submit" class="btn btn-primary">Soumettre</button>
+                                            </div>
+                                        </fieldset>
+                                        <h3>Finalisation</h3>
+                                        <fieldset>
+                                            <div class="text-center">
+                                                <h2>Merci pour votre soumission</h2>
+                                                <p>Votre candidature a été reçue avec succès.</p>
                                             </div>
                                         </fieldset>
                                     </form>

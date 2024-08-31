@@ -5,8 +5,21 @@
 {% block title %}Admin{% endblock %}
 
 {% block content %}
-      
-<!-- Overlay For Sidebars -->
+
+<!-- Espace pour les messages -->
+<div id="message-container" class="position-fixed top-0 start-50 translate-middle-x p-3 z-index-1050">
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+        {{ message.message }}
+        <button type="button" class="btn-close" aria-label="Close">
+          <i class="fa fa-times"></i>
+        </button>
+      </div>
+    {% endfor %}
+  {% endif %}
+</div>
+
 <div class="overlay"></div>
 <div id="wrapper">
   <nav class="navbar navbar-fixed-top">
@@ -19,7 +32,6 @@
           </button>
         </div>
         <a href="javascript:void(0);" class="icon-menu btn-toggle-fullwidth"><i class="fa fa-arrow-left"></i></a>
-        
       </div>
     
       <div class="navbar-right">
@@ -79,7 +91,10 @@
             <a href="{% url 'newsletters' %}"><i class="fa fa-envelope"></i><span>Newsletters</span></a>
           </li>
           <li class="">
-            <a href="{% url 'maintenance' %}"><i class="fa fa-user"></i><span>Donations</span></a>
+            <a href="{% url 'admin_volontaires' %}"><i class="fa fa-users"></i><span>Volontaires</span></a>
+          </li>
+          <li class="">
+            <a href="{% url 'maintenance' %}"><i class="fa fa-money"></i><span>Donations</span></a>
           </li>
         </ul>
       </nav>
@@ -87,7 +102,19 @@
   </div>
 
   {% block main %} {% endblock %}
-  
+
 </div>
 
 {% endblock %}
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const alerts = document.querySelectorAll('.alert');
+    alerts.forEach(alert => {
+      setTimeout(() => {
+        const bsAlert = new bootstrap.Alert(alert);
+        bsAlert.close();
+      }, 10000); // 10 secondes
+    });
+  });
+</script>
