@@ -8,27 +8,27 @@
 
 <section class="slider-section">
     <div id="myCarousel" class="carousel slide" data-ride="carousel">
-      <!-- Wrapper for slides -->
-      <div class="carousel-inner" role="listbox">
-        <div class="item active">
-            <div class="slider-overlay"></div>
-            <img src="{% static 'images/slide-two-1.jpg' %}" alt="Slider One Image">
-            <div class="container">
-                <div class="row">
-                    <div class="col-md-6 col-sm-12 col-xs-12 slider-content">
-                        <div class="slider-content-inner">
-                            <h2>Tu peux aussi participer</h2>
-                            <h1 class="delay1">Pour tous les jeunes</h1>
-                            <p class="delay3">Jeunesse pour la Solidarité et le Développement </p>
-                            <div class="slider-button delay4">
-                                <a href="#" class="button">Faire un don <i class="fa fa-heart" aria-hidden="true"></i></a>
+        <!-- Wrapper for slides -->
+        <div class="carousel-inner" role="listbox">
+            <div class="item active">
+                <div class="slider-overlay"></div>
+                <img src="{% static 'images/slide-two-1.jpg' %}" alt="Slider One Image">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-6 col-sm-12 col-xs-12 slider-content">
+                            <div class="slider-content-inner">
+                                <h2>Tu peux aussi participer</h2>
+                                <h1 class="delay1">Pour tous les jeunes</h1>
+                                <p class="delay3">Jeunesse pour la Solidarité et le Développement </p>
+                                <div class="slider-button delay4">
+                                    <a href="#" class="button">Faire un don <i class="fa fa-heart" aria-hidden="true"></i></a>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </div>			
+        </div>			
     </div>			
 </section>
 
@@ -272,14 +272,24 @@
                         <div class="causes-content" style="max-height: 350px!important; min-height:350px!important; display: flex; flex-direction: column; justify-content: space-between;">
                             <div>
                                 <h4 class="mb-2">{{ art.poste }}</h4>
+                                {% if art.deadline|timeuntil > 0 %}
                                 <div style="color:#3eb6ff; margin-top: 1rem; margin-bottom: 1rem;">
                                     <span><i class="fa fa-clock-o" aria-hidden="true"></i> {{ art.deadline|timeuntil }} avant clôture</span>
                                 </div>
+                                {% else %}
+                                <div style="color:#e20808; margin-top: 1rem; margin-bottom: 1rem;">
+                                    <span><i class="fa fa-clock-o" aria-hidden="true"></i> Clôturé</span>
+                                </div>
+                                {% endif %}
                                 <p>{{ art.description|truncatechars:180 }}</p>
                             </div>
+                            {% if art.deadline|timeuntil > 0 %}
                             <div>
                                 <a href="{% url 'offre' art.id %}" class="btn-two">Voir Plus</a>
                             </div>
+                            {% else %}
+                            <p style="color:#e20808;">Vous ne pouvez plus postuler</p>
+                            {% endif %}
                         </div>
                     </div>
                 </div>                
