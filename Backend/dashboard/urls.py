@@ -31,5 +31,9 @@ urlpatterns = [
     path('job_offer/achived/<int:id>/', job_offer_archive, name='create_submission'),
     path('job_offers', job_offers, name='admin_job_offers'),
     path('job_offer/<int:id>/', job_offer, name='admin_job_offer'),
+    path('volontaire/<int:id>/', admin_volontaire, name='admin_volontaire'),
+    path('volontaires/', admin_volontaires, name='admin_volontaires'),
+    path('volontaire/create/', volontaire_create, name='create_volontaire'),
+    path('volontaire/<int:id>/update/', volontaire_update, name='edit_volontaire'),
     path('newsletter/', newsletters, name='newsletters'),
 ]

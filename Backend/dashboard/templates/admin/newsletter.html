@@ -22,39 +22,73 @@
             <a href="{% url 'newsletters' %}">Newsletter</a>
           </li>
         </ul>
-        <a href="{% url 'newsletters' %}" class="btn btn-sm btn-primary">Créer une newsletter</a>
+        <a href="{% url 'create_projet' %}" class="btn btn-sm btn-primary">Nouveau Newsletter</a>
       </div>
     </div>
   </div>
-  <form class="container-fluid" method="post" enctype="multipart/form-data">
-    {% csrf_token %}
+  <div class="container-fluid">
     <div class="row clearfix">
+      <div class="col-md-12">
         <div class="card">
-            <div class="col-lg-12">
-                <div class="body">
-                    <div class="card">
-                        <div class="header">
-                            <h2>
-                                Images principales à mettre sur le projet <small> Seuls les formats jpg et png sont autorisés</small>
-                            </h2>
-                        </div>
-                        <div class="body">
-                          <input type="file" class="dropify" data-allowed-file-extensions="jpg png" name="thumbnails" multiple/>
-                            {% if form.thumbnails.errors %}
-                                <div class="alert alert-danger">
-                                    {{ form.thumbnails.errors }}
-                                </div>
-                            {% endif %}
-                        </div>
-                    </div>
-                    {{ form.as_p }}
-                    <button type="submit" class="btn btn-block btn-primary m-t-20">Créer</button>
+          <div class="header">
+            <h2>Envoyer un newsletter</h2>
+          </div>
+          <div class="body">
+            <form action="http://localhost:3000/api/submit-newsletter" id="basic-form" class="newsletter-form" method="post" novalidate>
+              {% csrf_token %}
+              <div class="form-group">
+                <label for="titre">Titre de la newsletter</label>
+                <input type="text" name="titre" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label for="document">Les documents à télécharger<br /><small>Seuls les documents au format PDF et CSV sont autorisés</small></label>
+                <input type="file" class="dropify" data-allowed-file-extensions="pdf csv" name="document" multiple/>
+              </div>
+              <div class="form-group">
+                <label for="contents">Entrez le contenu du la newsletter</label><br />
+                <textarea class="form-control summernote" name="contents"></textarea>
+              </div>
+              <button type="submit" class="btn btn-block btn-primary m-t-20">Envoyer</button>
+            </form>
+
+            <!-- Modal de succès -->
+            <div id="successModal" class="modal" tabindex="-1" role="dialog">
+              <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                  <div class="modal-header">
+                    <h5 class="modal-title">Succès</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                      <span aria-hidden="true">&times;</span>
+                    </button>
+                  </div>
+                  <div class="modal-body">
+                    <p id="modalMessage">Newsletter envoyée avec succès!</p>
+                  </div>
                 </div>
+              </div>
             </div>
+
+          </div>
         </div>
-    </div>
-    
-  </form>     
+      </div>
+  </div>
 </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const urlParams = new URLSearchParams(window.location.search);
+  const success = urlParams.get('success');
+
+  if (success === 'true') {
+    $('#successModal').modal('show');
+    setTimeout(function() {
+      $('#successModal').modal('hide');
+    }, 5000);
+  }
+});
+</script>
+
+
 
 {% endblock %}

@@ -87,13 +87,13 @@
                               $.each(data.articles, function(index, article) {
                                   var article_html = `
                                       <div class="card single_post2">
-                                          <div class="body">                    
+                                          <div class="body">
                                             <h4 class="title">${article.title}</h4>
                                             <p class="date">
                                                 <small>${new Date(article.created_at).toLocaleDateString()}</small>
                                             </p>
                                             <p class="text">${article.content.substring(0, 200)}</p>
-                                          </div>                        
+                                          </div>
                                       </div>
                                   `;
                                   $('#article-list').append(article_html);
@@ -162,7 +162,18 @@
             });
         });
       </script>
-        
+
+      <script>
+      document.addEventListener("DOMContentLoaded", function() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const success = urlParams.get('success');
+        if (success === 'true') {
+            $('#successModal').modal('show');
+            setTimeout(function() {
+                $('#successModal').modal('hide');
+            }, 5000);
+        }});
+    </script>
       
     </body>
 </html>

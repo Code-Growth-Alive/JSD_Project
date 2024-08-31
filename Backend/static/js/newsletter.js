@@ -37,3 +37,10 @@ document
       }, 2000);
     }
   });
+
+
+const form = document.getElementsByClassName("newsletter-form");
+form.addEventListener('submit', (e)=>{
+  e.preventDefault();
+  console.log("Form submitted");
+})
