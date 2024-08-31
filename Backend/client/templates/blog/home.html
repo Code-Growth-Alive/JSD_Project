@@ -272,24 +272,14 @@
                         <div class="causes-content" style="max-height: 350px!important; min-height:350px!important; display: flex; flex-direction: column; justify-content: space-between;">
                             <div>
                                 <h4 class="mb-2">{{ art.poste }}</h4>
-                                {% if art.deadline|timeuntil > 0 %}
                                 <div style="color:#3eb6ff; margin-top: 1rem; margin-bottom: 1rem;">
                                     <span><i class="fa fa-clock-o" aria-hidden="true"></i> {{ art.deadline|timeuntil }} avant clôture</span>
                                 </div>
-                                {% else %}
-                                <div style="color:#e20808; margin-top: 1rem; margin-bottom: 1rem;">
-                                    <span><i class="fa fa-clock-o" aria-hidden="true"></i> Clôturé</span>
-                                </div>
-                                {% endif %}
                                 <p>{{ art.description|truncatechars:180 }}</p>
                             </div>
-                            {% if art.deadline|timeuntil > 0 %}
                             <div>
                                 <a href="{% url 'offre' art.id %}" class="btn-two">Voir Plus</a>
                             </div>
-                            {% else %}
-                            <p style="color:#e20808;">Vous ne pouvez plus postuler</p>
-                            {% endif %}
                         </div>
                     </div>
                 </div>                
