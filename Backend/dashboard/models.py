@@ -110,6 +110,8 @@ class Donation(models.Model):
     nom = models.CharField(max_length=256)
     email = models.EmailField()
     created_at = models.DateTimeField(auto_now_add=True)
+    montant = models.FloatField(default=0)
+    validation = models.BooleanField(default=False)
 
     def __str__(self):
         return f"Donation: {self.nom} - {self.created_at}"

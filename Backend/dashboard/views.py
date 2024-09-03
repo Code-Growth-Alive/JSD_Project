@@ -3,7 +3,7 @@ import mimetypes
 
 from django.shortcuts import render, redirect, get_object_or_404
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
-from .models import Article, Comment, ArticleImage, Partenaire, Projet, ProjetImage
+from .models import Article, Comment, ArticleImage, Partenaire, Projet, ProjetImage, Donation
 from .forms import ArticleForm, ProjetForm
 from recrutement.models import JobOffer, JobSubmission
 from django.contrib.auth.decorators import login_required
@@ -394,3 +394,12 @@ def delete_bailleur(request, bailleur_id):
 
 def newsletters(request):
     return render(request, 'admin/newsletter.html')
+
+def create_donation(request):
+    if request.method == 'POST':
+        name = request.POST.get('name')
+        email = request.POST.get('email')
+        montant = request.POST.get('montant')
+        Donation.objects.create(nom=name, email=email, montant=montant)
+        
+def 
