@@ -408,7 +408,7 @@ def view_donations(request):
 
 def view_donation(request, id):
     donation = get_object_or_404(Donation, id=id)
-    return render(request, 'admin/donation.html', {'donation': donation})
+    return render(request, 'admin/donations.html', {'donation': donation})
 
 def validate_donation(request, id):
     donation = get_object_or_404(Donation, id=id)
@@ -416,3 +416,10 @@ def validate_donation(request, id):
     donation.save()
     return redirect('view_donations')
 
+def valide_donations(request):
+    donations = Donation.objects.filter(valide=True)
+    return render(request, 'admin/donations.html', {'donations': donations})
+
+def unvalide_donations(request):
+    donations = Donation.objects.filter(valide=False)
+    return render(request, 'admin/donations.html', {'donations': donations})
