@@ -21,16 +21,48 @@
                             <h1 class="delay1">Pour tous les jeunes</h1>
                             <p class="delay3">Jeunesse pour la Solidarité et le Développement </p>
                             <div class="slider-button delay4">
-                                <a href="#" class="button">Faire un don <i class="fa fa-heart" aria-hidden="true"></i></a>
+                                <a class="button" data-toggle="modal" data-target="#donationModal">Faire un don <i class="fa fa-heart" aria-hidden="true"></i></a>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-    </div>			
-    </div>			
+    </div>
+    </div>
 </section>
+
+<div class="modal fade" id="donationModal" tabindex="-1" role="dialog" aria-labelledby="donationModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header align-items-center">
+                <h3 class="modal-title" id="donationModalLabel">Faire un don</h3>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="donationForm">
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Nom complet</label>
+                        <input type="text" class="form-control" id="name" name="name" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Adresse mail</label>
+                        <input type="email" class="form-control" id="email" name="email" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="montant" class="form-label">Montant du don</label>
+                        <input type="number" class="form-control" id="montant" name="montant" required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer mt-5">
+                <div id="donate-button"></div>
+            </div>
+        </div>
+    </div>
+</div>
 
 <section class="section helping-section">
     <div class="container">
