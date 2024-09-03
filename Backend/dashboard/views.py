@@ -402,4 +402,17 @@ def create_donation(request):
         montant = request.POST.get('montant')
         Donation.objects.create(nom=name, email=email, montant=montant)
         
-def 
+def view_donations(request):
+    donations = Donation.objects.all()
+    return render(request, 'admin/donations.html', {'donations': donations})
+
+def view_donation(request, id):
+    donation = get_object_or_404(Donation, id=id)
+    return render(request, 'admin/donation.html', {'donation': donation})
+
+def validate_donation(request, id):
+    donation = get_object_or_404(Donation, id=id)
+    donation.valide = True
+    donation.save()
+    return redirect('view_donations')
+
