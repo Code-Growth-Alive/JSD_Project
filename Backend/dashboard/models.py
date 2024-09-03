@@ -106,3 +106,13 @@ class ProjetImage(models.Model):
     projet = models.ForeignKey(Projet, related_name='images', on_delete=models.CASCADE)
     image = models.ImageField(upload_to=f'projets/')
     
+class Donation(models.Model):
+    nom = models.CharField(max_length=256)
+    email = models.EmailField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"Donation: {self.nom} - {self.created_at}"
+    
+    class Meta:
+        ordering = ('-created_at',)
