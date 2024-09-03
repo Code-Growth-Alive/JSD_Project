@@ -1,4 +1,16 @@
 document.addEventListener("DOMContentLoaded", function () {
+  document
+    .querySelector("#donate-button")
+    .addEventListener("click", function (event) {
+      event.preventDefault();
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+      const montant = document.getElementById("montant").value;
+      alert(
+        "Nom: " + name + "\nEmail: " + email + "\nMontant du don: " + montant
+      );
+      document.getElementById("donationForm").submit();
+    });
   PayPal.Donation.Button({
     env: "sandbox",
     hosted_button_id: "QU8MA7BNSFKHN",
