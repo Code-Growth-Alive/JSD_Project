@@ -89,7 +89,7 @@
                               <li class="dropdown">
                                 <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"><span>Rejoindre</span></a>
                                 <ul class="dropdown-menu">
-                                  <li><a href="{% url 'volontaires' %}">Bénévole</a></li>
+                                  <li><a href="{% url 'maintenance' %}">Bénévole</a></li>
                                   <li><a href="{% url 'maintenance' %}">Donation</a></li>
                                   <li><a href="{% url 'offres' %}">Appel d'offres</a></li>
                                 </ul>
@@ -106,10 +106,13 @@
                           </div> 
 				      		    </div>
                       <div class="donation">
-                        <div id="donate-button"></div>
+                        <a data-toggle="modal" data-target="#donationModal">
+                          Faire un don <i class="fa fa-heart" aria-hidden="true"></i>
+                        </a>
+                        <!-- <div id="donate-button"></div> -->
                            <!-- <a href="#">Faire un don <i class="fa fa-heart" aria-hidden="true"></i></a> -->
                       </div>
-				      		</div>													
+				      		</div>
 				      		<div class="search-box-text">
 				      			<form action="#">
 				      				<input type="text" name="search" id="all-search" placeholder="Search Here"/>
@@ -119,9 +122,9 @@
 				      </div>
 			      </div>
         </header>
-    
+
         {% block content %} {% endblock %}
-        
+
         <footer class="footer-section">
             <div class="footer-top">
                     <div class="container">

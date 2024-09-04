@@ -1,1 +1,66 @@
-DONATION
+{% extends "admin/main.html" %}
+{% load static %}
+
+{% block title %}Admin - Donations{% endblock %}
+
+{% block main %}
+<div id="main-content">
+    <div class="block-header">
+        <div class="row clearfix">
+            <div class="col-md-6 col-sm-12">
+                <h2>{{ title }}</h2>
+            </div>
+            <div class="col-md-6 col-sm-12 text-right">
+                <ul class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{% url 'admin' %}"><i class="icon-home"></i></a></li>
+                    <li class="breadcrumb-item active">{{ title }}</li>
+                </ul>
+                <a href="#create-donation" class="btn btn-sm btn-primary" title="">Nouvelle Donation</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid">
+        <!-- List Donations Section -->
+        <div id="list-donations" class="section">
+            <h3>Liste des Donations</h3>
+            {% if donations %}
+            <div class="row">
+                {% for donation in donations %}
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ donation.nom }}</h5>
+                            <p class="card-text">Montant: {{ donation.montant }} €</p>
+                            <p class="card-text">Date: {{ donation.created_at.date }}</p>
+                            <p class="card-text">Valide: {{ donation.valide|yesno:"Oui,Non" }}</p>
+                            <a href="{% url 'donation' donation.id %}" class="btn btn-primary">Voir</a>
+                            {% if not donation.valide %}
+                            <a href="{% url 'validate_donation' donation.id %}" class="btn btn-success">Valider</a>
+                            {% endif %}
+                            <a href="{% url 'delete_projet' donation.id %}" class="btn btn-danger">Supprimer</a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="alert alert-warning">
+                <p>Aucune donation n'est disponible.</p>
+            </div>
+            {% endif %}
+            <hr>
+        </div>
+
+        <!-- Filter Donations Section -->
+        <div id="filter-donations" class="section">
+            <h3>Filtrer les Donations</h3>
+            <div class="btn-group" role="group">
+                <a href="{% url 'validate_donations' %}" class="btn btn-success">Donations Validées</a>
+                <a href="{% url 'unvalidate_donations' %}" class="btn btn-warning">Donations Non Validées</a>
+                <a href="{% url 'donations' %}" class="btn btn-secondary">Toutes les Donations</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
