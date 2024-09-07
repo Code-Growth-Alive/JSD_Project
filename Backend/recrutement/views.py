@@ -256,7 +256,12 @@ def client_job_submission(request, id):
         send_email(email, subject, message)
         
         messages.success(request, 'Votre candidature a été soumise avec succès.')
-        return redirect(reverse('offre', args=[job_offer.id]))
+        previous_url = request.META.get('HTTP_REFERER')
+        if previous_url:
+            return redirect(previous_url)
+        else:
+            return redirect(reverse('offre', args=[job_offer.id]))
+
     
     context = {
         'title': title,
@@ -313,7 +318,7 @@ def send_email(email, subject, message):
     mail.send()
     
 def volontaires(request):
-    offers_list = JobOffer.objects.filter(categorie='Volontaire', archive=False).filter(deadline__gte=today).order_by('deadline')
+    offers_list = JobOffer.objects.filter(categorie='Volontaire', archive=False, deadline__gte=today).order_by('deadline')
     paginator = Paginator(offers_list, 9)
     
     page = request.GET.get('page')
@@ -324,7 +329,7 @@ def volontaires(request):
     except EmptyPage:
         offers = paginator.page(paginator.num_pages)
         
-    title = 'Offres de Volontariat'
+    title = 'Volontaires'
     context = {
         'offers': offers,
         'title': title,
@@ -333,14 +338,14 @@ def volontaires(request):
 
 def volontaire(request, id):
     offer = get_object_or_404(JobOffer, id=id)
-    title = 'Offre de Volontariat'
+    title = 'Volontaire'
     recent_offers = JobOffer.objects.filter(categorie='Volontaire', deadline__gte=today).exclude(id=id).order_by('deadline')[:3]
     context = {
         'offre': offer,
         'title': title,
         'recent_offers': recent_offers,
     }
-    return render(request, 'recrutement/volontaire.html', context)
+    return render(request, 'recrutement/volontaires.html', context)
 
 def admin_volontaires(request):
     offers_list = JobOffer.objects.filter(categorie='Volontaire').order_by('-dateEmission')

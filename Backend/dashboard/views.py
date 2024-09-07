@@ -3,7 +3,7 @@ import mimetypes
 
 from django.shortcuts import render, redirect, get_object_or_404
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
-from .models import Article, Comment, ArticleImage, Partenaire, Projet, ProjetImage
+from .models import Article, Comment, ArticleImage, Partenaire, Projet, ProjetImage, Donation
 from .forms import ArticleForm, ProjetForm
 from recrutement.models import JobOffer, JobSubmission
 from django.contrib.auth.decorators import login_required
@@ -394,3 +394,48 @@ def delete_bailleur(request, bailleur_id):
 
 def newsletters(request):
     return render(request, 'admin/newsletter.html')
+
+def create_donation(request):
+    if request.method == 'POST':
+        name = request.POST.get('name')
+        email = request.POST.get('email')
+        montant = request.POST.get('montant', None)
+
+        if montant in [None, '']:
+            montant = 0
+
+        Donation.objects.create(nom=name, email=email, montant=montant)
+
+        # If you want to return the PayPal button after creation
+        return render(request, 'admin/success.html', {
+            'name': name,
+            'email': email,
+            'montant': montant,
+            'paypal_button': True
+        })
+        
+def view_donations(request):
+    title = 'Donations'
+    donations = Donation.objects.all()
+    return render(request, 'admin/donations.html', {'donations': donations, 'title': title})
+
+def view_donation(request, id):
+    title = 'Donation'
+    donation = get_object_or_404(Donation, id=id)
+    return render(request, 'admin/donations.html', {'donation': donation, 'title':title})
+
+def validate_donation(request, id):
+    donation = get_object_or_404(Donation, id=id)
+    donation.valide = True
+    donation.save()
+    return redirect('view_donations')
+
+def valide_donations(request):
+    title = 'Donations'
+    donations = Donation.objects.filter(valide=True)
+    return render(request, 'admin/donations.html', {'donations': donations, 'title': title})
+
+def unvalide_donations(request):
+    title = 'Donations'
+    donations = Donation.objects.filter(valide=False)
+    return render(request, 'admin/donations.html', {'donations': donations, 'title': title})

@@ -33,36 +33,39 @@
 </section>
 
 <div class="modal fade" id="donationModal" tabindex="-1" role="dialog" aria-labelledby="donationModalLabel" aria-hidden="true">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header align-items-center">
-                <h3 class="modal-title" id="donationModalLabel">Faire un don</h3>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-            <div class="modal-body">
-                <form id="donationForm">
-                    <div class="mb-3">
-                        <label for="name" class="form-label">Nom complet</label>
-                        <input type="text" class="form-control" id="name" name="name" required>
-                    </div>
-                    <div class="mb-3">
-                        <label for="email" class="form-label">Adresse mail</label>
-                        <input type="email" class="form-control" id="email" name="email" required>
-                    </div>
-                    <div class="mb-3">
-                        <label for="montant" class="form-label">Montant du don</label>
-                        <input type="number" class="form-control" id="montant" name="montant" required>
-                    </div>
-                    <div class="modal-footer mt-5">
-                        <div id="donate-button"></div>
-                    </div>
-                </form>
-            </div>
-        </div>
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header align-items-center">
+        <h3 class="modal-title" id="donationModalLabel">Faire un don</h3>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+      </div>
+      <div class="modal-body">
+        <!-- The form will POST data to the create_donation URL -->
+        <form id="donationForm" action="{% url 'create_donation' %}" method="POST">
+          {% csrf_token %}
+          <div class="mb-3">
+            <label for="name" class="form-label">Nom complet</label>
+            <input type="text" class="form-control" id="name" name="name"/>
+          </div>
+          <div class="mb-3">
+            <label for="email" class="form-label">Adresse mail</label>
+            <input type="email" class="form-control" id="email" name="email"/>
+          </div>
+          <div class="mb-3">
+            <label for="montant" class="form-label">Montant du don</label>
+            <input type="number" class="form-control" id="montant" name="montant"/>
+          </div>
+          <div class="modal-footer mt-5">
+            <!-- PayPal Button will be rendered here -->
+            <div id="donate-button"></div>
+          </div>
+          <button type="submit" class="btn btn-primary">Faire le don</button>
+        </form>
+      </div>
     </div>
+  </div>
 </div>
+
 
 <section class="section helping-section">
     <div class="container">

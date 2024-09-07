@@ -1,0 +1,210 @@
+{% extends "admin/main.html" %}
+{% load static %}
+
+{% block title %}Admin - Donations{% endblock %}
+
+{% block main %}
+<div id="main-content">
+    <div class="block-header">
+        <div class="row clearfix">
+            <div class="col-md-6 col-sm-12">
+                <h2>Donations</h2>
+            </div>            
+            <div class="col-md-6 col-sm-12 text-right">
+                <ul class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{% url 'admin' %}"><i class="icon-home"></i></a></li>
+                    <li class="breadcrumb-item"><a href="{% url 'donations' %}">Donations</a></li>
+                    {% if title == 'Donation' %}
+                    <li class="breadcrumb-item active">{{ donation }} </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="container-fluid">
+    {% if title == 'Donations' %}
+        <div class="row clearfix">
+            <div class="col-lg-8 col-md-12 left-box">
+                <div class="card">
+                    <div class="header">
+                        <h2>Les donations
+                            <small>Un aperçu complet des donations</small>
+                        </h2>
+                        <ul class="header-dropdown dropdown dropdown-animated scale-left">
+                            <li>
+                                <a href="javascript:void(0);" data-toggle="cardloading" data-loading-effect="pulse"><i class="icon-refresh"></i></a>
+                            </li>
+                            <li>
+                                <a href="javascript:void(0);" class="full-screen"><i class="icon-size-fullscreen"></i></a>
+                            </li>
+                            <li class="dropdown">
+                                <a href="javascript:void(0);" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"></a>
+                                <ul class="dropdown-menu">
+                                    <li>
+                                        <a href="javascript:void(0);">Télécharger la liste</a>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="body">
+                        <div class="table-responsive">
+                            <div id="DataTables_Table_1_wrapper" class="dataTables_wrapper dt-bootstrap4">
+                                <div id="DataTables_Table_1_filter" class="dataTables_filter"></div>
+                                <table class="table table-hover dataTable js-exportable" id="DataTables_Table_1" role="grid" aria-describedby="DataTables_Table_1_info">
+                                    <thead>
+                                        <tr role="row">
+                                            <th>Nom</th>
+                                            <th>Date</th>
+                                            <th>Montant</th>
+                                            <th>Status</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for donation in donations %}
+                                        <tr role="row">
+                                            <td>{{ donation.nom }}</td>
+                                            <td>{{ donation.created_at|date }}</td>
+                                            <td>{{ donation.montant }} $</td>
+                                            <td>
+                                                <span class="badge {% if donation.valide %}badge-success{% else %}badge-danger{% endif %}">
+                                                    {% if donation.valide %}Validée{% else %}Non Validée{% endif %}
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <a href="{% url 'donation' donation.id %}" class="btn btn-success btn-sm icon-eye"></a>
+                                            </td>
+                                        </tr>
+                                        {% empty %}
+                                        <tr>
+                                            <td colspan="5">Aucune candidature disponible</td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                                <div class="dataTables_info" id="DataTables_Table_1_info" role="status" aria-live="polite"></div>
+                                <div class="dataTables_paginate paging_simple_numbers" id="DataTables_Table_1_paginate">
+                                  <ul class="pagination"></ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-12 right-box">
+                <div class="card">
+                    <div class="header">
+                        <h2>Trier Les donations</h2>
+                    </div>
+                    <div class="body widget">
+                        <div class="list-group">
+                            <a href="{% url 'validate_donations' %}" class="list-group-item list-group-item-action btn btn-success">Les donations validées</a>
+                            <a href="{% url 'unvalidate_donations' %}" class="list-group-item list-group-item-action btn btn-warning">Les donations non-validées</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <div class="row clearfix">
+            <div class="col-lg-8 col-md-12 left-box">
+                <div class="" id="donation-detail"></div>
+                <div class="container">
+                    <div class="card p-4">
+                        <div class="card-body">
+                            <!-- Job Offer Title -->
+                            <h4 class="card-title mb-3">{{ donation.jobOffer.poste }}</h4>
+                            <p class="card-subtitle text-muted mb-4">
+                                <small>Date de soumission: {{ donation.date }}</small>
+                            </p>
+                        
+                            <!-- Candidate Details -->
+                            <div class="row mb-4">
+                                <div class="col-md-6">
+                                    <p><strong>Nom:</strong> {{ donation.nom }}</p>
+                                    <p><strong>Prénom:</strong> {{ donation.prenom }}</p>
+                                    <p><strong>Postnom:</strong> {{ donation.postnom }}</p>
+                                    <p><strong>Email:</strong> {{ donation.email }}</p>
+                                </div>
+                                <div class="col-md-6">
+                                    <p><strong>Téléphone:</strong> {{ donation.phone_number }}</p>
+                                    <p><strong>Pays:</strong> {{ donation.pays.name }}</p>
+                                    <p><strong>Adresse:</strong> {{ donation.adresse }}</p>
+                                    <p><strong>Date de Naissance:</strong> {{ donation.dateNaissance }}</p>
+                                </div>
+                            </div>
+                        
+                            <!-- Document -->
+                            <div class="mb-4">
+                                <p><strong>Document:</strong> 
+                                    {% if donation.document %}
+                                        {{ donation.document.name }}    
+                                        <a href="{{ donation.document.url }}" class="download-button" download>
+                                            <i class="fa fa-download"></i> 
+                                        </a>
+                                    {% else %}
+                                        Aucune pièce jointe
+                                    {% endif %}
+                                </p>
+                            </div>
+                        
+                            <!-- Answers -->
+                            <div class="mb-4">
+                                <p><strong>Réponses:</strong></p>
+                                <ul class="list-unstyled">
+                                    {% for item in answer %}
+                                        <li class="mb-2">
+                                            <strong>{{ item.question }}:</strong>
+                                            <div class="bg-light p-2 rounded border">
+                                                <p>{{ item.answer }}</p>
+                                            </div>
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        
+                            <!-- Status -->
+                            <div class="mb-4">
+                                <p><strong>Statut:</strong> 
+                                    <span class="badge {% if donation.valide == 'En attente' %}bg-warning text-dark{% elif donation.valide == 'Accepté' %}bg-success text-white{% else %}bg-danger text-white{% endif %}">
+                                        {{ donation.valide }}
+                                    </span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>                
+            </div>
+            <div class="col-lg-4 col-md-12 right-box">
+                <div class="card">
+                    <div class="header">
+                        <h2>Actions Disponibles</h2>
+                    </div>
+                    <div class="body widget">
+                        <div class="list-group">
+                            
+                            <a href="" class="list-group-item list-group-item-action btn btn-success">Accepter la candidature</a>
+                            <a href="" class="list-group-item list-group-item-action btn btn-danger">Refuser la candidature</a>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="header">
+                        <h2>Trier Les donations</h2>
+                    </div>
+                    <div class="body widget">
+                        <div class="list-group">
+                            <a href="" class="list-group-item list-group-item-action btn btn-danger">Les donations refusées</a>
+                            <a href="" class="list-group-item list-group-item-action btn btn-success">Les donations acceptées</a>
+                            <a href="" class="list-group-item list-group-item-action btn btn-warning">Les donations en attente</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+    </div>
+</div>
+{% endblock %}
