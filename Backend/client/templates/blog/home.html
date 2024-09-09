@@ -45,15 +45,15 @@
           {% csrf_token %}
           <div class="mb-3">
             <label for="name" class="form-label">Nom complet</label>
-            <input type="text" class="form-control" id="name" name="name"/>
+            <input type="text" class="form-control" id="name" name="name" required/>
           </div>
           <div class="mb-3">
             <label for="email" class="form-label">Adresse mail</label>
-            <input type="email" class="form-control" id="email" name="email"/>
+            <input type="email" class="form-control" id="email" name="email" required/>
           </div>
           <div class="mb-3">
-            <label for="montant" class="form-label">Montant du don</label>
-            <input type="number" class="form-control" id="montant" name="montant"/>
+            <label for="montant" class="form-label">Montant du don en USD</label>
+            <input type="number" class="form-control" id="montant" name="montant" required/>
           </div>
           <div class="modal-footer mt-5">
             <!-- PayPal Button will be rendered here -->
