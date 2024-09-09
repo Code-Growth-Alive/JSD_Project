@@ -6,11 +6,11 @@
     <title>Donation Success</title>
 </head>
 <body style="display: flex; flex-direction: column; justify-content: center; align-items: center; height: 95vh; background-color: #f8f8f8;">
-    <div class="confirmation" style="display:flex; flex-direction: column;justify-content: center; align-items: center; background-color: #fff; box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); padding: 20px; border-radius: 10px;">
+    <div style="display:flex; flex-direction: column;justify-content: center; align-items: center; background-color: #fff; box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); padding: 20px; border-radius: 10px;">
         <h1>Thank you for your donation!</h1>
         <p><b>Name:</b> {{ name }}</p>
         <p><b>Email:</b> {{ email }}</p>
-        <p><b>Amount:</b> {{ montant }}</p>
+        <p><b>Amount:</b> {{ montant }}USD</p>
         <div id="donate-button"></div>
     </div>
 
@@ -18,15 +18,17 @@
     {% if paypal_button %}
     <script src="https://www.paypalobjects.com/donate/sdk/donate-sdk.js" charset="UTF-8"></script>
         <script>
+            const montant = parseInt("{{ montant }}", 10);
             PayPal.Donation.Button({
-                env: "sandbox", // Or 'production' for live environments
+                env: "sandbox",
                 hosted_button_id: "QU8MA7BNSFKHN",
+                amount: montant,
                 image: {
                     src: "https://pics-v2.sandbox.paypal.com/00/s/M2U2ZDA2MzQtNzc5Ny00Y2E4LTg1OWYtMDM5ZWE3YWYzN2Fh/file.JPG",
                     alt: "Faire un don à JSD Grands Lacs",
                     title: "Faites un don à JSD pour supporter une cause donnée",
                 },
-            }).render("#donate-button"); // Render the button inside the div
+            }).render("#donate-button");
         </script>
     {% endif %}
 </body>
