@@ -198,3 +198,17 @@ def testimonies(request):
         'title': title,
     }
     return render(request, 'blog/equipe.html', context)
+
+def add_testimony(request):
+    if request.method == 'POST':
+        nom = request.POST['name']
+        content = request.POST['content']
+        if nom and content:
+            Testimony.objects.create(anonymous=nom, content=content)
+            return redirect(reverse('testimonies'))
+        elif not nom:
+            Testimony.objects.create(user=request.user, content=content)
+            return redirect(reverse('testimonies'))
+    else:
+        return redirect(reverse('testimonies'))
+    
