@@ -31,7 +31,6 @@ INSTALLED_APPS = [
     'dashboard',
     'donation',
     'recrutement',
-    'volontaire',
     'django_summernote',
     'django_countries',
 ]
