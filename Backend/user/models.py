@@ -7,3 +7,15 @@ class User(AbstractUser):
     phone = models.CharField(max_length=16, default='+000 000 000 000')
     titre = models.CharField(max_length=255, default='Pas de titre')
     description = models.TextField(default='Pas de description')
+    
+class Testimony(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='testimonies', null=True, blank=True)
+    anonymous = models.CharField(max_length=255, default='Anonyme')
+    content = models.TextField()
+    created_at = models.DateTimeField(auto_now_add=True)
+    
+    def __str__(self):
+        return self.anonymous or self.user.username
+    
+    class Meta:
+        ordering = ['-created_at']
