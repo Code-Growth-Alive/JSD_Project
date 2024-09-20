@@ -6,6 +6,7 @@
 
 {% block content %}
 
+{% if title == 'Equipe' %}
 <section class="breadcrumb-section">
     <div class="section-overlay">
         <div class="container">
@@ -23,16 +24,16 @@
 <section class="section p-90 team-list">
     <div class="container">
         <div class="row">
-            {% for user in users %}
+            {% for test in tests %}
             <div class="col-md-3 col-sm-4 col-xs-12 mb-2">
                 <div class="card text-center border-primary" style="max-width: 300px; border: 1px solid #007bff; border-radius: 5%; padding: 10px;">
                     <div class="card-body">
-                        <img src="{{ user.thumbnail.url }}" class="card-img-top rounded-circle" alt="Photo de {{ user.first_name }}" style="height: 200px; width: 200px; object-fit: cover; margin: 0 auto;">
-                        <h4 class="card-title mt-3">{{ user.first_name }} {{ user.last_name }}</h4>
-                        <p class="card-text">{{ user.titre }}</p>
-                        <p class="card-text">Téléphone: {{ user.phone }}</p>
+                        <img src="{{ test.thumbnail.url }}" class="card-img-top rounded-circle" alt="Photo de {{ test.first_name }}" style="height: 200px; width: 200px; object-fit: cover; margin: 0 auto;">
+                        <h4 class="card-title mt-3">{{ test.first_name }} {{ test.last_name }}</h4>
+                        <p class="card-text">{{ test.titre }}</p>
+                        <p class="card-text">Téléphone: {{ test.phone }}</p>
                         <hr>
-                        <p class="card-text">{{ user.description|truncatechars:100 }}</p> <!-- Limitation de la longueur du texte -->
+                        <p class="card-text">{{ test.description|truncatechars:100 }}</p> <!-- Limitation de la longueur du texte -->
                     </div>
                 </div>
             </div>
@@ -42,5 +43,61 @@
         </div>
     </div>
 </section>
+{% else %}
+<section class="breadcrumb-section">
+    <div class="section-overlay">
+        <div class="container">
+            <div class="breadcrumb-area">
+                <h2 class="breadcrumb-title">{{ title }}</h2>
+                <ul class="breadcrumb-ul">
+                  <li><a href="{% url 'home' %}">Accueil</a></li>
+                  <li class="active-breadcrumb">{{ title }}</li>
+                </ul>
+            </div>
+        </div>		        
+    </div>
+</section>
+
+<section class="section p-90">
+    <div class="container">
+        <div class="row">
+            <div class="comment-box">
+                <div class="comment-box-inner">
+                    <ul class="comment-list">
+                        {% for test in testimonies %}
+                        <li class="comment">
+                            <article class="comment-item">
+                                <div class="comment-content">
+                                    <div class="comment-meta">
+                                        <div class="user-name">
+                                            <h5><a href="#">{% if test.user %}{{ test.user.username }}{% else %}{{ test.anonymous }}{% endif %}</a></h5>
+                                            <span>{{ test.created_at }}</span>
+                                        </div>
+                                    </div>
+                                    <p>{{ test.content }}</p>
+                                </div>
+                            </article>
+                        </li>
+                        {% empty %}
+                        <br>
+                        <p>Pas des témoignages !</p>
+                        {% endfor %}
+                    </ul>
+                </div>
+                <div class="input-comment">
+                    <h4 class="border-title-h4">Témoigner</h4>
+                    <form class="comment-form" method="POST" action="{% url 'add_comment' article.id %}">
+                        {% csrf_token %} 
+                        <input type="text" name="name" placeholder="Nom*" class="input" required/>
+                        <textarea id="comment-reply" rows="7" placeholder="Commentaire*" name="content" required></textarea>
+                        <button type="submit" class="button">Envoyer</button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
 
 {% endblock %}

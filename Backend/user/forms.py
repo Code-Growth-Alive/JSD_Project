@@ -21,3 +21,18 @@ class UserForm(forms.ModelForm):
             'email': forms.EmailInput(attrs={'class': 'form-control', 'type': 'email'}),
             'phone': forms.TextInput(attrs={'class': 'form-control', 'type': 'tel'}),
         }
+
+class TestimonyForm(forms.ModelForm):
+    class Meta:
+        model = Testimony
+        fields = ['anonymous', 'content']
+        
+        labels = {
+            'anonymous': 'Nom',
+            'content': 'Témoignage',   
+        }
+        
+        widgets = {
+            'anonymous': forms.TextInput(attrs={'class': 'form-control', 'type': 'text'}),
+            'content': forms.Textarea(attrs={'class': 'form-control', 'rows': 5}),
+        }

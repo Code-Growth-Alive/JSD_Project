@@ -9,7 +9,7 @@ document
     messageElement.textContent = "Veuillez patientez...";
 
     try {
-      const response = await fetch("http://localhost:3000/api/subscribe", {
+      const response = await fetch("http://jsd.codegrowthalive.com/api/subscribe", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
