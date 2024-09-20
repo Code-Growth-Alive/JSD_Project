@@ -18,4 +18,5 @@ urlpatterns = [
     path('offres/', client_job_offers, name='offres'),
     path('offre/<int:id>', client_job_offer, name='offre'),
     path('submit/<int:id>', client_job_submission, name='job_submit'),
+    path('team/', team_client, name='team'),
 ]

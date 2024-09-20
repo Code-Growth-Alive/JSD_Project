@@ -112,6 +112,3 @@ def forget_password(request):
         
     return render(request, 'user/connexion.html', {'error': error, 'submitted': submitted, 'title': title})
 
-def team_client(request):
-    title = 'Team'
-    users = User.objects.all()

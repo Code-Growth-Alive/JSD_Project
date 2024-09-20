@@ -1,0 +1,46 @@
+{% extends "main/base_cl.html" %}
+
+{% load static %}
+
+{% block title %}Équipe{% endblock %}
+
+{% block content %}
+
+<section class="breadcrumb-section">
+    <div class="section-overlay">
+        <div class="container">
+            <div class="breadcrumb-area">
+                <h2 class="breadcrumb-title">{{ title }}</h2>
+                <ul class="breadcrumb-ul">
+                  <li><a href="{% url 'home' %}">Accueil</a></li>
+                  <li class="active-breadcrumb">{{ title }}</li>
+                </ul>
+            </div>
+        </div>		        
+    </div>
+</section>
+
+<section class="section p-90 team-list">
+    <div class="container">
+        <div class="row">
+            {% for user in users %}
+            <div class="col-md-3 col-sm-4 col-xs-12 mb-2">
+                <div class="card text-center border-primary" style="max-width: 300px; border: 1px solid #007bff; border-radius: 5%; padding: 10px;">
+                    <div class="card-body">
+                        <img src="{{ user.thumbnail.url }}" class="card-img-top rounded-circle" alt="Photo de {{ user.first_name }}" style="height: 200px; width: 200px; object-fit: cover; margin: 0 auto;">
+                        <h4 class="card-title mt-3">{{ user.first_name }} {{ user.last_name }}</h4>
+                        <p class="card-text">{{ user.titre }}</p>
+                        <p class="card-text">Téléphone: {{ user.phone }}</p>
+                        <hr>
+                        <p class="card-text">{{ user.description|truncatechars:100 }}</p> <!-- Limitation de la longueur du texte -->
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <p>Aucun utilisateur disponible...</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% endblock %}

@@ -6,6 +6,7 @@ from django.utils.timesince import timesince
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 from django.urls import reverse
 from dashboard.models import Article, Comment, Projet, Partenaire, ArticleImage
+from user.models import User
 from recrutement.models import JobOffer, JobSubmission
 from django.db.models import Q
 from django.http import HttpResponseRedirect, JsonResponse
@@ -177,3 +178,13 @@ def projet(request, id):
         'categories': categories,
     }
     return render(request, 'blog/projets.html', context)
+
+def team_client(request):
+    users = User.objects.filter(is_staff=False)
+    title = 'Equipe'
+    context = {
+        'users': users,
+        'categories': categories,
+        'title': title,
+    }
+    return render(request, 'blog/equipe.html', context)
