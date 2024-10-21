@@ -440,3 +440,8 @@ def volontaires_submissions(request, id):
         'offer': offer,
     }
     return render(request, 'volontariat/volontaires_submissions.html', context)
+
+def volontaire_delete(request, id):
+    offer = JobOffer.objects.get(id=id)
+    offer.delete()
+    return redirect('volontaires')
