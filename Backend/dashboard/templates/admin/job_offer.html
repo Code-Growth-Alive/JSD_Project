@@ -64,7 +64,7 @@
                             {% else %}
                             <a class="btn btn-primary icon-eye mx-2" href="{% url 'admin_volontaire' offer.id %}"></a>
                             <a class="btn btn-warning icon-note mx-1" href="{% url 'edit_volontaire' offer.id %}"></a>
-                            <a class="btn btn-danger icon-trash mx-1" href="{% url 'job_offer_delete' offer.id %}"></a>
+                            <a class="btn btn-danger icon-trash mx-1" href="{% url 'delete_volontaire' offer.id %}"></a>
                             {% endif %}
                         </div>
                     </div>                        
@@ -236,7 +236,7 @@
                             <a href="{% url 'job_offer_archive' offer.id %}" class="mb-2 btn btn-secondary">Archiver la campagne</a>
                             {% endif %}
                             <a href="{% url 'edit_volontaire' offer.id %}" class="mb-2 btn btn-warning">Modifier la campagne</a>
-                            <a href="{% url 'job_offer_delete' offer.id %}" class="mb-2 btn btn-danger">Effacer la campagne</a>
+                            <a href="{% url 'delete_volontaire' offer.id %}" class="mb-2 btn btn-danger">Effacer la campagne</a>
                             {% endif %}
                         </div>
                     </div>
