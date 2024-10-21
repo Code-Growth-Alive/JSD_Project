@@ -180,7 +180,7 @@ def projet(request, id):
     return render(request, 'blog/projets.html', context)
 
 def team_client(request):
-    users = User.objects.filter(is_staff=False)
+    users = User.objects.filter(status='Simple')
     title = 'Equipe'
     context = {
         'users': users,
