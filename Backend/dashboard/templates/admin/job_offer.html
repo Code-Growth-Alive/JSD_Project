@@ -141,7 +141,7 @@
                     <li class="breadcrumb-item"><a href="{% url 'admin_volontaires' %}">Campagnes</a></li>
                     <li class="breadcrumb-item active">{{ offer.poste|truncatechars:10 }} </li>
                 </ul>
-                <a href="{% url 'create_offer' %}" class="btn btn-sm btn-primary" title="">Nouvelle Campagne</a>
+                <a href="{% url 'create_volontaire' %}" class="btn btn-sm btn-primary" title="">Nouvelle Campagne</a>
             </div>
         </div>
         {% endif %}
@@ -225,11 +225,19 @@
                     </div>
                     <div class="body widget">
                         <div class="list-group">
+                            {% if cat == 'Offre' %}
                             {% if offer.archive == False %}
                             <a href="{% url 'job_offer_archive' offer.id %}" class="mb-2 btn btn-secondary">Archiver l'offre</a>
                             {% endif %}
                             <a href="{% url 'job_offer_update' offer.id %}" class="mb-2 btn btn-warning">Modifier l'offre</a>
                             <a href="{% url 'job_offer_delete' offer.id %}" class="mb-2 btn btn-danger">Effacer l'offre</a>
+                            {% else %}
+                            {% if offer.archive == False %}
+                            <a href="{% url 'job_offer_archive' offer.id %}" class="mb-2 btn btn-secondary">Archiver la campagne</a>
+                            {% endif %}
+                            <a href="{% url 'edit_volontaire' offer.id %}" class="mb-2 btn btn-warning">Modifier la campagne</a>
+                            <a href="{% url 'job_offer_delete' offer.id %}" class="mb-2 btn btn-danger">Effacer la campagne</a>
+                            {% endif %}
                         </div>
                     </div>
                 </div>
