@@ -130,4 +130,10 @@ def create_user(request):
 def admin_users(request):
     title = 'Users'
     users = User.objects.all()
-    return render(request, 'user/connexion.html', {'users': users, 'title': title})
+    return render(request, 'admin/user.html', {'users': users, 'title': title})
+
+def admin_user(request, id):
+    title = 'User'
+    user = User.objects.get(id=id)
+    return render(request, 'admin/user.html', {'user': user, 'title': title})
+
