@@ -148,3 +148,25 @@ def testimonies(request):
     title = 'Testimonies'
     testimonies = Testimony.objects.all()
     return render(request, 'admin/testimonies.html', {'testimonies': testimonies, 'title': title})
+
+def testimony(request, id):
+    title = 'Testimony'
+    testimony = Testimony.objects.get(id=id)
+    return render(request, 'admin/testimonies.html', {'testimony': testimony, 'title': title})
+
+def validate_testimony(request, id):
+    testimony = Testimony.objects.get(id=id)
+    testimony.validate = True
+    testimony.save()
+    return redirect('admin_testimonies')
+
+def delete_testimony(request, id):
+    testimony = Testimony.objects.get(id=id)
+    testimony.delete()
+    return redirect('admin_testimonies')
+
+def unvalidate_testimony(request, id):
+    testimony = Testimony.objects.get(id=id)
+    testimony.validate = False
+    testimony.save()
+    return redirect('admin_testimonies')
