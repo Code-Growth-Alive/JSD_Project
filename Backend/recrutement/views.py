@@ -444,10 +444,10 @@ def volontaires_submissions(request, id):
 def volontaire_delete(request, id):
     offer = JobOffer.objects.get(id=id)
     offer.delete()
-    return redirect('volontaires')
+    return redirect('admin_volontaires')
 
 def archive_volontaire(request, id):
     offer = JobOffer.objects.get(id=id)
     offer.archived()
     offer.save()
-    return redirect('volontaire', id=id)
+    return redirect('admin_volontaire', id=id)

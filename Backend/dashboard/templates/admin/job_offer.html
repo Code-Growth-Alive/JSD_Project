@@ -233,7 +233,7 @@
                             <a href="{% url 'job_offer_delete' offer.id %}" class="mb-2 btn btn-danger">Effacer l'offre</a>
                             {% else %}
                             {% if offer.archive == False %}
-                            <a href="{% url 'job_offer_archive' offer.id %}" class="mb-2 btn btn-secondary">Archiver la campagne</a>
+                            <a href="{% url 'archive_volontaire' offer.id %}" class="mb-2 btn btn-secondary">Archiver la campagne</a>
                             {% endif %}
                             <a href="{% url 'edit_volontaire' offer.id %}" class="mb-2 btn btn-warning">Modifier la campagne</a>
                             <a href="{% url 'delete_volontaire' offer.id %}" class="mb-2 btn btn-danger">Effacer la campagne</a>
