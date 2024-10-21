@@ -126,3 +126,8 @@ def create_user(request):
         form = UserForm()
     
     return render(request, 'user/connexion.html', {'form': form, 'submitted': submitted, 'title': title})
+
+def admin_users(request):
+    title = 'Users'
+    users = User.objects.all()
+    return render(request, 'user/connexion.html', {'users': users, 'title': title})
