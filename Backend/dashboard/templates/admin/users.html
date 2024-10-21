@@ -111,6 +111,26 @@
             </div>
         </div>
 
+        {% elif title == 'Create' %}
+        <!-- Formulaire de creation d'un utilisateur -->
+        <div class="row clearfix">
+            <div class="col-lg-8 col-md-12">
+                <div class="card">
+                    <div class="header">
+                        <h2>Créer un nouvel utilisateur</h2>
+                    </div>
+                    <div class="body">
+                        <form method="post" enctype="multipart/form-data">
+                            {% csrf_token %}
+                            {{ form.as_p }}
+                            <button type="submit" class="btn btn-success">Créer</button>
+                            <a href="{% url 'admin_user' user.id %}" class="btn btn-secondary">Annuler</a>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         {% elif title == 'Change Password' %}
         <!-- Formulaire de changement de mot de passe -->
         <div class="row clearfix">
