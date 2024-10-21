@@ -49,13 +49,13 @@ def update(request):
         if form.is_valid():
             user = form.save()
             submitted = True
-            return render(request, 'user/connexion.html', {'form': form, 'submitted': submitted, 'title': title})
+            return redirect('admin_user', id=user.id)
     else:
         form = UserForm(instance=user)
         if 'submitted' in request.GET:
             submitted = True
     
-    return render(request, 'user/connexion.html', {'form': form, 'submitted': submitted, 'title': title})
+    return render(request, 'admin/user.html', {'form': form, 'submitted': submitted, 'title': title})
 
 def change_password(request):
     error = ''
@@ -136,3 +136,8 @@ def admin_user(request, id):
     title = 'User'
     user = User.objects.get(id=id)
     return render(request, 'admin/user.html', {'user': user, 'title': title})
+
+def delete_user(request, id):
+    user = User.objects.get(id=id)
+    user.delete()
+    return redirect('admin_users')
