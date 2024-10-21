@@ -112,3 +112,17 @@ def forget_password(request):
         
     return render(request, 'user/connexion.html', {'error': error, 'submitted': submitted, 'title': title})
 
+def create_user(request):
+    title = 'Create User'
+    error = ''
+    submitted = False
+    if request.method == 'POST':
+        form = UserForm(request.POST, request.FILES)
+        if form.is_valid():
+            user = form.save()
+            submitted = True
+            return render(request, 'user/connexion.html', {'form': form, 'submitted': submitted, 'title': title})
+    else:
+        form = UserForm()
+    
+    return render(request, 'user/connexion.html', {'form': form, 'submitted': submitted, 'title': title})
