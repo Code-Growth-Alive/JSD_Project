@@ -39,48 +39,6 @@ def login_user(request):
 
     return render(request, 'user/connexion.html', {'error':error, 'title':title})
 
-def update(request):
-    title = 'Update'
-    submitted = False
-    user = request.user
-    
-    if request.method == "POST":
-        form = UserForm(request.POST, request.FILES, instance=user)
-        if form.is_valid():
-            user = form.save()
-            submitted = True
-            return redirect('admin_user', id=user.id)
-    else:
-        form = UserForm(instance=user)
-        if 'submitted' in request.GET:
-            submitted = True
-    
-    return render(request, 'admin/user.html', {'form': form, 'submitted': submitted, 'title': title})
-
-def change_password(request):
-    error = ''
-    title = 'Change Password'
-    submitted = False
-    if request.method == 'POST':
-        user = request.user
-        password = request.POST.get("old_password")
-        new_password = request.POST.get("new_password")
-        confirm_password = request.POST.get("confirm_password")
-        if confirm_password == new_password:
-            if user.check_password(password):
-                user.set_password(new_password)
-                user.save()
-                submitted = True
-                return render(request, 'user/connexion.html', {'error': error, 'title': title, 'submitted':submitted})
-            else:
-                error = "Ce n'est pas votre mot de passe !"
-        else:
-            error = 'Les deux mots de passe doivent être le même !'
-            
-    context = {'error': error, 'title': title, 'submitted':submitted}
-    
-    return render(request, 'user/connexion.html', context)
-
 # Forget password view
 def forget_password(request):
     title = 'Forget Password'
@@ -130,14 +88,56 @@ def create_user(request):
 def admin_users(request):
     title = 'Users'
     users = User.objects.all()
-    return render(request, 'admin/user.html', {'users': users, 'title': title})
+    return render(request, 'admin/users.html', {'users': users, 'title': title})
 
 def admin_user(request, id):
     title = 'User'
     user = User.objects.get(id=id)
-    return render(request, 'admin/user.html', {'user': user, 'title': title})
+    return render(request, 'admin/users.html', {'user': user, 'title': title})
 
 def delete_user(request, id):
     user = User.objects.get(id=id)
     user.delete()
     return redirect('admin_users')
+
+def update(request):
+    title = 'Update'
+    submitted = False
+    user = request.user
+    
+    if request.method == "POST":
+        form = UserForm(request.POST, request.FILES, instance=user)
+        if form.is_valid():
+            user = form.save()
+            submitted = True
+            return redirect('admin_user', id=user.id)
+    else:
+        form = UserForm(instance=user)
+        if 'submitted' in request.GET:
+            submitted = True
+    
+    return render(request, 'admin/users.html', {'form': form, 'submitted': submitted, 'title': title})
+
+def change_password(request):
+    error = ''
+    title = 'Change Password'
+    submitted = False
+    if request.method == 'POST':
+        user = request.user
+        password = request.POST.get("old_password")
+        new_password = request.POST.get("new_password")
+        confirm_password = request.POST.get("confirm_password")
+        if confirm_password == new_password:
+            if user.check_password(password):
+                user.set_password(new_password)
+                user.save()
+                submitted = True
+                return redirect('admin_user', id=user.id)
+            else:
+                error = "Ce n'est pas votre mot de passe !"
+        else:
+            error = 'Les deux mots de passe doivent être le même !'
+            
+    context = {'error': error, 'title': title, 'submitted':submitted}
+    
+    return render(request, 'admin/users.html', context)

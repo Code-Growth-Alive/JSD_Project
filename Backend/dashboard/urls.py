@@ -60,5 +60,5 @@ urlpatterns = [
     path('user/create/', create_user, name='create_user'),
     path('user/<int:id>/update/', update, name='update_user'),
     path('user/<int:id>/delete/', delete_user, name='delete_user'),
-    path('user/<int:id>/change_password/', change_password, name='change_password'),
+    path('user/change_password/', change_password, name='change_password'),
 ]
