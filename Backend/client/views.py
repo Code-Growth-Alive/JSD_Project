@@ -190,7 +190,7 @@ def team_client(request):
     return render(request, 'blog/equipe.html', context)
 
 def testimonies(request):
-    testimonies = Testimony.objects.all()
+    testimonies = Testimony.objects.filter(validate=True)[:10]
     title = 'Témoignages'
     context = {
         'testimonies': testimonies,

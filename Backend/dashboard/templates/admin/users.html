@@ -74,23 +74,40 @@
         <div class="row clearfix">
             <div class="col-lg-8 col-md-12">
                 <div class="card">
-                    <div class="header">
+                    <div class="header text-center">
                         <h2>Profil de {{ user.username }}</h2>
+                        <!-- Circular image with reduced size -->
+                        <img src="{{ user.thumbnail.url }}" class="rounded-circle border border-primary" alt="Photo de {{ user.first_name }}" style="height: 120px; width: 120px; object-fit: cover; margin: 20px auto;">
                     </div>
                     <div class="body">
-                        <p><strong>Email :</strong> {{ user.email }}</p>
-                        <p><strong>Numéro de tél :</strong> {{ user.phone_number }}</p>
-                        <p><strong>Date d'inscription :</strong> {{ user.date_joined|date:"d M Y" }}</p>
-                        <p><strongDernière connexion :</strong> {{ user.last_login|date:"d M Y H:i" }}</p>
-                        
-                        <a href="{% url 'update_user' user.id %}" class="btn btn-warning">Modifier le profil</a>
-                        {% if request.user == user %}
-                        <a href="{% url 'change_password' %}" class="btn btn-primary">Changer le mot de passe</a>
-                        {% endif %}
+                        <div class="row">
+                            <!-- First column -->
+                            <div class="col-md-6">
+                                <p><strong>Nom d'utilisateur :</strong> {{ user.username }}</p>
+                                <p><strong>Nom complet :</strong> {{ user.first_name }} {{ user.last_name }}</p>
+                                <p><strong>Titre :</strong> {{ user.titre }}</p>
+                            </div>
+                            <!-- Second column -->
+                            <div class="col-md-6">
+                                <p><strong>Email :</strong> {{ user.email }}</p>
+                                <p><strong>Numéro de tél :</strong> {{ user.phone }}</p>
+                                <p><strong>Date d'inscription :</strong> {{ user.date_joined|date:"d M Y" }}</p>
+                                <p><strong>Dernière connexion :</strong> {{ user.last_login|date:"d M Y H:i" }}</p>
+                            </div>
+                        </div>
+                        <!-- Buttons -->
+                        <div class="text-center mt-4">
+                            <a href="{% url 'update_user' user.id %}" class="btn btn-warning">Modifier le profil</a>
+                            {% if request.user == user %}
+                            <a href="{% url 'change_password' %}" class="btn btn-primary">Changer le mot de passe</a>
+                            {% endif %}
+                            <a href="{% url 'admin_users' %}" class="btn btn-secondary">Retour</a>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
+        
 
         {% elif title == 'Update' %}
         <!-- Formulaire de mise à jour d'un utilisateur -->
