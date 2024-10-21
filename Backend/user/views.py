@@ -4,6 +4,7 @@ from django.contrib.auth import get_user_model, login, logout, authenticate
 from django.core.mail import EmailMessage
  
 from .forms import UserForm
+from .models import User, Testimony
 
 User = get_user_model()
 
@@ -141,3 +142,9 @@ def change_password(request):
     context = {'error': error, 'title': title, 'submitted':submitted}
     
     return render(request, 'admin/users.html', context)
+
+
+def testimonies(request):
+    title = 'Testimonies'
+    testimonies = Testimony.objects.all()
+    return render(request, 'admin/testimonies.html', {'testimonies': testimonies, 'title': title})

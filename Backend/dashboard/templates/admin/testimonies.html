@@ -1,0 +1,171 @@
+{% extends "admin/main.html" %}
+{% load static %}
+
+{% block title %}Admin - Gestion des utilisateurs{% endblock %}
+
+{% block main %}
+<div id="main-content">
+    <div class="block-header">
+        <div class="row clearfix">
+            <div class="col-md-6 col-sm-12">
+                <h2>Gestion des utilisateurs</h2>
+            </div>            
+            <div class="col-md-6 col-sm-12 text-right">
+                <ul class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{% url 'admin' %}"><i class="icon-home"></i></a></li>
+                    <li class="breadcrumb-item active">Gestion des utilisateurs</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid">
+        {% if title == 'Users' %}
+        <!-- Vue Liste des utilisateurs -->
+        <div class="row clearfix">
+            <div class="col-lg-12 col-md-12">
+                <div class="card">
+                    <div class="header">
+                        <h2>Utilisateurs inscrits
+                            <small>Vue d'ensemble de tous les utilisateurs du système</small>
+                        </h2>
+                        <ul class="header-dropdown dropdown dropdown-animated scale-left">
+                            <li><a href="{% url 'create_user' %}" class="btn btn-primary text-white">Ajouter un nouvel utilisateur</a></li>
+                        </ul>
+                    </div>
+                    <div class="body">
+                        <div class="table-responsive">
+                            <table class="table table-hover dataTable js-exportable" id="DataTables_Table_1">
+                                <thead>
+                                    <tr>
+                                        <th>Nom d'utilisateur</th>
+                                        <th>Email</th>
+                                        <th>Date d'inscription</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for user in users %}
+                                    <tr>
+                                        <td>{{ user.username }}</td>
+                                        <td>{{ user.email }}</td>
+                                        <td>{{ user.date_joined|date:"d M Y" }}</td>
+                                        <td>
+                                            <a href="{% url 'admin_user' user.id %}" class="btn btn-info btn-sm">Voir</a>
+                                            <a href="{% url 'update_user' user.id %}" class="btn btn-warning btn-sm">Modifier</a>
+                                            <a href="{% url 'delete_user' user.id %}" class="btn btn-danger btn-sm" onclick="return confirm('Voulez-vous vraiment supprimer cet utilisateur ?')">Supprimer</a>
+                                        </td>
+                                    </tr>
+                                    {% empty %}
+                                    <tr>
+                                        <td colspan="4" class="text-center">Aucun utilisateur disponible</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {% elif title == 'User' %}
+        <!-- Vue Détail d'un utilisateur -->
+        <div class="row clearfix">
+            <div class="col-lg-8 col-md-12">
+                <div class="card">
+                    <div class="header">
+                        <h2>Profil de {{ user.username }}</h2>
+                    </div>
+                    <div class="body">
+                        <p><strong>Email :</strong> {{ user.email }}</p>
+                        <p><strong>Date d'inscription :</strong> {{ user.date_joined|date:"d M Y" }}</p>
+                        <p><strongDernière connexion :</strong> {{ user.last_login|date:"d M Y H:i" }}</p>
+                        
+                        <a href="{% url 'update_user' user.id %}" class="btn btn-warning">Modifier le profil</a>
+                        {% if request.user == user %}
+                        <a href="{% url 'change_password' %}" class="btn btn-primary">Changer le mot de passe</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {% elif title == 'Update' %}
+        <!-- Formulaire de mise à jour d'un utilisateur -->
+        <div class="row clearfix">
+            <div class="col-lg-8 col-md-12">
+                <div class="card">
+                    <div class="header">
+                        <h2>Mettre à jour les informations de l'utilisateur</h2>
+                    </div>
+                    <div class="body">
+                        <form method="post" enctype="multipart/form-data">
+                            {% csrf_token %}
+                            {{ form.as_p }}
+                            <button type="submit" class="btn btn-success">Mettre à jour</button>
+                            <a href="{% url 'admin_user' user.id %}" class="btn btn-secondary">Annuler</a>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {% elif title == 'Create' %}
+        <!-- Formulaire de creation d'un utilisateur -->
+        <div class="row clearfix">
+            <div class="col-lg-8 col-md-12">
+                <div class="card">
+                    <div class="header">
+                        <h2>Créer un nouvel utilisateur</h2>
+                    </div>
+                    <div class="body">
+                        <form method="post" enctype="multipart/form-data">
+                            {% csrf_token %}
+                            {{ form.as_p }}
+                            <button type="submit" class="btn btn-success">Créer</button>
+                            <a href="{% url 'admin_user' user.id %}" class="btn btn-secondary">Annuler</a>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {% elif title == 'Change Password' %}
+        <!-- Formulaire de changement de mot de passe -->
+        <div class="row clearfix">
+            <div class="col-lg-8 col-md-12">
+                <div class="card">
+                    <div class="header">
+                        <h2>Changer le mot de passe</h2>
+                    </div>
+                    <div class="body">
+                        <form method="post">
+                            {% csrf_token %}
+                            <div class="form-group">
+                                <label for="old_password">Ancien mot de passe</label>
+                                <input type="password" name="old_password" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="new_password">Nouveau mot de passe</label>
+                                <input type="password" name="new_password" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="confirm_password">Confirmer le nouveau mot de passe</label>
+                                <input type="password" name="confirm_password" class="form-control" required>
+                            </div>
+                            {% if error %}
+                            <div class="alert alert-danger">{{ error }}</div>
+                            {% endif %}
+                            <button type="submit" class="btn btn-success">Changer le mot de passe</button>
+                            <a href="{% url 'admin_user' user.id %}" class="btn btn-secondary">Annuler</a>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
