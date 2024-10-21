@@ -37,7 +37,7 @@
                     <a href="{% url 'admin' %}"><i class="icon-home"></i></a>
                   </li>
                   <li class="breadcrumb-item">
-                    <a href="{% url 'admin_job_offers' %}">Campagnes</a>
+                    <a href="{% url 'admin_volontaires' %}">Campagnes</a>
                   </li>
                 </ul>
                 <a href="{% url 'create_volontaire' %}" class="btn btn-sm btn-primary">Creer une campagne</a>
@@ -57,9 +57,15 @@
                                 <small>{{ offer.dateEmission }}</small> || {{ offer.candidatures.count }} candidatiures
                             </p>
                             <p class="text">{{ offer.description|safe|truncatechars:400 }}</p>
+                            {% if cat == 'Offre' %}
                             <a class="btn btn-primary icon-eye mx-2" href="{% url 'admin_job_offer' offer.id %}"></a>
                             <a class="btn btn-warning icon-note mx-1" href="{% url 'job_offer_update' offer.id %}"></a>
                             <a class="btn btn-danger icon-trash mx-1" href="{% url 'job_offer_delete' offer.id %}"></a>
+                            {% else %}
+                            <a class="btn btn-primary icon-eye mx-2" href="{% url 'admin_volontaire' offer.id %}"></a>
+                            <a class="btn btn-warning icon-note mx-1" href="{% url 'edit_volontaire' offer.id %}"></a>
+                            <a class="btn btn-danger icon-trash mx-1" href="{% url 'job_offer_delete' offer.id %}"></a>
+                            {% endif %}
                         </div>
                     </div>                        
                 </div>
@@ -135,7 +141,7 @@
                     <li class="breadcrumb-item"><a href="{% url 'admin_volontaires' %}">Campagnes</a></li>
                     <li class="breadcrumb-item active">{{ offer.poste|truncatechars:10 }} </li>
                 </ul>
-                <a href="{% url 'create_offer' %}" class="btn btn-sm btn-primary" title="">Nouvel offre</a>
+                <a href="{% url 'create_offer' %}" class="btn btn-sm btn-primary" title="">Nouvelle Campagne</a>
             </div>
         </div>
         {% endif %}

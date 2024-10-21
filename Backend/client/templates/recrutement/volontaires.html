@@ -56,6 +56,12 @@
                         <a href="{% url 'volontaire' offer.id %}" class="button">En savoir plus</a>
                     </div>
                 </div>
+                {% empty %}
+                <div class="col-md-12">
+                    <div class="alert alert-info">
+                        <p>Aucune offre de bénévolat disponible pour le moment.</p>
+                    </div>
+                </div>
                 {% endfor %}
             </div>
         </div>

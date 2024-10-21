@@ -372,7 +372,7 @@ def admin_volontaire(request, id):
     offer = get_object_or_404(JobOffer, id=id)
     cat = 'Volontaire'
     title = 'Offre'
-    return render(request, 'admin/volontaire.html', {'offer': offer, 'title': title, 'cat': cat})
+    return render(request, 'admin/job_offer.html', {'offer': offer, 'title': title, 'cat': cat})
 
 def volontaire_create(request):
     title = 'Create'
