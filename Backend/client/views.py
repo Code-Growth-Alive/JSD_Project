@@ -201,8 +201,8 @@ def testimonies(request):
 
 def add_testimony(request):
     if request.method == 'POST':
-        nom = request.POST['name']
-        content = request.POST['content']
+        nom = request.POST.get('name')
+        content = request.POST.get('content')
         if nom and content:
             Testimony.objects.create(anonymous=nom, content=content)
             return redirect(reverse('testimonies'))

@@ -61,8 +61,8 @@
 <section class="section p-90">
     <div class="container">
         <div class="row">
-            <div class="comment-box">
-                <div class="comment-box-inner">
+            <div class="">
+                <div class="inner">
                     <ul class="comment-list">
                         {% for test in testimonies %}
                         <li class="comment">
@@ -79,17 +79,18 @@
                             </article>
                         </li>
                         {% empty %}
-                        <br>
-                        <p>Pas des témoignages !</p>
+                        <li>Pas des témoignages !</l>
                         {% endfor %}
                     </ul>
                 </div>
                 <div class="input-comment">
                     <h4 class="border-title-h4">Témoigner</h4>
-                    <form class="comment-form" method="POST" action="{% url 'add_comment' article.id %}">
+                    <form class="comment-form" method="POST" action="{% url 'add_testimony' %}">
                         {% csrf_token %} 
-                        <input type="text" name="name" placeholder="Nom*" class="input" required/>
-                        <textarea id="comment-reply" rows="7" placeholder="Commentaire*" name="content" required></textarea>
+                        {% if not user.is_authenticated %}
+                        <input type="text" name="name" placeholder="Nom*" class="input"/>
+                        {% endif %}
+                        <textarea id="comment-reply" rows="3" placeholder="Faites nous par de votre témoignage ici ...." name="content" required></textarea>
                         <button type="submit" class="button">Envoyer</button>
                     </form>
                 </div>
