@@ -84,7 +84,7 @@
                         
                         <a href="{% url 'update_user' user.id %}" class="btn btn-warning">Modifier le profil</a>
                         {% if request.user == user %}
-                        <a href="{% url 'change_password' user.id %}" class="btn btn-primary">Changer le mot de passe</a>
+                        <a href="{% url 'change_password' %}" class="btn btn-primary">Changer le mot de passe</a>
                         {% endif %}
                     </div>
                 </div>

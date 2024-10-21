@@ -100,10 +100,10 @@ def delete_user(request, id):
     user.delete()
     return redirect('admin_users')
 
-def update(request):
+def update(request, id):
     title = 'Update'
     submitted = False
-    user = request.user
+    user = User.objects.get(id=id)
     
     if request.method == "POST":
         form = UserForm(request.POST, request.FILES, instance=user)
