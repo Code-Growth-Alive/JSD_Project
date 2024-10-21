@@ -136,4 +136,3 @@ def admin_user(request, id):
     title = 'User'
     user = User.objects.get(id=id)
     return render(request, 'admin/user.html', {'user': user, 'title': title})
-

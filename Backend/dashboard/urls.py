@@ -1,6 +1,7 @@
 from django.urls import path, include
 from .views import *
 from recrutement.views import *
+from user.views import *
 
 urlpatterns = [
     path('', admin_view, name='admin'),
@@ -21,6 +22,7 @@ urlpatterns = [
     path('add_bailleur/', add_bailleur, name='add_bailleur'),
     path('download_report/<int:id>/', download_report, name='download_report'),
     path('delete_bailleur/<int:bailleur_id>/', delete_bailleur, name='delete_bailleur'),
+    # job submission
     path('job_submissions/<int:id>/', job_submission_offer, name='admin_job_submission_offer'),
     path('job_submission/<int:id>/', job_submission, name='admin_job_submission'),
     path('job_submission/<int:id>/accept/', accepter_candidature, name='accepter_candidature'),
@@ -29,23 +31,34 @@ urlpatterns = [
     path('job_submissions/accept/<int:id>/', job_submission_offer_accept, name='accept_submissions'),
     path('job_submissions/refuse/<int:id>/', job_submission_offer_attente, name='attente_submissions'),
     path('job_submissions/waiting/<int:id>/', job_submission_offer_delete, name='refuse_submissions'),
+    # job offers
     path('job_offer/create/', job_offer_create, name='create_offer'),
     path('job_offer/<int:id>/update/', job_offer_update, name='job_offer_update'),
     path('job_offer/delete/<int:id>/', job_offer_delete, name='job_offer_delete'),
     path('job_offer/achived/<int:id>/', job_offer_archive, name='job_offer_archive'),
     path('job_offers', job_offers, name='admin_job_offers'),
     path('job_offer/<int:id>/', job_offer, name='admin_job_offer'),
+    # volontaires
     path('volontaire/<int:id>/', admin_volontaire, name='admin_volontaire'),
     path('volontaires/', admin_volontaires, name='admin_volontaires'),
     path('volontaire/create/', volontaire_create, name='create_volontaire'),
     path('volontaire/<int:id>/update/', volontaire_update, name='edit_volontaire'),
     path('volontaire/<int:id>/delete/', volontaire_delete, name='delete_volontaire'),
     path('volontaire/<int:id>/archive/', archive_volontaire, name='archive_volontaire'),
+    # newsletter
     path('newsletter/', newsletters, name='newsletters'),
+    # donations
     path('donations/', view_donations, name='donations'),
     path('donation/<int:id>/', view_donation, name='donation'),
     path('donation/create/', create_donation, name='create_donation'),
     path('donation/<int:id>/validate/', validate_donation, name='validate_donation'),
     path('donations/validate/', valide_donations, name='validate_donations'),
     path('donations/unvalidate/', unvalide_donations, name='unvalidate_donations'),
+    # users
+    path('users/', admin_users, name='admin_users'),
+    path('user/<int:id>/', admin_user, name='admin_user'),
+    path('user/create/', create_user, name='create_user'),
+    path('user/<int:id>/update/', update, name='update_user'),
+    path('user/<int:id>/delete/', delete_user, name='delete_user'),
+    path('user/<int:id>/change_password/', change_password, name='change_password'),
 ]
