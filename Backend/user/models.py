@@ -20,11 +20,13 @@ class Testimony(models.Model):
     
     class Meta:
         ordering = ['-created_at']
+        verbose_name = 'Témoignage'
+        verbose_name_plural = 'Témoignages'
         
 class Equipe(User):
     
     password = None
     class Meta:
         proxy = True
-        verbose_name = 'Equipe'
+        verbose_name = "Membre de l'équipe"
         verbose_name_plural = 'Equipe'
