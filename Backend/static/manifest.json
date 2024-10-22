@@ -1,0 +1,22 @@
+{
+    "short_name": "JSD",
+    "name": "JSD - Gands Lacs",
+    "icons": [
+      {
+        "src": "images/logo.png",
+        "sizes": "192x192",
+        "type": "image/png"
+      },
+      {
+        "src": "images/logo.png",
+        "sizes": "512x512",
+        "type": "image/png"
+      }
+    ],
+    "start_url": "/",
+    "background_color": "#33a8ff",
+    "theme_color": "#0f1b25",
+    "display": "fullscreen",
+    "orientation": "portrait"
+  }
+  
