@@ -38,15 +38,6 @@
 
     <body>
         <header class="header">
-            <div class="header-top">
-                <div class="container">
-                    <div class="row">
-                        <div class="logo">
-                            <a href="{% url 'home' %}"><img src="{% static 'images/logo.png' %}" alt="JSD Grands lacs"></a>
-                        </div>
-                    </div>
-                </div>
-            </div>
 			      <div class="mainmenu-area" id="menu-fixed">
 				      <div class="container">
 				      	<div class="row">
@@ -196,7 +187,7 @@
             </div>
         </footer>
 
-        <script src="https://code.jquery.com/jquery-1.12.0.min.js"></script>
+        <script src="{% static 'vendor/jquery/jquery.js' %}"></script>
         <script src="{% static 'js/bootstrap.min.js' %}"></script>
         <script src="{% static 'js/circle.progress.js' %}"></script>
         <script src="{% static 'js/TimeCircles.js' %}"></script>
