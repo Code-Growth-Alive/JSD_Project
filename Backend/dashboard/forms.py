@@ -34,9 +34,9 @@ class ProjetForm(forms.ModelForm):
 class PartenaireForm(forms.ModelForm):
     class Meta:
         model = Partenaire
-        fields = ['nom', 'description', 'logo']
+        fields = ['nom', 'lien', 'logo']
         widgets = {
-            'description': SummernoteWidget(),
+            'lien': forms.TextInput(attrs={'class': 'form-control'}),
             'nom': forms.TextInput(attrs={'class': 'form-control'}),
             'logo': forms.FileInput(attrs={'type':"file", 'class':"dropify", 'data-allowed-file-extensions':"jpg jpeg png", 'name':"logo"}),
         }

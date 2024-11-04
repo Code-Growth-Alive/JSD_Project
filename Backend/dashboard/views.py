@@ -487,5 +487,4 @@ def edit_partenaire(request, id):
     
     return render(request, 'admin/bailleurs.html', {'title': title, 'form': form, 'submitted': submitted})
 
-def bailleur(request, id):
-    
+def partenaire(request, id):
