@@ -23,6 +23,7 @@ urlpatterns = [
     path('add_bailleur/', add_bailleur, name='add_bailleur'),
     path('download_report/<int:id>/', download_report, name='download_report'),
     path('delete_bailleur/<int:bailleur_id>/', delete_bailleur, name='delete_bailleur'),
+    path('get_reports/', get_reports, name='get_reports'),
     # job submission
     path('job_submissions/<int:id>/', job_submission_offer, name='admin_job_submission_offer'),
     path('job_submission/<int:id>/', job_submission, name='admin_job_submission'),

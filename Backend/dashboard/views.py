@@ -352,15 +352,20 @@ def edit_projet(request, id):
     
     return render(request, 'admin/create.html', {'title': title, 'form': form, 'submitted': submitted})
 
-def add_report(request, id):
+def add_report(request, id, art):
     projet = get_object_or_404(Projet, id=id)
-    
+    projet.add_publication(art)
     
     next_url = request.GET.get('next', None)
     if next_url:
         return HttpResponseRedirect(next_url)
     else:
         return redirect('admin_projets')
+    
+def get_reports(request):
+    reports = Article.objects.filter(categories='Rapport')
+    reports_data = list(reports.values())  
+    return JsonResponse(reports_data, safe=False)
 
 def delete_report(request, id):
     report = get_object_or_404(Article, id=id)
