@@ -393,9 +393,10 @@ def download_report(request, id):
     response['Content-Disposition'] = f"attachment; filename={filename}"
     return response
 
-def delete_bailleur(request, bailleur_id):
+def delete_bailleur(request, id, bailleur_id):
+    projet = get_object_or_404(Projet, id=id)
     bailleur = get_object_or_404(Partenaire, id=bailleur_id)
-    bailleur.delete()
+    projet.unlink_bailleur(bailleur)
     return redirect('home')
 
 def newsletters(request):
