@@ -13,8 +13,9 @@
             <div class="col-md-6 col-sm-12 text-right">
                 <ul class="breadcrumb">
                     <li class="breadcrumb-item"><a href="{% url 'admin' %}"><i class="icon-home"></i></a></li>
-                    <li class="breadcrumb-item active">Gestion des bailleurs</li>
+                    <li class="breadcrumb-item active"><a href="{% url 'admin_partenaires' %}">Bailleurs</a></li>
                 </ul>
+                <a href="{% url 'create_partenaire' %}" class="btn btn-primary">Nouveau Bailleur</a>
             </div>
         </div>
     </div>
@@ -35,19 +36,22 @@
                             <table class="table table-hover dataTable js-exportable" id="DataTables_Table_1">
                                 <thead>
                                     <tr>
+                                        <th>Logo</th>
                                         <th>Nom</th>
-                                        <th>Date de création</th>
+                                        <th>Lien</th>
                                         <th>Actions</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     {% for bailleur in bailleurs %}
                                     <tr>
+                                        <td><img src="{{ bailleur.logo.url }}" alt="{{ bailleur.nom }}" style="height: 50px;"></td>
                                         <td>{{ bailleur.nom }}</td>
-                                        <td>{{ bailleur.created_at|date:"d M Y" }}</td>
+                                        <td>{{ bailleur.lien }}</td>
                                         <td>
+                                            <a href="{{ bailleur.lien }}" class="btn btn-success btn-sm">Visiter</a>
                                             <a href="{% url 'edit_partenaire' bailleur.id %}" class="btn btn-info btn-sm">Modifier</a>
-                                            <a href="{% url 'delete_partenaire' bailleur.id %}" class="btn btn-danger btn-sm" onclick="return confirm('Voulez-vous vraiment supprimer ce bailleur ?')">Supprimer</a>
+                                            <a href="{% url 'delete_partenaire' bailleur.id %}" class="btn btn-danger btn-sm" onclick="return confirm('Voulez-vous vraiment supprimer ?')">Supprimer</a>
                                         </td>
                                     </tr>
                                     {% empty %}
@@ -98,6 +102,7 @@
                             {% csrf_token %}
                             {{ form.as_p }}
                             <button type="submit" class="btn btn-primary">Mettre à jour</button>
+                            <a href="{% url 'admin_partenaires' %}" class="btn btn-warning">Annuler</a>
                         </form>
                         {% if submitted %}
                             <div class="alert alert-success mt-3">Le bailleur a été mis à jour avec succès.</div>
