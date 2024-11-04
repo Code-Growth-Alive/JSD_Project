@@ -64,8 +64,8 @@ from django.utils.text import slugify
 
 class Partenaire(models.Model):
     nom = models.CharField(max_length=256)
-    lien = models.URLField()
-    logo = models.ImageField(upload_to='logos')
+    lien = models.URLField(blank=True)
+    logo = models.ImageField(upload_to='logos', default='thumbnails_profil/default.jpg')
 
     def __str__(self):
         return self.nom
@@ -83,7 +83,7 @@ class Projet(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     nom = models.CharField(max_length=256)
     description = models.TextField()
-    bailleurs = models.ManyToManyField(Partenaire, related_name='projets', blank=True)
+    bailleurs = models.ManyToManyField(Partenaire, related_name='projet', blank=True)
     publication = models.OneToOneField('Article', related_name='projet', on_delete=models.SET_NULL, null=True, blank=True)
     short = models.CharField(max_length=400, default='Aucun contenu disponible')
 

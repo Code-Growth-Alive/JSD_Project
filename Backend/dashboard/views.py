@@ -275,7 +275,7 @@ def admin_projets(request):
 def admin_projet(request, id):
     title = 'Projet'
     projet = Projet.objects.get(id=id)
-    bailleurs = projet.bailleurs
+    bailleurs = Partenaire.objects.filter(projet=projet)
     
     
     context = {

@@ -61,7 +61,12 @@
     <div class="sidebar-scroll">
       <div class="user-account">
         <div class="user_div">
-          <img src="{% static 'images/user.png' %}" class="user-photo" alt="User Profile Picture" />
+          {% if request.user %}
+          <img src="{{ request.user.thumbnail.url }}" class="user-photo" alt="{{ request.user.username }}"/>
+          {% else %}
+          <img src="{% static 'images/default.jpg' %}" class="user-photo" alt="User Profile Picture"/>
+          {% endif %}
+          
         </div>
         <div class="dropdown">
                 <span>Bienvenue,</span>

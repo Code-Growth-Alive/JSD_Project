@@ -12,6 +12,7 @@ urlpatterns = [
     path('create_article/', create_article, name='create_article'),
     path('article/<int:id>/', admin_article, name='admin_article'),
     path('search/', search_articles, name='search_articles'),
+    # projets
     path('projet/<int:id>/', admin_projet, name='admin_projet'),
     path('create_projet/', create_projet, name='create_projet'),
     path('edit_projet/<int:id>', edit_projet, name='edit_projet'),
@@ -67,4 +68,6 @@ urlpatterns = [
     path('validate_testimony/<int:id>/', validate_testimony, name='validate_testimony'),
     path('unvalidate_testimony/<int:id>/', unvalidate_testimony, name='unvalidate_testimony'),
     path('delete_testimony/<int:id>/', delete_testimony, name='delete_testimony'),
+    # bailleurs
+    
 ]

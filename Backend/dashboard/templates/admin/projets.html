@@ -155,11 +155,11 @@
                             {% for com in bailleurs %}
                             <li class="list-item d-flex flex-row mb-3">
                                 <div class="icon-box align-self-center mr-3">
-                                  {{ com.logo }}
+                                  <img src="{{ com.logo.url }}" alt="{{ com.nom }}" style="height: 40px;">
                                 </div>
-                                <div class="text-box flex-grow-1">
-                                  <h5 class="m-b-0">{{ com.name }}</h5>
-                                  <p class="text-muted">{{ com.description }}</p>
+                                <div class="text-box flex-row-1">
+                                  <h5 class="m-b-0">{{ com.nom }}</h5>
+                                  <p class="text-muted">{{ com.lien }}</p>
                                 </div>
                             </li>
                             {% empty %}

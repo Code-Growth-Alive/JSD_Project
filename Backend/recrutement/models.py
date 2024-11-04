@@ -16,7 +16,8 @@ class JobOffer(models.Model):
     archive = models.BooleanField(default=False)
     categorie = models.CharField(max_length=100, choices=[
             ('Volontaire', 'Volontaire'),
-            ('Emploi', 'Emploi')
+            ('Emploi', 'Emploi'),
+            ('Offre', 'Offre')
         ],
         default='Emploi')
     
