@@ -439,3 +439,5 @@ def unvalide_donations(request):
     title = 'Donations'
     donations = Donation.objects.filter(valide=False)
     return render(request, 'admin/donations.html', {'donations': donations, 'title': title})
+
+def 

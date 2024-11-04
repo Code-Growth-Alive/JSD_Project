@@ -30,3 +30,13 @@ class ProjetForm(forms.ModelForm):
             'publication': forms.Select(attrs={'class': 'form-control'}),
             'bailleurs': forms.CheckboxSelectMultiple(attrs={'class':"multiselect", 'multiple':"multiple"})
         }
+        
+class PartenaireForm(forms.ModelForm):
+    class Meta:
+        model = Partenaire
+        fields = ['nom', 'description', 'logo']
+        widgets = {
+            'description': SummernoteWidget(),
+            'nom': forms.TextInput(attrs={'class': 'form-control'}),
+            'logo': forms.FileInput(attrs={'type':"file", 'class':"dropify", 'data-allowed-file-extensions':"jpg jpeg png", 'name':"logo"}),
+        }
