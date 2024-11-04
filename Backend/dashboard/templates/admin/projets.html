@@ -128,11 +128,10 @@
                             </p>
                             <p class="text">{{ projet.description|safe }}</p>
                             {% if projet.publication %}
-                                {% if %}
-                                    
+                                {% if projet.publication.document %}
+                                <p><a href="{{ projet.publication.document.url }}"><i class="fa fa-download">Télécharger le rappor</i></a></p>
                                 {% endif %}
                             {% endif %}
-                            <p><a href="">Télécharger le rapport</a></p>
                             <hr>
                             <div>
                                 {% if projet.images.all %}
@@ -158,15 +157,16 @@
                     <div class="body">
                         <ul class="comment-reply list-unstyled">
                             {% for com in bailleurs %}
-                            <li class="list-item d-flex flex-row mb-3">
+                            <li class="col-10 list-item d-flex flex-row mb-3">
                                 <div class="icon-box align-self-center mr-3">
                                   <img src="{{ com.logo.url }}" alt="{{ com.nom }}" style="height: 40px;">
                                 </div>
                                 <div class="text-box flex-row-1">
                                   <h5 class="m-b-0">{{ com.nom }}</h5>
-                                  <p class="text-muted">{{ com.lien }} <a href="{{ com.lien }}"><i class="fa-thin fa-square-up-right"></i></a></p>
+                                  <p class="text-muted">{{ com.lien }} <a href="{{ com.lien }}"><i class="fa fa-square-up-right"></i></a></p>
                                 </div>
                             </li>
+                            <a href="{% url 'delete_bailleur' com.id %}" class="col-2 btn btn-danger" onclick="confirm('Voulez-vous vraiment supprimer ce bailleur sur ce projet ?')"><i class="fa fa-trash"></i></a>
                             {% empty %}
                             Pas de bailleurs assignés à ce projet !
                             {% endfor %}

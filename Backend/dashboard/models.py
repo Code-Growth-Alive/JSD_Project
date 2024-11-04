@@ -102,6 +102,7 @@ class Projet(models.Model):
     def add_publication(self, art):
         if not self.publication:
             self.publication = art
+            self.save()
     
 
     class Meta:
