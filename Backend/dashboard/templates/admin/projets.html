@@ -129,7 +129,7 @@
                             <p class="text">{{ projet.description|safe }}</p>
                             {% if projet.publication %}
                                 {% if projet.publication.document %}
-                                <p><a href="{{ projet.publication.document.url }}"><i class="fa fa-download">Télécharger le rappor</i></a></p>
+                                <p><a href="{% url 'download_report' projet.publication.id %}"><i class="fa fa-download">Télécharger le rappor</i></a></p>
                                 {% endif %}
                             {% endif %}
                             <hr>
