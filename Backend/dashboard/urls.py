@@ -65,9 +65,12 @@ urlpatterns = [
     # testimonies
     path('testimonies/', testimonies, name='admin_testimonies'),
     path('testimony/<int:id>/', testimony, name='admin_testimony'),
-    path('validate_testimony/<int:id>/', validate_testimony, name='validate_testimony'),
-    path('unvalidate_testimony/<int:id>/', unvalidate_testimony, name='unvalidate_testimony'),
-    path('delete_testimony/<int:id>/', delete_testimony, name='delete_testimony'),
+    path('testimony/validate/<int:id>/', validate_testimony, name='validate_testimony'),
+    path('testimony/unvalidate/<int:id>/', unvalidate_testimony, name='unvalidate_testimony'),
+    path('testimony/delete/<int:id>/', delete_testimony, name='delete_testimony'),
     # bailleurs
-    
+    path('bailleurs/', partenaires, name='admin_partenaires'),
+    path('bailleur/create/', create_partenaire, name='create_partenaire'),
+    path('bailleur/delete/<int:id>/', delete_bailleur, name='delete_partenaire'),
+    path('bailleur/edit/<int:id>/', edit_partenaire, name='edit_partenaire'),
 ]
