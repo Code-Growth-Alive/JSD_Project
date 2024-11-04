@@ -4,7 +4,7 @@ import mimetypes
 from django.shortcuts import render, redirect, get_object_or_404
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 from .models import Article, Comment, ArticleImage, Partenaire, Projet, ProjetImage, Donation
-from .forms import ArticleForm, ProjetForm
+from .forms import ArticleForm, ProjetForm, PartenaireForm
 from recrutement.models import JobOffer, JobSubmission
 from django.contrib.auth.decorators import login_required
 from django.db.models import Q
@@ -440,4 +440,28 @@ def unvalide_donations(request):
     donations = Donation.objects.filter(valide=False)
     return render(request, 'admin/donations.html', {'donations': donations, 'title': title})
 
-def 
+def create_partenaire(request):
+    title = 'Create'
+    submitted = False
+    
+    if request.method == 'POST':
+        form = PartenaireForm(request.POST, request.FILES)
+        
+        if form.is_valid():
+            partenaire = form.save(commit=False)
+            partenaire.save()
+            
+            submitted = True
+            next_url = request.GET.get('next', None)
+            if next_url:
+                return HttpResponseRedirect(next_url)
+            else:
+                return redirect('home')
+    
+    else:
+        form = PartenaireForm()
+    
+    return render(request, 'admin/bailleurs.html', {'title': title, 'form': form, 'submitted': submitted})
+
+def edit_partenaire(request, id):
+    

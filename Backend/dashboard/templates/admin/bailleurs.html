@@ -1,0 +1,108 @@
+{% extends "admin/main.html" %}
+{% load static %}
+
+{% block title %}Admin - Bailleurs{% endblock %}
+
+{% block main %}
+<div id="main-content">
+    <div class="block-header">
+        <div class="row clearfix">
+            <div class="col-md-6 col-sm-12">
+                <h2>Gestion des Témoignages</h2>
+            </div>
+            <div class="col-md-6 col-sm-12 text-right">
+                <ul class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{% url 'admin' %}"><i class="icon-home"></i></a></li>
+                    <li class="breadcrumb-item active">Gestion des Témoignages</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid">
+        {% if title == 'Testimonies' %}
+        <!-- Vue Liste des Témoignages -->
+        <div class="row clearfix">
+            <div class="col-lg-12 col-md-12">
+                <div class="card">
+                    <div class="header">
+                        <h2>Témoignages reçus
+                            <small>Vue d'ensemble de tous les témoignages soumis</small>
+                        </h2>
+                    </div>
+                    <div class="body">
+                        <div class="table-responsive">
+                            <table class="table table-hover dataTable js-exportable" id="DataTables_Table_1">
+                                <thead>
+                                    <tr>
+                                        <th>Auteur</th>
+                                        <th>Contenu</th>
+                                        <th>Date de soumission</th>
+                                        <th>Statut</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for testimony in testimonies %}
+                                    <tr>
+                                        <td>{% if testimony.anonymous %} {{ testimony.anonymous }} {% else %} {{ testimony.user.username }} {% endif %}</td>
+                                        <td>{{ testimony.content|truncatechars:25 }}</td>
+                                        <td>{{ testimony.created_at|date:"d M Y" }}</td>
+                                        <td>
+                                            {% if testimony.validate %}
+                                                <span class="badge badge-success">Validé</span>
+                                            {% else %}
+                                                <span class="badge badge-warning">Non validé</span>
+                                            {% endif %}
+                                        </td>
+                                        <td>
+                                            <a href="{% url 'admin_testimony' testimony.id %}" class="btn btn-info btn-sm">Voir</a>
+                                            {% if not testimony.validate %}
+                                                <a href="{% url 'validate_testimony' testimony.id %}" class="btn btn-success btn-sm">Valider</a>
+                                            {% else %}
+                                                <a href="{% url 'unvalidate_testimony' testimony.id %}" class="btn btn-warning btn-sm">Invalider</a>
+                                            {% endif %}
+                                            <a href="{% url 'delete_testimony' testimony.id %}" class="btn btn-danger btn-sm" onclick="return confirm('Voulez-vous vraiment supprimer ce témoignage ?')">Supprimer</a>
+                                        </td>
+                                    </tr>
+                                    {% empty %}
+                                    <tr>
+                                        <td colspan="5" class="text-center">Aucun témoignage disponible</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {% elif title == 'Testimony' %}
+        <!-- Vue Détail d'un Témoignage -->
+        <div class="row clearfix">
+            <div class="col-lg-8 col-md-12">
+                <div class="card">
+                    <div class="header">
+                        <h2>Détail du Témoignage</h2>
+                    </div>
+                    <div class="body">
+                        <p><strong>Auteur :</strong>{% if testimony.anonymous %} {{ testimony.anonymous }} {% else %} {{ testimony.user.username }} {% endif %}</p>
+                        <p><strong>Date de soumission :</strong> {{ testimony.created_at|date:"d M Y" }}</p>
+                        <p><strong>Contenu :</strong> {{ testimony.content }}</p>
+                        
+                        {% if not testimony.validate %}
+                            <a href="{% url 'validate_testimony' testimony.id %}" class="btn btn-success">Valider le témoignage</a>
+                        {% else %}
+                            <a href="{% url 'unvalidate_testimony' testimony.id %}" class="btn btn-warning">Invalider le témoignage</a>
+                        {% endif %}
+                        <a href="{% url 'delete_testimony' testimony.id %}" class="btn btn-danger" onclick="return confirm('Voulez-vous vraiment supprimer ce témoignage ?')">Supprimer</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
