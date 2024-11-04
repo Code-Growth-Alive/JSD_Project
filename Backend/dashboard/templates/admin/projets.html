@@ -43,7 +43,7 @@
                             <p class="text">{{ projet.description|safe|truncatechars:200 }}</p>
                             <a class="btn btn-primary icon-eye mx-2" href="{% url 'admin_projet' projet.id %}"></a>
                             <a class="btn btn-warning icon-note mx-1" href="{% url 'edit_projet' projet.id %}"></a>
-                            <a class="btn btn-danger icon-trash mx-1" href="{% url 'delete_projet' projet.id %}" onclick="return confirm('Voulez-vous vraiment continuez ?')"></a>></a>
+                            <a class="btn btn-danger icon-trash mx-1" href="{% url 'delete_projet' projet.id %}" onclick="return confirm('Voulez-vous vraiment continuez ?')"></a></a>
                         </div>
                     </div>                        
                 </div>
@@ -129,7 +129,7 @@
                             <p class="text">{{ projet.description|safe }}</p>
                             {% if projet.publication %}
                                 {% if projet.publication.document %}
-                                <p><a href="{% url 'download_report' projet.publication.id %}"><i class="fa fa-download">Télécharger le rappor</i></a></p>
+                                <p><a href="{% url 'download_report' projet.publication.id %}"><i class="fa fa-download">Télécharger le rapport</i></a></p>
                                 {% endif %}
                             {% endif %}
                             <hr>

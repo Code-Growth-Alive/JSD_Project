@@ -31,6 +31,10 @@ class ProjetForm(forms.ModelForm):
             'bailleurs': forms.CheckboxSelectMultiple(attrs={'class':"multiselect", 'multiple':"multiple"})
         }
         
+    def __init__(self, *args, **kwargs):
+        super(ProjetForm, self).__init__(*args, **kwargs)
+        self.fields['publication'].queryset = Article.objects.filter(categories='Rapport')
+        
 class PartenaireForm(forms.ModelForm):
     class Meta:
         model = Partenaire
