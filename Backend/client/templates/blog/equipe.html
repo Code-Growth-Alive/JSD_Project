@@ -7,6 +7,7 @@
 {% block content %}
 
 {% if title == 'Equipe' %}
+<!-- Breadcrumb Section -->
 <section class="breadcrumb-section">
     <div class="section-overlay">
         <div class="container">
@@ -21,28 +22,30 @@
     </div>
 </section>
 
-<section class="section p-90 team-list">
+<!-- Team List Section -->
+<section class="section py-5 team-list">
     <div class="container">
-        <div class="row">
+        <div class="row justify-content-center">
             {% for test in users %}
-            <div class="col-md-3 col-sm-4 col-xs-12 mb-2">
-                <div class="card text-center border-primary" style="max-width: 300px; border: 1px solid #007bff; border-radius: 5%; padding: 10px;">
-                    <div class="card-body">
-                        <img src="{{ test.thumbnail.url }}" class="card-img-top rounded-circle" alt="Photo de {{ test.first_name }}" style="height: 200px; width: 200px; object-fit: cover; margin: 0 auto;">
-                        <h4 class="card-title mt-3">{{ test.first_name }} {{ test.last_name }}</h4>
+            <div class="col-lg-3 col-md-4 col-sm-6 col-12 mb-4">
+                <div class="card text-center border-primary h-100">
+                    <div class="card-body mb-3">
+                        <img src="{{ test.thumbnail.url }}" class="card-img-top rounded-circle mx-auto mb-3" alt="Photo de {{ test.first_name }}" style="height: 150px; width: 150px; object-fit: cover;">
+                        <h4 class="card-title">{{ test.first_name }} {{ test.last_name }}</h4>
                         <p class="card-text">{{ test.titre }}</p>
                         <p class="card-text">Téléphone: {{ test.phone }}</p>
                         <hr>
-                        <p class="card-text">{{ test.description|truncatechars:100 }}</p> <!-- Limitation de la longueur du texte -->
+                        <p class="card-text">{{ test.description|truncatechars:100 }}</p> <!-- Truncate long text -->
                     </div>
                 </div>
             </div>
             {% empty %}
-            <p>Aucun utilisateur disponible...</p>
+            <p class="text-center">Aucun utilisateur disponible...</p>
             {% endfor %}
         </div>
     </div>
 </section>
+
 {% else %}
 <section class="breadcrumb-section">
     <div class="section-overlay">
