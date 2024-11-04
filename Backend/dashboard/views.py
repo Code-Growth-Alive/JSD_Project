@@ -464,4 +464,28 @@ def create_partenaire(request):
     return render(request, 'admin/bailleurs.html', {'title': title, 'form': form, 'submitted': submitted})
 
 def edit_partenaire(request, id):
+    title = 'Edit'
+    submitted = False
+    partenaire = get_object_or_404(Partenaire, id=id)
+    
+    if request.method == 'POST':
+        form = PartenaireForm(request.POST, request.FILES, instance=partenaire)
+        
+        if form.is_valid():
+            partenaire = form.save(commit=False)
+            partenaire.save()
+            
+            submitted = True
+            next_url = request.GET.get('next', None)
+            if next_url:
+                return HttpResponseRedirect(next_url)
+            else:
+                return redirect('home')
+    
+    else:
+        form = PartenaireForm(instance=partenaire)
+    
+    return render(request, 'admin/bailleurs.html', {'title': title, 'form': form, 'submitted': submitted})
+
+def bailleur(request, id):
     
