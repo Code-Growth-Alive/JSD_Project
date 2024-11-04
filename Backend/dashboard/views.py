@@ -487,4 +487,21 @@ def edit_partenaire(request, id):
     
     return render(request, 'admin/bailleurs.html', {'title': title, 'form': form, 'submitted': submitted})
 
-def partenaire(request, id):
+def partenaires(request, id):
+    title = 'Bailleurs'
+    bailleurs = Partenaire.objects.all()
+    
+    return render(request, 'admin/bailleurs.html', {'title': title, 'bailleurs': bailleurs})
+
+def delete_partenaire(request, id):
+    title = 'Delete'
+    bailleur = get_object_or_404(Partenaire, id=id)
+    bailleur.delete()
+    
+    next_url = request.GET.get('next', None)
+    if next_url:
+        return HttpResponseRedirect(next_url)
+    else:
+        return redirect('bailleurs')
+    
+    
