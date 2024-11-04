@@ -397,7 +397,11 @@ def delete_bailleur(request, id, bailleur_id):
     projet = get_object_or_404(Projet, id=id)
     bailleur = get_object_or_404(Partenaire, id=bailleur_id)
     projet.unlink_bailleur(bailleur)
-    return redirect('home')
+    next_url = request.GET.get('next', None)
+    if next_url:
+        return HttpResponseRedirect(next_url)
+    else:
+        return redirect('projet' , id)
 
 def newsletters(request):
     return render(request, 'admin/newsletter.html')
