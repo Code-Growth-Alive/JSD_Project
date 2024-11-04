@@ -487,7 +487,7 @@ def edit_partenaire(request, id):
     
     return render(request, 'admin/bailleurs.html', {'title': title, 'form': form, 'submitted': submitted})
 
-def partenaires(request, id):
+def partenaires(request):
     title = 'Bailleurs'
     bailleurs = Partenaire.objects.all()
     
