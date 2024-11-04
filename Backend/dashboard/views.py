@@ -353,6 +353,7 @@ def edit_projet(request, id):
     return render(request, 'admin/create.html', {'title': title, 'form': form, 'submitted': submitted})
 
 def add_report(request, id):
+    projet = get_object_or_404(Projet, id=id)
     
     
     next_url = request.GET.get('next', None)
