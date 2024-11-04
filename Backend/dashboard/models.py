@@ -86,6 +86,7 @@ class Projet(models.Model):
     bailleurs = models.ManyToManyField(Partenaire, related_name='projet', blank=True)
     publication = models.OneToOneField('Article', related_name='projet', on_delete=models.SET_NULL, null=True, blank=True)
     short = models.CharField(max_length=400, default='Aucun contenu disponible')
+    rapport = models.FileField(upload_to='rapports', blank=True, null=True)
 
     def __str__(self):
         return f'{self.nom} - {", ".join([bailleur.nom for bailleur in self.bailleurs.all()])}'
@@ -98,6 +99,9 @@ class Projet(models.Model):
 
     def get_bailleurs_count(self):
         return self.bailleurs.count()
+    
+    def add_rapport(self, rapport):
+        self.rapport = rapport
 
     class Meta:
         ordering = ('nom',)

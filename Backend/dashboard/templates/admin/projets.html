@@ -127,6 +127,11 @@
                                 <small>{{ projet.created_at.date }}</small>
                             </p>
                             <p class="text">{{ projet.description|safe }}</p>
+                            {% if projet.publication %}
+                                {% if %}
+                                    
+                                {% endif %}
+                            {% endif %}
                             <p><a href="">Télécharger le rapport</a></p>
                             <hr>
                             <div>
