@@ -103,6 +103,9 @@ class Projet(models.Model):
         if not self.publication:
             self.publication = art
             self.save()
+            
+    def unlink_bailleur(self, bailleur):
+        self.bailleurs.remove(bailleur)
     
 
     class Meta:
