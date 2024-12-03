@@ -100,6 +100,16 @@ app.post("/api/subscribe", (req, res) => {
   });
 });
 
+app.get("/api/users", (req, res)=>{
+  const query = "SELECT * FROM abonnes"
+  db.query(query, (err, results)=>{
+    if(err){
+      return res.status(500).json({Status: false, Erreur: "Erreur de la requête"})
+    }
+    return res.status(200).json({Result: results, nombre: results.length})
+  })
+})
+
 app.post("/api/send-newsletter", (req, res) => {
   const { subject, text } = req.body;
 
