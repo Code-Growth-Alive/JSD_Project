@@ -3239,10 +3239,10 @@ Footer Section - Footer Bottom
     width: 100%;
 }
 /*=================================
-22. Breadcrumb section
+22. Breadcrumb section°
 ==================================*/
 .breadcrumb-section {
-    background: url(../../images/breadcumb.jpg);
+    background: url(../images/logo.png) !important;
     background-size: cover;
     background-repeat: no-repeat;
     background-position: top center;
