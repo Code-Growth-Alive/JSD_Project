@@ -5,6 +5,7 @@ from user.views import *
 
 urlpatterns = [
     path('', admin_view, name='admin'),
+    # articles
     path('blog/', admin_blog_view, name='admin_blog'),
     path('articles_categories/<str:category>/', admin_articles_categories, name='admin_articles_categories'),
     path('edit_article/<int:id>', edit_article, name='edit_article'),
