@@ -39,15 +39,17 @@
                   </a>
                 </div>
                 <div class="col-lg-3 col-md-3 col-6">
-                  <div class="body">
-                    <i class="fa fa-list fa-2x"></i>
-                    {% if projects_number %}
-                    <h4>{{ projects_number }}</h4>
-                    {% else %}
-                    <h4>0</h4>
-                    {% endif %}
-                    <span>Projets</span>
-                  </div>
+                  <a href="{% url 'admin_projet' %}">
+                    <div class="body">
+                      <i class="fa fa-list fa-2x"></i>
+                      {% if projects_number %}
+                      <h4>{{ projects_number }}</h4>
+                      {% else %}
+                      <h4>0</h4>
+                      {% endif %}
+                      <span>Projets</span>
+                    </div>
+                  </a>
                 </div>
                 <div class="col-lg-3 col-md-3 col-6">
                   <div class="body">
