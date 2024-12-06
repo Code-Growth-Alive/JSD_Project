@@ -75,6 +75,9 @@ class Partenaire(models.Model):
 
     def get_projets_count(self):
         return self.projets.count()
+    
+    def get_projets(self):
+        return self.projets
 
     class Meta:
         ordering = ('nom',)
