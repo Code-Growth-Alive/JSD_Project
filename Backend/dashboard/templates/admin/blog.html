@@ -201,8 +201,11 @@
                                 {% endif %}
                             </div>
                             <hr>
-                            <a class="btn btn-warning icon-note mx-1" href="{% url 'edit_article' article.id %}"></a>
-                            <a class="btn btn-danger icon-trash mx-1" href="{% url 'delete_article' article.id %}"></a>
+                            <a class="btn btn-warning icon-note mx-1 p-2" href="{% url 'edit_article' article.id %}"></a>
+                            <a class="btn btn-danger icon-trash mx-1 p-2" href="{% url 'delete_article' article.id %}"></a>
+                            <a class="btn btn-secondary mx-1 p-1" href="{% url 'archiver_article' article.id %}">Archiver</a>
+                            <a class="btn btn-warning mx-1 p-1" href="{% url 'brouillon_article' article.id %}">Brouillon</a>
+                            <a class="btn btn-success mx-1 p-1" href="{% url 'terminer_article' article.id %}">Terminer</a>
                         </div>
                     </div>                        
                 </div>
