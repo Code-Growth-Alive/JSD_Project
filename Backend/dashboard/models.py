@@ -65,6 +65,7 @@ class Comment(models.Model):
     post = models.ForeignKey(Article, related_name='comments', on_delete=models.CASCADE)
     content = models.TextField()
     name = models.CharField(max_length=300)
+    
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
