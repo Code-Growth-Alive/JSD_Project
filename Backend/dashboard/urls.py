@@ -13,6 +13,9 @@ urlpatterns = [
     path('create_article/', create_article, name='create_article'),
     path('article/<int:id>/', admin_article, name='admin_article'),
     path('search/', search_articles, name='search_articles'),
+    path('archiver_article/<int:id>', archiver_article, name='archiver_article'),
+    path('terminer_article/<int:id>', terminer_article, name='terminer_article'),
+    path('brouillon_article/<int:id>', brouillon_article, name='brouillon_article'),
     # projets
     path('projet/<int:id>/', admin_projet, name='admin_projet'),
     path('create_projet/', create_projet, name='create_projet'),
