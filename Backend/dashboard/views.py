@@ -27,6 +27,8 @@ def admin_view(request):
     
     projets = Projet.objects.order_by('-created_at')[:10]
     
+    print(articles)
+    
     context = {
         'articles': articles,
         'comments': comments,
