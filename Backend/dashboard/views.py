@@ -19,10 +19,8 @@ categories = sorted(categories)
 def admin_view(request):
     articles = Article.objects.all()
     comments = Comment.objects.all()
-    likes = 0
-    for article in articles:
-        likes += article.likes
-        
+    bailleurs = Partenaire.objects.all().count()
+    
     projects_number = Projet.objects.all().count()
     articles_number = Article.objects.all().count()
     candidatures = JobSubmission.objects.all().count()
@@ -32,7 +30,7 @@ def admin_view(request):
     context = {
         'articles': articles,
         'comments': comments,
-        'likes': likes,
+        'bailleurs': bailleurs,
         'projects_number': projects_number,
         'articles_number': articles_number,
         'candidatures': candidatures,
