@@ -70,6 +70,14 @@ class Comment(models.Model):
 
     def __str__(self):
         return f"{self.post.title} - {self.name}"
+    
+    def activer(self):
+        self.valide = True
+        self.save()
+        
+    def desactiver(self):
+        self.valide = False
+        self.save()
 
     class Meta:
         ordering = ('-created_at',)

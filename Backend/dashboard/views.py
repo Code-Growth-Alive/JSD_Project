@@ -150,6 +150,17 @@ def brouillon_article(request, id):
     else:
         return redirect('admin_blog')
 
+def brouillon_comment(request, id):
+    comment = get_object_or_404(Comment, id=id)
+
+    comment.brouillon()
+    
+    next_url = request.GET.get('next', None)
+    if next_url:
+        return HttpResponseRedirect(next_url)
+    else:
+        return redirect('admin_blog')
+
 @login_required
 def create_article(request):
     title = 'Create'
