@@ -123,7 +123,7 @@
                   <tbody>
                     {% for article in articles %}
                     <tr role="row" class="odd">
-                      <td class="sorting_1">{{ article.title }}</td>
+                      <td class="sorting_1">{{ article.title|truncatechars:40 }}</td>
                       <td class="sorting_1">{{ article.categories }}</td>
                       <td class="">{{ article.likes }}</td>
                       {% if article.get_comment_count %}
@@ -193,7 +193,7 @@
                   <tbody>
                     {% for article in projets %}
                     <tr role="row" class="odd">
-                      <td class="sorting_1">{{ article.nom }}</td>
+                      <td class="sorting_1">{{ article.nom|truncatechars:40 }}</td>
                       <td class="sorting_1">{{ article.bailleurs }}</td>
                       <td class="">{{ article.publication }}</td>
                       <td class="sorting_1" >{{ article.created_at.date }}</td>
