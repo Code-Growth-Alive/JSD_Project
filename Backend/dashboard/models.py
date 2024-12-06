@@ -24,7 +24,7 @@ class Article(models.Model):
     
     short = models.CharField(max_length=400, default='Aucun contenu disponible')
     
-    statut = models.CharField(max_length=256, choices=[('Brouillon', 'Brouillon'), ('Archivée', 'Archivée'), ('Terminée', 'Terminée')], default='Terminée')
+    status = models.CharField(max_length=256, choices=[('Brouillon', 'Brouillon'), ('Archivée', 'Archivée'), ('Terminée', 'Terminée')], default='Terminée')
     
     def __str__(self):
         return self.title
@@ -43,15 +43,15 @@ class Article(models.Model):
         self.save()
         
     def archiver(self):
-        self.statut = 'Archivée'
+        self.status = 'Archivée'
         self.save()
         
     def terminer(self):
-        self.statut = 'Terminée'
+        self.status = 'Terminée'
         self.save()
         
     def brouillon(self):
-        self.statut = 'Brouillon'
+        self.status = 'Brouillon'
         self.save()
 
     class Meta:
