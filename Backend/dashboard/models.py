@@ -24,11 +24,13 @@ class Article(models.Model):
     
     short = models.CharField(max_length=400, default='Aucun contenu disponible')
     
+    statut = models.CharField(max_length=256, choices=[('Brouillon', 'Brouillon'), ('Archivée', 'Archivée'), ('Terminée', 'Terminée')], default='Terminée')
+    
     def __str__(self):
         return self.title
 
     def get_absolute_url(self):
-        return f"/{string_to_slug(self.title)}/"  # Use f-string for string formatting
+        return f"/{string_to_slug(self.title)}/"  
 
     def get_comment_count(self):
         return self.comments.count()
