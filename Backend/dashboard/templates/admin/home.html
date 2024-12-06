@@ -195,9 +195,7 @@
                     <tr role="row" class="odd">
                       <td class="sorting_1">{{ article.nom|truncatechars:40 }}</td>
                       <td class="sorting_1">
-                        {% for part in article.bailleurs %}
-                          {{ part }} 
-                        {% endfor %}
+                        En attente
                       </td>
                       <td class="">{{ article.publication }}</td>
                       <td class="sorting_1" >{{ article.created_at.date }}</td>
@@ -268,7 +266,6 @@
                       <td class="">{{ article.dateEmission }}</td>
                       <td class="sorting_1" >{{ article.deadline }}</td>
                       <td class="sorting_1" >{{ article.categorie }}</td>
-                      <td class="sorting_1" >{{ article.created_at.date }}</td>
                       <td>
                         <a href="{% url 'admin_job_offer' article.id %}" class="btn btn-success btn-sm icon-eye"></a>
                         <a href="{% url 'job_offer_update' article.id %}" class="btn btn-primary btn-sm icon-note"></a>
