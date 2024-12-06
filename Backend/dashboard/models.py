@@ -41,6 +41,18 @@ class Article(models.Model):
     def add_view(self):
         self.views += 1
         self.save()
+        
+    def archiver(self):
+        self.statut = 'Archivée'
+        self.save()
+        
+    def terminer(self):
+        self.statut = 'Terminée'
+        self.save()
+        
+    def brouillon(self):
+        self.statut = 'Brouillon'
+        self.save()
 
     class Meta:
         ordering = ('-created_at',)
