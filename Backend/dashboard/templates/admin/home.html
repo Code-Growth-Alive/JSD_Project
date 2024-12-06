@@ -398,9 +398,7 @@
                       <td class="sorting_1"><a href="{{ article.lien }}" style="text-decoration: none;" class="text-dark">{{ article.nom|truncatechars:40 }}</a></td>
                       <td class="sorting_1"><img src="{{ article.logo.url }}" alt="{{ article.nom }}" style="height: 40px;"></td>
                       <td class="sorting_1">
-                        {% for projet in article. %}
-                          
-                        {% endfor %}
+                        En attente
                       </td>
                       <td>
                         <a href="{% url 'edit_partenaire' article.id %}" class="btn btn-primary btn-sm icon-note"></a>

@@ -74,10 +74,10 @@ class Partenaire(models.Model):
         return f"/{slugify(self.nom)}/"
 
     def get_projets_count(self):
-        return self.projets.count()
+        return self.projet.count()
     
     def get_projets(self):
-        return self.projets
+        return self.projet
 
     class Meta:
         ordering = ('nom',)
