@@ -73,6 +73,8 @@ class Partenaire(models.Model):
     def get_absolute_url(self):
         return f"/{slugify(self.nom)}/"
 
+# ==> ERROR
+
     def get_projets_count(self):
         return self.projet.count()
     
