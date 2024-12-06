@@ -115,6 +115,18 @@ def delete_article(request, id):
         return redirect('admin_blog')
 
 @login_required
+def archiver_article(request, id):
+    article = get_object_or_404(Article, id=id)
+
+    article.archiver()
+    
+    next_url = request.GET.get('next', None)
+    if next_url:
+        return HttpResponseRedirect(next_url)
+    else:
+        return redirect('admin_blog')
+
+@login_required
 def create_article(request):
     title = 'Create'
     submitted = False
