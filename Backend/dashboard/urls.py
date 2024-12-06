@@ -78,4 +78,7 @@ urlpatterns = [
     path('bailleur/create/', create_partenaire, name='create_partenaire'),
     path('bailleur/delete/<int:id>/', delete_bailleur, name='delete_partenaire'),
     path('bailleur/edit/<int:id>/', edit_partenaire, name='edit_partenaire'),
+    # commentaires
+    path('comment/activer/<int:id>/', activer_comment, name='activer_comment'),
+    path('comment/desactiver/<int:id>/', desactiver_comment, name='desactiver_comment'),
 ]
