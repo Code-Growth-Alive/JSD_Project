@@ -19,7 +19,7 @@ categories = sorted(categories)
 def admin_view(request):
     articles = Article.objects.order_by('-created_at')[:10]
     comments = Comment.objects.all()
-    bailleurs = Partenaire.objects.order_by('-created_at')[:10]
+    bailleurs = Partenaire.objects.all()[:10]
     bailleurs_number = Partenaire.objects.all().count()
     
     projects_number = Projet.objects.all().count()
@@ -27,7 +27,7 @@ def admin_view(request):
     candidatures = JobSubmission.objects.all().count()
     
     projets = Projet.objects.order_by('-created_at')[:10]
-    offres = JobOffer.objects.order_by('-created_at')[:10]
+    offres = JobOffer.objects.all()[:10]
     donations = Donation.objects.order_by('-created_at')[:10]
     
     context = {

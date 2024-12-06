@@ -194,7 +194,11 @@
                     {% for article in projets %}
                     <tr role="row" class="odd">
                       <td class="sorting_1">{{ article.nom|truncatechars:40 }}</td>
-                      <td class="sorting_1">{{ article.bailleurs }}</td>
+                      <td class="sorting_1">
+                        {% for part in article.bailleurs %}
+                          {{ part }} 
+                        {% endfor %}
+                      </td>
                       <td class="">{{ article.publication }}</td>
                       <td class="sorting_1" >{{ article.created_at.date }}</td>
                       <td>
@@ -220,7 +224,7 @@
         </div>
         <div class="card">
           <div class="header">
-            <h2>Les projets<small> Un aperçu complet des projets dans JSD Grand Lac</small></h2>
+            <h2>Les offres<small> Un aperçu complet des offres et appel d'offres dans JSD Grand Lac</small></h2>
             <ul class="header-dropdown dropdown dropdown-animated scale-left">
               <li>
                 <a href="javascript:void(0);" data-toggle="cardloading" data-loading-effect="pulse"><i class="icon-refresh"></i></a>
@@ -247,30 +251,33 @@
                 <table class="table table-hover dataTable js-exportable" id="DataTables_Table_1" role="grid" aria-describedby="DataTables_Table_1_info">
                   <thead>
                     <tr role="row">
-                      <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Nom: activate to sort column ascending" style="width: 246.031px">Nom</th>
-                      <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Bailleurs: activate to sort column ascending" style="width: 70px">Bailleurs</th>
-                      <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Rapports: activate to sort column ascending" style="width: 106.719px">Rapports</th>
-                      <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Start date: activate to sort column ascending" style="width: 105.344px">Start date</th>
+                      <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Nom: activate to sort column ascending" style="width: 246.031px">Poste</th>
+                      <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Bailleurs: activate to sort column ascending" style="width: 70px">Code</th>
+                      <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Rapports: activate to sort column ascending" style="width: 106.719px">Date d'emission</th>
+                      <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Start date: activate to sort column ascending" style="width: 105.344px">Deadline</th>
+                      <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Start date: activate to sort column ascending" style="width: 105.344px">Catégorie</th>
                       <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Action: activate to sort column ascending" style="width: 105.344px">Action</th>
                     </tr>
                   </thead>
     
                   <tbody>
-                    {% for article in projets %}
+                    {% for article in offres %}
                     <tr role="row" class="odd">
-                      <td class="sorting_1">{{ article.nom|truncatechars:40 }}</td>
-                      <td class="sorting_1">{{ article.bailleurs }}</td>
-                      <td class="">{{ article.publication }}</td>
+                      <td class="sorting_1">{{ article.poste|truncatechars:40 }}</td>
+                      <td class="sorting_1">{{ article.code }}</td>
+                      <td class="">{{ article.dateEmission }}</td>
+                      <td class="sorting_1" >{{ article.deadline }}</td>
+                      <td class="sorting_1" >{{ article.categorie }}</td>
                       <td class="sorting_1" >{{ article.created_at.date }}</td>
                       <td>
-                        <a href="{% url 'admin_projet' article.id %}" class="btn btn-success btn-sm icon-eye"></a>
-                        <a href="{% url 'edit_projet' article.id %}" class="btn btn-primary btn-sm icon-note"></a>
-                        <a href="{% url 'delete_projet' article.id %}" class="btn btn-danger btn-sm icon-trash"></a>
+                        <a href="{% url 'admin_job_offer' article.id %}" class="btn btn-success btn-sm icon-eye"></a>
+                        <a href="{% url 'job_offer_update' article.id %}" class="btn btn-primary btn-sm icon-note"></a>
+                        <a href="{% url 'job_offer_delete' article.id %}" class="btn btn-danger btn-sm icon-trash"></a>
                       </td>
                     </tr>
                     {% empty %}
                     <tr>
-                      <td colspan="7">Aucun projet disponible</td>
+                      <td colspan="7">Aucune offre disponible</td>
                     </tr>
                     {% endfor %}
                   </tbody>

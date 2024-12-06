@@ -106,6 +106,8 @@ class Projet(models.Model):
             
     def unlink_bailleur(self, bailleur):
         self.bailleurs.remove(bailleur)
+        
+    
     
 
     class Meta:
