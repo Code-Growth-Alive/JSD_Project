@@ -150,10 +150,21 @@ def brouillon_article(request, id):
     else:
         return redirect('admin_blog')
 
-def brouillon_comment(request, id):
+def activer_comment(request, id):
     comment = get_object_or_404(Comment, id=id)
 
-    comment.brouillon()
+    comment.activer()
+    
+    next_url = request.GET.get('next', None)
+    if next_url:
+        return HttpResponseRedirect(next_url)
+    else:
+        return redirect('admin_blog')
+    
+def desactiver_comment(request, id):
+    comment = get_object_or_404(Comment, id=id)
+
+    comment.desactiver()
     
     next_url = request.GET.get('next', None)
     if next_url:
