@@ -233,6 +233,13 @@
                                     <li class="list-inline-item"><a href="javascript:void(0);">{{ com.created_at }}</a></li>
                                   </ul>
                                 </div>
+                                <div class="icon-box align-self-center mr-3">
+                                    {% if com.valide %}
+                                    <a href="" class="p-1 btn btn-danger">Desactiver</a>
+                                    {% else %}
+                                    <a href="" class="p-1 btn btn-success">Activer</a>
+                                    {% endif %}
+                                </div>
                             </li>
                             {% endfor %}
                         </ul>                                        

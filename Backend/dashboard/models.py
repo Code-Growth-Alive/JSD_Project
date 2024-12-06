@@ -36,7 +36,7 @@ class Article(models.Model):
         return self.comments.count()
 
     def get_comments(self):
-        return self.comments.all()
+        return self.comments.filter(valide=True)
 
     def add_view(self):
         self.views += 1
