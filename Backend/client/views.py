@@ -14,11 +14,11 @@ from django.http import HttpResponseRedirect, JsonResponse
 from datetime import datetime
 from django.utils.timezone import make_aware
 
-categories = set(Article.objects.values_list('categories', flat=True))
+categories = set(Article.objects.filter(status='Terminée').values_list('categories', flat=True))
 categories = sorted(categories)
 
-footer_articles = Article.objects.order_by('-views')[:2]
-recent_articles = Article.objects.order_by('-created_at')[:3]
+footer_articles = Article.objects.filter(status='Terminée').order_by('-views')[:2]
+recent_articles = Article.objects.filter(status='Terminée').order_by('-created_at')[:3]
 
 register = template.Library()
 
@@ -44,7 +44,7 @@ def home(request):
 def articles(request):
     title = 'Articles'
     
-    article_list = Article.objects.all()
+    article_list = Article.objects.filter(status='Terminée')
     paginator = Paginator(article_list, 10)  # Show 10 articles per page.
 
     page_number = request.GET.get('page')
@@ -61,7 +61,7 @@ def articles(request):
 
 def articles_categories(request, category):
     title = 'Articles'
-    article_list = Article.objects.filter(categories=category)
+    article_list = Article.objects.filter(categories=category, status='Terminée')
     paginator = Paginator(article_list, 10)  # Show 10 articles per page.
 
     page_number = request.GET.get('page')

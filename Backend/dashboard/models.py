@@ -24,7 +24,7 @@ class Article(models.Model):
     
     short = models.CharField(max_length=400, default='Aucun contenu disponible')
     
-    status = models.CharField(max_length=256, choices=[('Brouillon', 'Brouillon'), ('Archivée', 'Archivée'), ('Terminée', 'Terminée')], default='Terminée')
+    status = models.CharField(max_length=256, choices=[('Brouillon', 'Brouillon'), ('Archivée', 'Archivée'), ('Terminée', 'Terminée')], default='Brouillon')
     
     def __str__(self):
         return self.title
