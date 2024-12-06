@@ -22,7 +22,7 @@ class Article(models.Model):
     last_updated = models.DateTimeField(_('last_updated'), auto_now=True, null=True)
     views = models.IntegerField(default=0)
     
-    short = models.CharField(max_length=400, default='Aucun contenu disponible')
+    short = models.CharField(max_length=400, default="Vous n'avez pas laissé une brève description.")
     
     status = models.CharField(max_length=256, choices=[('Brouillon', 'Brouillon'), ('Archivée', 'Archivée'), ('Terminée', 'Terminée')], default='Brouillon')
     
@@ -113,7 +113,7 @@ class Projet(models.Model):
     description = models.TextField()
     bailleurs = models.ManyToManyField(Partenaire, related_name='projet', blank=True)
     publication = models.OneToOneField('Article', related_name='projet', on_delete=models.SET_NULL, null=True, blank=True)
-    short = models.CharField(max_length=400, default='Aucun contenu disponible')
+    short = models.CharField(max_length=400, default="Vous n'avez pas laissé une brève description.")
 
     def __str__(self):
         return f'{self.nom} - {", ".join([bailleur.nom for bailleur in self.bailleurs.all()])}'

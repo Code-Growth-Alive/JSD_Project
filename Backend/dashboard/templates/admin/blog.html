@@ -43,11 +43,11 @@
                                 <a><i class="icon-bubble"></i> <span>{{ article.get_comment_count }}</span></a>
                             </div>
                             <h4 class="title">{{ article.title }}</h4>
-                            <p><small class="bg-secondary p-1 rounded">{{ article.status }}</small></p>
+                            <p><small class="bg-secondary p-1 rounded text-white">{{ article.status }}</small></p>
                             <p class="date">
                                 <small>{{ article.created_at.date }}</small>
                             </p>
-                            <p class="text">{{ article.content|safe|truncatechars:200 }}</p>
+                            <p class="text">{{ article.short }}</p>
                             <a class="btn btn-primary icon-eye mx-2" href="{% url 'admin_article' article.id %}"></a>
                             <a class="btn btn-warning icon-note mx-1" href="{% url 'edit_article' article.id %}"></a>
                             <a class="btn btn-danger icon-trash mx-1" href="{% url 'delete_article' article.id %}"></a>
@@ -184,6 +184,7 @@
                                 <a><i class="icon-bubble"></i> <span>{{ article.get_comment_count }}</span></a>
                             </div>
                             <h4 class="title">{{ article.title }}</h4>
+                            <p><small class="bg-secondary p-1 rounded text-white">{{ article.status }}</small></p>
                             <p class="date">
                                 <small>{{ article.created_at.date }}</small>
                             </p>
@@ -235,9 +236,9 @@
                                 </div>
                                 <div class="icon-box align-self-center mr-3">
                                     {% if com.valide %}
-                                    <a href="" class="p-1 btn btn-danger">Desactiver</a>
+                                    <a href="{% url 'desactiver_comment' com.id %}" class="p-1 btn btn-danger">Desactiver</a>
                                     {% else %}
-                                    <a href="" class="p-1 btn btn-success">Activer</a>
+                                    <a href="{% url 'activer_comment' com.id %}" class="p-1 btn btn-success">Activer</a>
                                     {% endif %}
                                 </div>
                             </li>
