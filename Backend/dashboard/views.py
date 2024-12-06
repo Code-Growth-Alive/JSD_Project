@@ -17,7 +17,7 @@ categories = sorted(categories)
 # Create your views here.
 @login_required
 def admin_view(request):
-    articles = Article.objects.all()
+    articles = Article.objects.order_by('-created_at')[:10]
     comments = Comment.objects.all()
     bailleurs = Partenaire.objects.all().count()
     
@@ -25,7 +25,7 @@ def admin_view(request):
     articles_number = Article.objects.all().count()
     candidatures = JobSubmission.objects.all().count()
     
-    projets = Projet.objects.all()
+    projets = Projet.objects.order_by('-created_at')[:10]
     
     context = {
         'articles': articles,
