@@ -308,7 +308,7 @@ def client_job_offers_appel(request):
     except EmptyPage:
         offers = paginator.page(paginator.num_pages)
         
-    title = "Appels d'offre"
+    title = "Appel_offre"
     context = {
         'offers': offers,
         'title': title,
