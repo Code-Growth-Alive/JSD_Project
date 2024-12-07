@@ -23,12 +23,13 @@ class ArticleForm(forms.ModelForm):
 class ProjetForm(forms.ModelForm):
     class Meta:
         model = Projet
-        fields = ['nom', 'description', 'publication', 'bailleurs']
+        fields = ['nom', 'description', 'publication', 'bailleurs', 'short']
         widgets = {
             'description': SummernoteWidget(),
             'nom': forms.TextInput(attrs={'class': 'form-control'}),
             'publication': forms.Select(attrs={'class': 'form-control'}),
-            'bailleurs': forms.CheckboxSelectMultiple(attrs={'class':"multiselect", 'multiple':"multiple"})
+            'bailleurs': forms.CheckboxSelectMultiple(attrs={'class':"multiselect", 'multiple':"multiple"}),
+            'short': forms.Textarea(attrs={'class': 'form-control', 'maxlength': '290', 'rows': '4'}),
         }
         
     def __init__(self, *args, **kwargs):
