@@ -126,6 +126,8 @@
                             <p class="date">
                                 <small>{{ projet.created_at.date }}</small>
                             </p>
+                            <cite class="text">{{ projet.short }}</cite>
+                            <hr>
                             <p class="text">{{ projet.description|safe }}</p>
                             {% if projet.publication %}
                                 {% if projet.publication.document %}
