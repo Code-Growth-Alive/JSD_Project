@@ -308,12 +308,12 @@ def client_job_offers_appel(request):
     except EmptyPage:
         offers = paginator.page(paginator.num_pages)
         
-    title = 'Offres'
+    title = "Appels d'offre"
     context = {
         'offers': offers,
         'title': title,
     }
-    return render(request, 'recrutement/job_offer.html', context)
+    return render(request, 'recrutement/appel_offer.html', context)
 
 def client_job_offer(request, id):
     offer = get_object_or_404(JobOffer, id=id)

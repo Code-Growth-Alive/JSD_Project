@@ -1,0 +1,168 @@
+{% extends "main/base_cl.html" %}
+
+{% load static %}
+{% load custom_filters %}
+
+{% block title %}Appels d'offre{% endblock %}
+
+{% block content %}
+<style>
+    .red-text {
+        color: red;
+    }
+    .banner-expiring-soon {
+        background-color: red;
+        color: rgb(255, 255, 255);
+        text-align: center;
+    }
+</style>
+
+{% if title == 'Appels d'offre' %}
+<section class="breadcrumb-section">
+    <div class="section-overlay">
+        <div class="container">
+            <div class="breadcrumb-area">
+                <h2 class="breadcrumb-title">Appels d'offre</h2>
+                <ul class="breadcrumb-ul">
+                  <li><a href="{% url 'home' %}">Home</a></li>
+                  <li class="active-breadcrumb">Appels d'offre</li>
+                </ul>
+            </div>
+        </div>		        
+    </div>
+</section>
+
+<section class="section event-section-two">
+    <div class="container">
+        
+        <div class="row">
+            <div class="all-events">
+                {% for offer in offers %}
+                <div class="col-md-4 col-sm-6 col-xs-12">
+                    <div class="single-event">
+                        <div class="event-info" style="height: 330px;">
+                            <h4><a href="{% url 'offre' offer.id %}">{{ offer.poste }}</a></h4>
+                            <p>{{ offer.description|truncatewords:20 }}</p>
+                            {% if offer.deadline|days_until_deadline < 10 %}
+                                <div class="banner-expiring-soon">Expire bientôt</div>
+                            {% endif %}</li>
+                            <span class="{% if offer.deadline|days_until_deadline < 10 %}red-text{% endif %}">
+                                <i class="fa fa-clock-o" aria-hidden="true"></i> 
+                                Deadline: {{ offer.deadline }}
+                                
+                            </span>
+                            <span><i class="fa fa-calendar" aria-hidden="true"></i> Emission: {{ offer.dateEmission }}</span>
+                        </div>
+                        <a href="{% url 'offre' offer.id %}" class="button">En savoir plus</a>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="col-md-12">
+                    <p>Aucune appel d'offre disponible</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="row">
+            <div class="pagination-div">
+                <ul class="pagination">
+                    {% if offers.has_previous %}
+                        <li><a href="?page={{ offers.previous_page_number }}">Previous</a></li>
+                    {% endif %}
+                    {% for num in offers.paginator.page_range %}
+                        {% if offers.number == num %}
+                            <li class="active"><span>{{ num }}</span></li>
+                        {% elif num > offers.number|add:'-3' and num < offers.number|add:'3' %}
+                            <li><a href="?page={{ num }}">{{ num }}</a></li>
+                        {% endif %}
+                    {% endfor %}
+                    {% if offers.has_next %}
+                        <li><a href="?page={{ offers.next_page_number }}">Next</a></li>
+                    {% endif %}
+                </ul>
+            </div>	
+        </div>
+    </div>
+</section>	 
+{% else %}
+<section class="breadcrumb-section">
+    <div class="section-overlay">
+        <div class="container">
+            <div class="breadcrumb-area">
+                <h2 class="breadcrumb-title">Appels d'offre</h2>
+                <ul class="breadcrumb-ul">
+                  <li><a href="{% url 'home' %}">Home</a></li>
+                  <li><a href="{% url 'offres' %}">Appels d'offre</a></li>
+                  <li class="active-breadcrumb">{{ offer.poste|truncatechars:15 }}</li>
+                </ul>
+            </div>
+        </div>		        
+    </div>
+</section>
+
+<section class="section p-90">
+    <div class="container">
+        <div class="row">
+            <div class="row">
+                <div class="col-md-8 col-sm-6 col-xs-12">
+                    <div class="event-single-page">
+                        <div class="causes-description">
+                            <h3>{{ offre.poste }}</h3>
+                            <div class="description-content">
+                                <div class="causes-parcentence-box event-info-box">
+                                    <h4>Informations sur l'offre</h4>
+                                    {% if offre.deadline|days_until_deadline < 10 %}
+                                        <p class="banner-expiring-soon">Expire bientôt</p>
+                                    {% endif %}
+                                    <ul class="causes-parcentence-list">
+                                        <li><span>Émission</span>: {{ offre.dateEmission }}</li>
+                                        <li class="{% if offre.deadline|days_until_deadline < 10 %}red-text{% endif %}">
+                                            <span>Deadline</span>: {{ offre.deadline }} 
+                                        </li>
+                                    </ul>
+                                    <a href="{% url 'job_submit' offre.id %}" class="button">Postuler Maintenant</a>
+                                </div>
+                                <div class="single-description">
+                                    <h4 class="description-title">Description de l'appel d'offre</h4>
+                                    <p>{{ offre.description }}</p>
+                                </div>
+                                <div class="single-description">
+                                    <h4 class="description-title">Critères</h4>
+                                    <p>{{ offre.criteres }}</p>
+                                </div>
+                                <div class="single-description">
+                                    {% if offre.document %}
+                                    <a href="{{ offre.document.url }}" class="button">Télécharger le document</a>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6 col-xs-12">
+                    <div class="sidebar">
+                        <div class="widget">
+                            <h3>Offres récentes</h3>
+                            <div class="widget-content">
+                                <ul class="latest-news widget-recent-post">
+                                    {% for recent_offer in recent_offers %}
+                                    <li>
+                                        <div class="content">
+                                            <a href="{% url 'offre' recent_offer.id %}" class="latest-news-title">{{ recent_offer.poste }}</a>
+                                            <p class="post-date">{{ recent_offer.deadline }}</p>
+                                        </div>
+                                    </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endif %}
+
+{% endblock %}
