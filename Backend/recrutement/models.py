@@ -3,9 +3,14 @@ from django.core.exceptions import ValidationError
 from django.core.validators import RegexValidator, FileExtensionValidator
 from django_countries.fields import CountryField
 from django.utils.translation import gettext_lazy as _
+from random import randrange
+from django.utils import timezone
 
 class JobOffer(models.Model):
-    code = models.CharField(max_length=50)
+    code = models.CharField(
+        max_length=10, 
+        default='JSD-000'
+    )
     dateEmission = models.DateField(auto_now_add=True)
     poste = models.CharField(max_length=100)
     description = models.TextField()
@@ -26,6 +31,19 @@ class JobOffer(models.Model):
     
     def archived(self):
         self.archive = True
+        
+    def save(self, *args, **kwargs):
+        if not self.code:
+            while True:
+                # Générer un code temporaire basé sur username ou un code par défaut
+                temp_code = f'JSD-{randrange(0, 10000)}'
+
+                # Vérifier si le code est déjà utilisé dans la base de données
+                if not JobOffer.objects.filter(code=temp_code).exists():
+                    self.code = temp_code
+                    break
+                
+        super().save(*args, **kwargs)
     
     
 class JobSubmission(models.Model):
