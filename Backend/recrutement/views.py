@@ -295,6 +295,26 @@ def client_job_offers(request):
     }
     return render(request, 'recrutement/job_offer.html', context)
 
+def client_job_offers_appel(request):
+
+    offers_list = JobOffer.objects.filter(archive=False).filter(deadline__gte=today).filter(categorie='Offre').order_by('deadline')
+    paginator = Paginator(offers_list, 9)
+    
+    page = request.GET.get('page')
+    try:
+        offers = paginator.page(page)
+    except PageNotAnInteger:
+        offers = paginator.page(1)
+    except EmptyPage:
+        offers = paginator.page(paginator.num_pages)
+        
+    title = 'Offres'
+    context = {
+        'offers': offers,
+        'title': title,
+    }
+    return render(request, 'recrutement/job_offer.html', context)
+
 def client_job_offer(request, id):
     offer = get_object_or_404(JobOffer, id=id)
     title = 'Offre'
