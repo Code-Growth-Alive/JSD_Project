@@ -102,7 +102,7 @@ class Partenaire(models.Model):
         return self.projet.count()
     
     def get_projets(self):
-        return self.projet
+        return self.projet.all()
 
     class Meta:
         ordering = ('nom',)
@@ -134,9 +134,6 @@ class Projet(models.Model):
             
     def unlink_bailleur(self, bailleur):
         self.bailleurs.remove(bailleur)
-        
-    
-    
 
     class Meta:
         ordering = ('nom',)

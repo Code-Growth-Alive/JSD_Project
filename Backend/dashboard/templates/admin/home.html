@@ -192,9 +192,19 @@
                     <tr role="row" class="odd">
                       <td class="sorting_1">{{ article.nom|truncatechars:40 }}</td>
                       <td class="sorting_1">
-                        En attente
+                        {% for bail in article.bailleurs.all %}
+                          {{ bail.nom }}
+                        {% empty %}
+                        Aucun
+                        {% endfor %}
                       </td>
-                      <td class="">{{ article.publication }}</td>
+                      <td class="sorting_1">
+                        {% if article.publication %}
+                        {{ article.publication }}
+                        {% else %}
+                        Aucun
+                        {% endif %}
+                      </td>
                       <td class="sorting_1" >{{ article.created_at.date }}</td>
                       <td>
                         <a href="{% url 'admin_projet' article.id %}" class="btn btn-success btn-sm icon-eye"></a>
@@ -385,7 +395,11 @@
                       <td class="sorting_1"><a href="{{ article.lien }}" style="text-decoration: none;" class="text-dark">{{ article.nom|truncatechars:40 }}</a></td>
                       <td class="sorting_1"><img src="{{ article.logo.url }}" alt="{{ article.nom }}" style="height: 40px;"></td>
                       <td class="sorting_1">
-                        En attente
+                        {% for projet in article.projet.all %}
+                          {{ projet.nom }}
+                        {% empty %}
+                          Aucun
+                        {% endfor %}
                       </td>
                       <td>
                         <a href="{% url 'edit_partenaire' article.id %}" class="btn btn-primary btn-sm icon-note"></a>
