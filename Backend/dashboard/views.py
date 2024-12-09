@@ -124,7 +124,7 @@ def archiver_article(request, id):
     if next_url:
         return HttpResponseRedirect(next_url)
     else:
-        return redirect('admin_blog')
+        return redirect('admin_article', id=id)
     
 @login_required
 def terminer_article(request, id):
@@ -136,7 +136,7 @@ def terminer_article(request, id):
     if next_url:
         return HttpResponseRedirect(next_url)
     else:
-        return redirect('admin_blog')
+        return redirect('admin_article', id=id)
     
 @login_required
 def brouillon_article(request, id):
@@ -148,7 +148,7 @@ def brouillon_article(request, id):
     if next_url:
         return HttpResponseRedirect(next_url)
     else:
-        return redirect('admin_blog')
+        return redirect('admin_article', id=id)
 
 def activer_comment(request, id):
     comment = get_object_or_404(Comment, id=id)
@@ -159,7 +159,7 @@ def activer_comment(request, id):
     if next_url:
         return HttpResponseRedirect(next_url)
     else:
-        return redirect('admin_blog')
+        return redirect('admin_article', id=id)
     
 def desactiver_comment(request, id):
     comment = get_object_or_404(Comment, id=id)
@@ -170,7 +170,7 @@ def desactiver_comment(request, id):
     if next_url:
         return HttpResponseRedirect(next_url)
     else:
-        return redirect('admin_blog')
+        return redirect('admin_article', id=id)
 
 @login_required
 def create_article(request):
