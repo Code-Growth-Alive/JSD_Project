@@ -52,6 +52,7 @@
                       {{ form.thumbnails.errors }}
                     </div>
                   {% endif %}
+                  <p id="error-message" style="color: red; display: none;"></p>
                 </div>
               </div>
               <div class="form-group">
@@ -151,6 +152,7 @@
                 <div class="body">
                   <input type="file" class="dropify" data-allowed-file-extensions="jpg png WebP" id="image" name="thumbnails" multiple/>
                 </div>
+                <p id="error-message" style="color: red; display: none;"></p>
               </div>
               <div class="form-group">
                 <label for="title">Titre de l'article</label>
