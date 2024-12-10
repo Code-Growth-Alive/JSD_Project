@@ -26,13 +26,31 @@ def rename_file(instance, filename):
     ext = os.path.splitext(filename)[1]  
     new_filename = f"JSD-{uuid4().hex}{ext}"  
     upload_path = now().strftime('%Y/%m/%d')  
-    return os.path.join(f"thumbnails/{upload_path}/", new_filename)
+    return os.path.join(f"thumbnails/article/{upload_path}/", new_filename)
+
+def rename_file_1(instance, filename):
+    ext = os.path.splitext(filename)[1]  
+    new_filename = f"JSD-{uuid4().hex}{ext}"  
+    upload_path = now().strftime('%Y/%m/%d')  
+    return os.path.join(f"thumbnails/projet/{upload_path}/", new_filename)
+
+def rename_file_doc(instance, filename):
+    ext = os.path.splitext(filename)[1]  
+    new_filename = f"JSD-{uuid4().hex}{ext}"  
+    upload_path = now().strftime('%Y/%m/%d')  
+    return os.path.join(f"documents/article/{upload_path}/", new_filename)
+
+def rename_file_doc_1(instance, filename):
+    ext = os.path.splitext(filename)[1]  
+    new_filename = f"JSD-{uuid4().hex}{ext}"  
+    upload_path = now().strftime('%Y/%m/%d')  
+    return os.path.join(f"documents/projet/{upload_path}/", new_filename)
 
 class Article(models.Model):
     title = models.CharField(max_length=256)
     content = models.TextField()
     likes = models.IntegerField(default=0)
-    document = models.FileField(blank=True, null=True, upload_to='articles')
+    document = models.FileField(blank=True, null=True, upload_to=rename_file_doc)
     categories = models.CharField(max_length=256, choices=[('Ressource', 'Ressource'), ('Enquête', 'Enquête'), ('Etude', 'Etude'), ('Rapport', 'Rapport'), ('Intervention', 'Intervention')], default='Intervention')
     created_at = models.DateTimeField(_('created_at'), auto_now_add=True)
     last_updated = models.DateTimeField(_('last_updated'), auto_now=True, null=True)
@@ -156,7 +174,7 @@ class Projet(models.Model):
     
 class ProjetImage(models.Model):
     projet = models.ForeignKey(Projet, related_name='images', on_delete=models.CASCADE)
-    image = models.ImageField(upload_to=f'projets/')
+    image = models.ImageField(upload_to=rename_file_1)
     
 class Donation(models.Model):
     nom = models.CharField(max_length=256)
