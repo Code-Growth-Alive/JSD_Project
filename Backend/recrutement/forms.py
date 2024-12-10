@@ -30,6 +30,14 @@ class JobOfferForm(forms.ModelForm):
             'document': forms.FileInput(attrs={'type':"file", 'class':"dropify", 'data-allowed-file-extensions':"pdf", 'name':"document"}),
         }
         
+        labels = {
+            'poste': 'Titre',
+            'description': 'Description',
+            'criteres': 'Critères',
+            'document': 'Document',
+            'deadline': 'Date limite',
+        }
+        
 """class JobSubmissionForm(forms.ModelForm):
     answers = forms.CharField(widget=forms.HiddenInput(), required=False)  # Hidden input for storing JSON data
 
