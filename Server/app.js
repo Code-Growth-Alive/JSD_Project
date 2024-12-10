@@ -9,6 +9,12 @@ const app = express();
 app.use(bodyParser.urlencoded({ extended: true, limit: "1024mb" }));
 app.use(bodyParser.json({ limit: "1024mb" }));
 app.use(cors());
+/* app.use(
+  cors({
+    origin: [process.env.URL_ORIGIN],
+    methods: ["GET", "POST", "PUT", "DELETE"],
+  })
+); */
 
 const db = mysql.createPool({
   host: "localhost",
@@ -54,27 +60,111 @@ const emailTemplateNews = (email, titre, document, contents) =>
   </div>
 `;
 
+// ================================================================================================ //
+app.get("/api/user", (req, res) => {
+  const query = "SELECT * FROM abonnes";
+  db.query(query, (err, results) => {
+    if (err) {
+      return res
+        .status(500)
+        .json({ Status: false, Erreur: "Erreur de la requête" });
+    }
+    return res.status(200).json({ nombre: results.length, abonnes: results });
+  });
+});
+app.post("/api/user/ajout", (req, res) => {
+  const { email } = req.body;
+  if (!email) {
+    return res.status(400).json("L'email est requis");
+  }
+
+  const search = "SELECT * FROM abonnes WHERE email = ?";
+  db.query(search, [email], (erreur, resultat) => {
+    if (erreur) {
+      return res.status(500).json("Erreur lors de la vérfication de l'email");
+    }
+    if (resultat.length > 0) {
+      return res
+        .status(400)
+        .json("Cet adresse mail est déjà ajoutée à la base de donnée");
+    }
+
+    const query = "INSERT INTO abonnes (email) VALUES (?)";
+    db.query(query, [email], (error) => {
+      if (error) {
+        return res
+          .status(500)
+          .json("Erreur de lors de l'ajout de cet adresse mail, recommencez");
+      }
+      return res.status(200).json("adresse mail ajoutée avec succès!");
+    });
+  });
+});
+
+app.delete("/api/user/supprimer/:id", (req, res) => {
+  const { id } = req.params;
+
+  const query = "DELETE FROM abonnes WHERE id = ?";
+
+  db.query(query, [id], (err, result) => {
+    if (err) {
+      return res.status(500).json("Erreur lors de la suppression de l'email");
+    }
+    if (result.affectedRows > 0) {
+      res.status(200).json("Email supprimé avec succès ");
+    } else {
+      res.status(404).json("Email non trouvée");
+    }
+  });
+});
+
+app.put("/api/user/modifier/:id", (req, res) => {
+  const { id } = req.params;
+  const { nomUser, email } = req.body;
+
+  if (!email) {
+    return res.status(400).json("L'email doit être renseigner");
+  }
+
+  const query = "UPDATE abonnes SET email = ? WHERE id = ?";
+
+  db.query(query, [email, id], (err, result) => {
+    if (err) {
+      return res
+        .status(500)
+        .json("Erreur lors de la modification des informations");
+    }
+
+    if (result.affectedRows > 0) {
+      res.status(200).json("Email modifié avec succès");
+    } else {
+      res.status(404).json("Email non trouvée");
+    }
+  });
+});
+
+// ========================================================================================== //
 app.post("/api/subscribe", (req, res) => {
   const { email } = req.body;
 
   if (!email) {
-    return res.status(400).send("L'email est requis");
+    return res.status(400).json("L'email est requis");
   }
 
   const rechercheQuery = "SELECT * FROM abonnes WHERE email = ?";
   db.query(rechercheQuery, [email], (error, results) => {
     if (error) {
-      return res.status(500).send("Erreur lors de la vérification de l'email");
+      return res.status(500).json("Erreur lors de la vérification de l'email");
     }
 
     if (results.length > 0) {
-      return res.status(400).send("Vous vous êtes déjà abonné");
+      return res.status(400).json("Vous vous êtes déjà abonné");
     }
 
     const ajoutQuery = "INSERT INTO abonnes (email) VALUES (?)";
     db.query(ajoutQuery, [email], (error, results) => {
       if (error) {
-        return res.status(500).send("Erreur lors de l'abonnement");
+        return res.status(500).json("Erreur lors de l'abonnement");
       }
 
       const mailOptions = {
@@ -88,11 +178,11 @@ app.post("/api/subscribe", (req, res) => {
         if (error) {
           return res
             .status(500)
-            .send("Erreur lors de l'envoi de l'email de confirmation");
+            .json("Erreur lors de l'envoi de l'email de confirmation");
         }
         res
           .status(201)
-          .send(
+          .json(
             "Abonné avec succès! Un email de confirmation vous a été envoyé."
           );
       });
@@ -100,28 +190,18 @@ app.post("/api/subscribe", (req, res) => {
   });
 });
 
-app.get("/api/users", (req, res)=>{
-  const query = "SELECT * FROM abonnes"
-  db.query(query, (err, results)=>{
-    if(err){
-      return res.status(500).json({Status: false, Erreur: "Erreur de la requête"})
-    }
-    return res.status(200).json({Result: results, nombre: results.length})
-  })
-})
-
 app.post("/api/send-newsletter", (req, res) => {
   const { subject, text } = req.body;
 
   if (!subject || !text) {
-    return res.status(400).send("Le sujet et le texte sont requis");
+    return res.status(400).json("Le sujet et le texte sont requis");
   }
 
   const query = "SELECT email FROM abonnes";
 
   db.query(query, (error, results) => {
     if (error) {
-      return res.status(400).send("Erreur lors de la récupération des abonnés");
+      return res.status(400).json("Erreur lors de la récupération des abonnés");
     }
 
     const emails = results.map((row) => row.email);
@@ -135,9 +215,9 @@ app.post("/api/send-newsletter", (req, res) => {
 
     transporter.sendMail(mailOptions, (error, info) => {
       if (error) {
-        return res.status(400).send("Erreur lors de l'envoi de la newsletter");
+        return res.status(400).json("Erreur lors de l'envoi de la newsletter");
       }
-      res.status(200).send("Newsletter envoyée avec succès!");
+      res.status(200).json("Newsletter envoyée avec succès!");
     });
   });
 });
@@ -182,7 +262,7 @@ app.get("/api/unsubscribe", (req, res) => {
   const email = req.query;
 
   if (!email) {
-    return res.status(400).send("L'email est requis pour se désabonner.");
+    return res.status(400).json("L'email est requis pour se désabonner.");
   }
 
   res.send(`
@@ -203,14 +283,14 @@ app.post("/api/unsubscribe/confirm", (req, res) => {
   const email = req.query.email;
 
   if (!email) {
-    return res.status(400).send("L'email est requis pour se désabonner.");
+    return res.status(400).json("L'email est requis pour se désabonner.");
   }
 
   const deleteQuery = "DELETE FROM abonnes WHERE email = ?";
 
   db.query(deleteQuery, [email], (error, results) => {
     if (error) {
-      return res.status(500).send("Erreur lors de la suppression de l'email");
+      return res.status(500).json("Erreur lors de la suppression de l'email");
     }
 
     res.send(`
