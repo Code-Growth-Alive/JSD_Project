@@ -96,6 +96,7 @@
                   <h2>Uploadez les documents qui peuvent être téléchargés par les lecteurs <small>Seul le format pdf est autorisé</small></h2>
                 </div>
                 <div class="body">
+                  <input type="file" class="dropify" data-allowed-file-extensions="pdf" id="doc" name="document"/>
                   {{ form.document }}
                   {% if form.document.errors %}
                     <div class="alert alert-danger">
@@ -185,7 +186,7 @@
                   <h2>Uploadez les documents qui peuvent être téléchargés par les lecteurs <small>Seul le format pdf est autorisé</small></h2>
                 </div>
                 <div class="body">
-                  <input type="file" class="dropify" data-allowed-file-extensions="pdf" name="document"/>
+                  <input type="file" class="dropify" data-allowed-file-extensions="pdf" id="doc" name="document"/>
                 </div>
               </div>
               <button type="submit" class="btn btn-block btn-primary m-t-20">Modifier</button>
