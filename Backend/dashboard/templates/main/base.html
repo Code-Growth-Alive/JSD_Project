@@ -196,6 +196,28 @@
         });
     </script>
 
+    <script>
+        document.getElementById('upload-form').addEventListener('submit', function (e) {
+            const fileInput = document.getElementById('doc');
+            const errorMessage = document.getElementById('error-message');
+            const maxSizeInKB = 5120; // Taille maximale en KB (5 Mo)
+        
+            if (fileInput.files.length > 0) {
+                const file = fileInput.files[0];
+            
+                // Vérifie la taille du fichier
+                if (file.size > maxSizeInKB * 5120) {
+                    e.preventDefault(); // Empêche l'envoi du formulaire
+                    errorMessage.style.display = 'block';
+                    errorMessage.textContent = `Le fichier ne doit pas dépasser ${maxSizeInKB} Ko.`;
+                    return;
+                }
+            }
+        
+            errorMessage.style.display = 'none'; // Cache le message d'erreur
+        });
+    </script>
+
       
     </body>
 </html>
