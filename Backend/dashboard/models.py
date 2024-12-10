@@ -23,9 +23,10 @@ def validate_file_size(file):
 
 
 def rename_file(instance, filename):
-    ext = filename.split('.')[-1]  # Récupère l'extension du fichier
-    new_filename = f"{uuid4().hex}.{ext}"  # Génère un nom unique
-    return os.path.join(f"uploads/{now().strftime('%Y/%m/%d')}/", new_filename)
+    ext = os.path.splitext(filename)[1]  
+    new_filename = f"JSD-{uuid4().hex}{ext}"  
+    upload_path = now().strftime('%Y/%m/%d')  
+    return os.path.join(f"thumbnails/{upload_path}/", new_filename)
 
 class Article(models.Model):
     title = models.CharField(max_length=256)
@@ -74,7 +75,7 @@ class Article(models.Model):
     
 class ArticleImage(models.Model):
     article = models.ForeignKey(Article, related_name='images', on_delete=models.CASCADE)
-    image = models.ImageField(upload_to=f'thumbnails/')
+    image = models.ImageField(upload_to=rename_file)
         
 class Comment(models.Model):
     post = models.ForeignKey(Article, related_name='comments', on_delete=models.CASCADE)
