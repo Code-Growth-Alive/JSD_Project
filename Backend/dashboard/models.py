@@ -1,4 +1,8 @@
+import os
+from django.core.exceptions import ValidationError
 from django.db import models
+from django.utils.timezone import now
+from uuid import uuid4
 import re
 from django.utils.translation import gettext_lazy as _
 
@@ -11,6 +15,17 @@ def string_to_slug(text):
   slug = "-".join(words)
 
   return slug
+
+def validate_file_size(file):
+    max_size_kb = 1024  # Limite en KB (par exemple, 1 Mo)
+    if file.size > max_size_kb * 1024:
+        raise ValidationError(f"Le fichier ne peut pas dépasser {max_size_kb} Ko.")
+
+
+def rename_file(instance, filename):
+    ext = filename.split('.')[-1]  # Récupère l'extension du fichier
+    new_filename = f"{uuid4().hex}.{ext}"  # Génère un nom unique
+    return os.path.join(f"uploads/{now().strftime('%Y/%m/%d')}/", new_filename)
 
 class Article(models.Model):
     title = models.CharField(max_length=256)
