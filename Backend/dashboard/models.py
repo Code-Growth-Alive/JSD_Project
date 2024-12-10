@@ -40,12 +40,6 @@ def rename_file_doc(instance, filename):
     upload_path = now().strftime('%Y/%m/%d')  
     return os.path.join(f"documents/article/{upload_path}/", new_filename)
 
-def rename_file_doc_1(instance, filename):
-    ext = os.path.splitext(filename)[1]  
-    new_filename = f"JSD-{uuid4().hex}{ext}"  
-    upload_path = now().strftime('%Y/%m/%d')  
-    return os.path.join(f"documents/projet/{upload_path}/", new_filename)
-
 class Article(models.Model):
     title = models.CharField(max_length=256)
     content = models.TextField()
