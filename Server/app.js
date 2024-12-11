@@ -60,6 +60,10 @@ const emailTemplateNews = (email, titre, document, contents) =>
   </div>
 `;
 
+app.get("/", (req, res) => {
+  return res.status(200).send("Checking API => Passed successfully");
+});
+
 // ================================================================================================ //
 app.get("/api/user", (req, res) => {
   const query = "SELECT * FROM abonnes";
@@ -217,6 +221,14 @@ app.post("/api/send-newsletter", (req, res) => {
       if (error) {
         return res.status(400).json("Erreur lors de l'envoi de la newsletter");
       }
+      const save = `INSERT INTO news (titre, contenu) VALUES (?, ?)`;
+      db.query(save, [subject, text], (erreur) => {
+        if (erreur) {
+          return res
+            .status(400)
+            .json("Erreur lors de la sauvegarde des données");
+        }
+      });
       res.status(200).json("Newsletter envoyée avec succès!");
     });
   });
