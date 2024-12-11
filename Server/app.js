@@ -148,6 +148,16 @@ app.put("/api/user/modifier/:id", (req, res) => {
 });
 
 // ========================================================================================== //
+
+app.get("/api/news", (req, res) => {
+  const sql = "SELECT * FROM news";
+  db.query(sql, (err, result) => {
+    if (err) {
+      return res.status(500).json(err);
+    }
+    return res.status(200).json(result);
+  });
+});
 app.post("/api/subscribe", (req, res) => {
   const { email } = req.body;
 
