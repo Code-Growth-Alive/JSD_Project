@@ -87,8 +87,7 @@ app.post("/api/user/ajout", (req, res) => {
   if (!email) {
     return res.status(400).json({ message: "L'email est requis" });
   }
-
-  // Validation de l'adresse email
+  
   if (!valideEmail(email)) {
     return res.status(400).json({ message: "Adresse email invalide" });
   }
@@ -145,6 +144,10 @@ app.put("/api/user/modifier/:id", (req, res) => {
 
   if (!email) {
     return res.status(400).json("L'email doit être renseigner");
+  }
+
+  if (!valideEmail(email)) {
+    return res.status(400).json({ message: "Adresse email invalide" });
   }
 
   const query = "UPDATE abonnes SET email = ? WHERE id = ?";
