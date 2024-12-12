@@ -60,10 +60,10 @@ const emailTemplateNews = (email, titre, document, contents) =>
   </div>
 `;
 
-const valideEmail = (email)=>{
+const valideEmail = (email) => {
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   return emailRegex.test(email);
-}
+};
 app.get("/", (req, res) => {
   return res.status(200).send("Checking API => Passed successfully");
 });
@@ -87,7 +87,7 @@ app.post("/api/user/ajout", (req, res) => {
   if (!email) {
     return res.status(400).json({ message: "L'email est requis" });
   }
-  
+
   if (!valideEmail(email)) {
     return res.status(400).json({ message: "Adresse email invalide" });
   }
@@ -115,11 +115,12 @@ app.post("/api/user/ajout", (req, res) => {
         });
       }
 
-      return res.status(200).json({ message: "Adresse mail ajoutée avec succès!" });
+      return res
+        .status(200)
+        .json({ message: "Adresse mail ajoutée avec succès!" });
     });
   });
 });
-
 
 app.delete("/api/user/supprimer/:id", (req, res) => {
   const { id } = req.params;
@@ -156,13 +157,13 @@ app.put("/api/user/modifier/:id", (req, res) => {
     if (err) {
       return res
         .status(500)
-        .json("Erreur lors de la modification des informations");
+        .json({ message: "Erreur lors de la modification des informations" });
     }
 
     if (result.affectedRows > 0) {
-      res.status(200).json("Email modifié avec succès");
+      res.status(200).json({ message: "Email modifié avec succès" });
     } else {
-      res.status(404).json("Email non trouvée");
+      res.status(404).json({ message: "Email non trouvée" });
     }
   });
 });
@@ -188,17 +189,19 @@ app.post("/api/subscribe", (req, res) => {
   const rechercheQuery = "SELECT * FROM abonnes WHERE email = ?";
   db.query(rechercheQuery, [email], (error, results) => {
     if (error) {
-      return res.status(500).json("Erreur lors de la vérification de l'email");
+      return res
+        .status(500)
+        .json({ message: "Erreur lors de la vérification de l'email" });
     }
 
     if (results.length > 0) {
-      return res.status(400).json("Vous vous êtes déjà abonné");
+      return res.status(400).json({ message: "Vous vous êtes déjà abonné" });
     }
 
     const ajoutQuery = "INSERT INTO abonnes (email) VALUES (?)";
     db.query(ajoutQuery, [email], (error, results) => {
       if (error) {
-        return res.status(500).json("Erreur lors de l'abonnement");
+        return res.status(500).json({ message: "Erreur lors de l'abonnement" });
       }
 
       const mailOptions = {
@@ -210,15 +213,14 @@ app.post("/api/subscribe", (req, res) => {
 
       transporter.sendMail(mailOptions, (error, info) => {
         if (error) {
-          return res
-            .status(500)
-            .json("Erreur lors de l'envoi de l'email de confirmation");
+          return res.status(500).json({
+            message: "Erreur lors de l'envoi de l'email de confirmation",
+          });
         }
-        res
-          .status(201)
-          .json(
-            "Abonné avec succès! Un email de confirmation vous a été envoyé."
-          );
+        res.status(201).json({
+          message:
+            "Abonné avec succès! Un email de confirmation vous a été envoyé.",
+        });
       });
     });
   });
@@ -278,12 +280,10 @@ app.post("/api/send-newsletter", (req, res) => {
 
         db.query(backupQuery, [backupData], (backErr) => {
           if (backErr) {
-            return res
-              .status(500)
-              .json({
-                message:
-                  "Newsletter envoyée mais erreur lors de l'enregistrement des envois",
-              });
+            return res.status(500).json({
+              message:
+                "Newsletter envoyée mais erreur lors de l'enregistrement des envois",
+            });
           }
         });
         res.status(200).json({
@@ -300,14 +300,18 @@ app.post("/api/submit-newsletter", (req, res) => {
   // contents = contents.summernote('code');
 
   if (!titre || !contents) {
-    return res.status(400).json("Le titre et le contenu sont requis");
+    return res
+      .status(400)
+      .json({ message: "Le titre et le contenu sont requis" });
   }
 
   const query = "SELECT email FROM abonnes";
 
   db.query(query, (error, results) => {
     if (error) {
-      return res.status(500).json("Erreur lors de la récupération des abonnés");
+      return res
+        .status(500)
+        .json({ message: "Erreur lors de la récupération des abonnés" });
     }
 
     const emails = results.map((row) => row.email);
@@ -321,9 +325,11 @@ app.post("/api/submit-newsletter", (req, res) => {
 
     transporter.sendMail(mailOptions, (error, info) => {
       if (error) {
-        return res.status(500).json("Erreur lors de l'envoi de la newsletter");
+        return res
+          .status(500)
+          .json({ message: "Erreur lors de l'envoi de la newsletter" });
       }
-      res.status(200).json("Newsletter envoyée avec succès!");
+      res.status(200).json({ message: "Newsletter envoyée avec succès!" });
       // res.redirect(
       //   "http://127.0.0.1:8000/admin/newsletter.html?success=true"
       // );
@@ -335,7 +341,9 @@ app.get("/api/unsubscribe", (req, res) => {
   const email = req.query;
 
   if (!email) {
-    return res.status(400).json("L'email est requis pour se désabonner.");
+    return res
+      .status(400)
+      .json({ message: "L'email est requis pour se désabonner." });
   }
 
   res.send(`
@@ -356,14 +364,18 @@ app.post("/api/unsubscribe/confirm", (req, res) => {
   const email = req.query.email;
 
   if (!email) {
-    return res.status(400).json("L'email est requis pour se désabonner.");
+    return res
+      .status(400)
+      .json({ message: "L'email est requis pour se désabonner." });
   }
 
   const deleteQuery = "DELETE FROM abonnes WHERE email = ?";
 
   db.query(deleteQuery, [email], (error, results) => {
     if (error) {
-      return res.status(500).json("Erreur lors de la suppression de l'email");
+      return res
+        .status(500)
+        .json({ message: "Erreur lors de la suppression de l'email" });
     }
 
     res.send(`
