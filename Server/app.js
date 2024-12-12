@@ -60,6 +60,10 @@ const emailTemplateNews = (email, titre, document, contents) =>
   </div>
 `;
 
+const valideEmail = (email)=>{
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return emailRegex.test(email)
+}
 app.get("/", (req, res) => {
   return res.status(200).send("Checking API => Passed successfully");
 });
