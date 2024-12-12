@@ -208,17 +208,26 @@ app.post("/api/send-newsletter", (req, res) => {
   const { subject, text } = req.body;
 
   if (!subject || !text) {
-    return res.status(400).json("Le sujet et le texte sont requis");
+    return res
+      .status(400)
+      .json({ message: "Le sujet et le texte sont requis" });
   }
 
   const query = "SELECT email FROM abonnes";
 
   db.query(query, (error, results) => {
     if (error) {
-      return res.status(400).json("Erreur lors de la récupération des abonnés");
+      return res
+        .status(400)
+        .json({ message: "Erreur lors de la récupération des abonnés" });
     }
 
     const emails = results.map((row) => row.email);
+    const abonnes = results.map((row) => row.id);
+
+    if (emails.length === 0) {
+      return res.status(400).json({ message: "Aucun abonné trouvé" });
+    }
 
     const mailOptions = {
       from: process.env.EMAIL,
@@ -229,17 +238,39 @@ app.post("/api/send-newsletter", (req, res) => {
 
     transporter.sendMail(mailOptions, (error, info) => {
       if (error) {
-        return res.status(400).json("Erreur lors de l'envoi de la newsletter");
+        return res
+          .status(400)
+          .json({ message: "Erreur lors de l'envoi de la newsletter" });
       }
-      const save = `INSERT INTO news (titre, contenu) VALUES (?, ?)`;
-      db.query(save, [subject, text], (erreur) => {
+
+      const save =
+        "INSERT INTO news (titre, contenu, statut) VALUES (?, ?, 'publie')";
+
+      db.query(save, [subject, text], (erreur, success) => {
         if (erreur) {
           return res
-            .status(400)
-            .json("Erreur lors de la sauvegarde des données");
+            .status(500)
+            .json({ message: "Erreur lors de la sauvegarde de la newsletter" });
         }
+        const id_news = results.insertId;
+        const backupQuery = "INSERT INTO envois (id_abonne, id_news) VALUES ?";
+        const backupData = abonnes.map((id_abonne) => [id_abonne, id_news]);
+
+        db.query(backupQuery, [backupData], (backErr) => {
+          if (backErr) {
+            return res
+              .status(500)
+              .json({
+                message:
+                  "Newsletter envoyée mais erreur lors de l'enregistrement des envois",
+              });
+          }
+        });
+        res.status(200).json({
+          message: "Newsletter envoyée et sauvegardée avec succès",
+          info: success,
+        });
       });
-      res.status(200).json("Newsletter envoyée avec succès!");
     });
   });
 });
