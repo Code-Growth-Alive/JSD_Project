@@ -62,7 +62,7 @@ const emailTemplateNews = (email, titre, document, contents) =>
 
 const valideEmail = (email)=>{
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  return emailRegex.test(email)
+  return emailRegex.test(email);
 }
 app.get("/", (req, res) => {
   return res.status(200).send("Checking API => Passed successfully");
@@ -80,34 +80,47 @@ app.get("/api/user", (req, res) => {
     return res.status(200).json({ nombre: results.length, abonnes: results });
   });
 });
+
 app.post("/api/user/ajout", (req, res) => {
   const { email } = req.body;
+
   if (!email) {
-    return res.status(400).json("L'email est requis");
+    return res.status(400).json({ message: "L'email est requis" });
+  }
+
+  // Validation de l'adresse email
+  if (!valideEmail(email)) {
+    return res.status(400).json({ message: "Adresse email invalide" });
   }
 
   const search = "SELECT * FROM abonnes WHERE email = ?";
   db.query(search, [email], (erreur, resultat) => {
     if (erreur) {
-      return res.status(500).json("Erreur lors de la vérfication de l'email");
-    }
-    if (resultat.length > 0) {
       return res
-        .status(400)
-        .json("Cet adresse mail est déjà ajoutée à la base de donnée");
+        .status(500)
+        .json({ message: "Erreur lors de la vérification de l'email" });
+    }
+
+    if (resultat.length > 0) {
+      return res.status(400).json({
+        message: "Cette adresse mail est déjà ajoutée à la base de données",
+      });
     }
 
     const query = "INSERT INTO abonnes (email) VALUES (?)";
     db.query(query, [email], (error) => {
       if (error) {
-        return res
-          .status(500)
-          .json("Erreur de lors de l'ajout de cet adresse mail, recommencez");
+        return res.status(500).json({
+          message:
+            "Erreur lors de l'ajout de cette adresse mail, veuillez réessayer",
+        });
       }
-      return res.status(200).json("adresse mail ajoutée avec succès!");
+
+      return res.status(200).json({ message: "Adresse mail ajoutée avec succès!" });
     });
   });
 });
+
 
 app.delete("/api/user/supprimer/:id", (req, res) => {
   const { id } = req.params;
