@@ -86,17 +86,6 @@
                         {% endfor %}
                     </ul>
                 </div>
-                <div class="input-comment">
-                    <h4 class="border-title-h4">Témoigner</h4>
-                    <form class="comment-form" method="POST" action="{% url 'add_testimony' %}">
-                        {% csrf_token %} 
-                        {% if not user.is_authenticated %}
-                        <input type="text" name="name" placeholder="Nom*" class="input"/>
-                        {% endif %}
-                        <textarea id="comment-reply" rows="3" placeholder="Faites nous par de votre témoignage ici ...." name="content" required></textarea>
-                        <button type="submit" class="button">Envoyer</button>
-                    </form>
-                </div>
 
             </div>
         </div>
