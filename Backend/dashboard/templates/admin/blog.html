@@ -102,8 +102,8 @@
                     </div>
                     <div class="body widget">
                         <ul class="list-unstyled categories-clouds m-b-0">
-                            {% for cat in categories %}
-                            <li><a href="">{{ cat }}</a></li>
+                            {% for cate in categories %}
+                            <li><a href="{% url 'admin_articles_categories' cate %}">{{ cate }}</a></li>
                             {% endfor %}
                         </ul>
                     </div>
@@ -241,23 +241,13 @@
             </div>
             <div class="col-lg-4 col-md-12 right-box">
                 <div class="card">
-                    <div class="body search">
-                        <div class="input-group m-b-0">
-                            <div class="input-group-prepend">
-                                <span class="input-group-text"><i class="icon-magnifier"></i></span>
-                            </div>
-                            <input type="text" class="form-control" placeholder="Search..." id="search">                                    
-                        </div>
-                    </div>
-                </div>
-                <div class="card">
                     <div class="header">
                         <h2>Catégories Disponibles</h2>
                     </div>
                     <div class="body widget">
                         <ul class="list-unstyled categories-clouds m-b-0">
-                            {% for cat in categories %}
-                            <li><a href="">{{ cat }}</a></li>
+                            {% for cate in categories %}
+                            <li><a href="{% url 'admin_articles_categories' cate %}">{{ cate }}</a></li>
                             {% endfor %}
                         </ul>
                     </div>
