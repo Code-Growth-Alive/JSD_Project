@@ -5,14 +5,14 @@ from django_summernote.widgets import SummernoteWidget
 class ArticleForm(forms.ModelForm):
     class Meta:
         model = Article
-        fields = ['title', 'content', 'categories', 'document', 'short']
+        fields = ['title', 'content', 'categories', 'projet', 'document', 'short']
         widgets = { 
             'content': SummernoteWidget(),
             'title': forms.TextInput(attrs={'class': 'form-control'}),
             'categories': forms.Select(attrs={'class': 'form-control'}),
             'short': forms.Textarea(attrs={'class': 'form-control', 'maxlength': '290', 'rows': '4'}),
             'document': forms.FileInput(attrs={'type':"file", 'class':"dropify", 'data-allowed-file-extensions':"pdf", 'name':"document"}),
-            'publication': forms.Select(attrs={'class': 'form-control'}),
+            'projet': forms.Select(attrs={'class': 'form-control'}),
         }
 
     def clean_short(self):
@@ -24,7 +24,7 @@ class ArticleForm(forms.ModelForm):
 class ProjetForm(forms.ModelForm):
     class Meta:
         model = Projet
-        fields = ['nom', 'description', 'publication', 'bailleurs', 'short']
+        fields = ['nom', 'description', 'bailleurs', 'short']
         widgets = {
             'description': SummernoteWidget(),
             'nom': forms.TextInput(attrs={'class': 'form-control'}),

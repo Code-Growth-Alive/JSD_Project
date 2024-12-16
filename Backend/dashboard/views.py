@@ -416,14 +416,14 @@ def edit_projet(request, id):
     return render(request, 'admin/create.html', {'title': title, 'form': form, 'submitted': submitted})
 
 def add_report(request, id, art):
-    projet = get_object_or_404(Projet, id=id)
-    projet.add_publication(art)
+    article = get_object_or_404(Article, id=id)
+    article.add_publication(art)
     
     next_url = request.GET.get('next', None)
     if next_url:
         return HttpResponseRedirect(next_url)
     else:
-        return redirect('admin_projets')
+        return redirect('admin_article', id=id)
     
 def get_reports(request):
     reports = Article.objects.filter(categories='Rapport')
