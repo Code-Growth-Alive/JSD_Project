@@ -10,8 +10,9 @@ class ArticleForm(forms.ModelForm):
             'content': SummernoteWidget(),
             'title': forms.TextInput(attrs={'class': 'form-control'}),
             'categories': forms.Select(attrs={'class': 'form-control'}),
-            'document': forms.FileInput(attrs={'type':"file", 'class':"dropify", 'data-allowed-file-extensions':"pdf", 'name':"document"}),
             'short': forms.Textarea(attrs={'class': 'form-control', 'maxlength': '290', 'rows': '4'}),
+            'document': forms.FileInput(attrs={'type':"file", 'class':"dropify", 'data-allowed-file-extensions':"pdf", 'name':"document"}),
+            'publication': forms.Select(attrs={'class': 'form-control'}),
         }
 
     def clean_short(self):
@@ -27,7 +28,6 @@ class ProjetForm(forms.ModelForm):
         widgets = {
             'description': SummernoteWidget(),
             'nom': forms.TextInput(attrs={'class': 'form-control'}),
-            'publication': forms.Select(attrs={'class': 'form-control'}),
             'bailleurs': forms.CheckboxSelectMultiple(attrs={'class':"multiselect", 'multiple':"multiple"}),
             'short': forms.Textarea(attrs={'class': 'form-control', 'maxlength': '290', 'rows': '4'}),
         }

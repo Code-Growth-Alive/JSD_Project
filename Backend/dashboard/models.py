@@ -24,21 +24,21 @@ def validate_file_size(file):
 
 def rename_file(instance, filename):
     ext = os.path.splitext(filename)[1]  
-    new_filename = f"JSD-{uuid4().hex}{ext}"  
-    upload_path = now().strftime('%Y/%m/%d')  
-    return os.path.join(f"thumbnails/article/{upload_path}/", new_filename)
+    upload_path = now().strftime('%Y-%m-%d')  
+    new_filename = f"JSD-{upload_path}{uuid4().hex}{ext}"  
+    return os.path.join(f"thumbnails/article/", new_filename)
 
 def rename_file_1(instance, filename):
     ext = os.path.splitext(filename)[1]  
-    new_filename = f"JSD-{uuid4().hex}{ext}"  
-    upload_path = now().strftime('%Y/%m/%d')  
-    return os.path.join(f"thumbnails/projet/{upload_path}/", new_filename)
+    upload_path = now().strftime('%Y-%m-%d')  
+    new_filename = f"JSD-{upload_path}{uuid4().hex}{ext}"  
+    return os.path.join(f"thumbnails/projet/", new_filename)
 
 def rename_file_doc(instance, filename):
     ext = os.path.splitext(filename)[1]  
-    new_filename = f"JSD-{uuid4().hex}{ext}"  
-    upload_path = now().strftime('%Y/%m/%d')  
-    return os.path.join(f"documents/article/{upload_path}/", new_filename)
+    upload_path = now().strftime('%Y-%m-%d')  
+    new_filename = f"JSD-{upload_path}{uuid4().hex}{ext}"  
+    return os.path.join(f"documents/article/", new_filename)
 
 class Article(models.Model):
     title = models.CharField(max_length=256)
@@ -49,6 +49,7 @@ class Article(models.Model):
     created_at = models.DateTimeField(_('created_at'), auto_now_add=True)
     last_updated = models.DateTimeField(_('last_updated'), auto_now=True, null=True)
     views = models.IntegerField(default=0)
+    projet = models.OneToOneField('Projet', related_name='projet_pub', on_delete=models.SET_NULL, null=True, blank=True)
     
     short = models.CharField(max_length=400, default="Vous n'avez pas laissé une brève description.")
     
@@ -140,7 +141,6 @@ class Projet(models.Model):
     nom = models.CharField(max_length=256)
     description = models.TextField()
     bailleurs = models.ManyToManyField(Partenaire, related_name='projet', blank=True)
-    publication = models.OneToOneField('Article', related_name='projet', on_delete=models.SET_NULL, null=True, blank=True)
     short = models.CharField(max_length=400, default="Vous n'avez pas laissé une brève description.")
 
     def __str__(self):
