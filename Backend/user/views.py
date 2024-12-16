@@ -170,3 +170,18 @@ def unvalidate_testimony(request, id):
     testimony.validate = False
     testimony.save()
     return redirect('admin_testimonies')
+
+def create_testimony(request):
+    title = 'Create'
+    error = ''
+    submitted = False
+    if request.method == 'POST':
+        form = Testimony(request.POST)
+        if form.is_valid():
+            user = form.save()
+            submitted = True
+            return redirect('admin_testimony', id=user.id)
+    else:
+        form = Testimony()
+    
+    return render(request, 'admin/testimonies.html', {'form': form, 'submitted': submitted, 'title': title})

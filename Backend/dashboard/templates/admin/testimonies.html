@@ -4,6 +4,41 @@
 {% block title %}Admin - Gestion des Témoignages{% endblock %}
 
 {% block main %}
+{% if title == 'Create' %}
+<div id="main-content">
+    <div class="block-header">
+      <div class="row clearfix">
+        <div class="col-md-6 col-sm-12">
+          <h2>Créer un témoignage</h2>
+        </div>
+        <div class="col-md-6 col-sm-12 text-right">
+          <ul class="breadcrumb">
+            <li class="breadcrumb-item">
+              <a href="{% url 'admin' %}"><i class="icon-home"></i></a>
+            </li>
+            <li class="breadcrumb-item">
+              <a href="{% url 'admin_partenaires' %}">Témoignages</a>
+            </li>
+          </ul>
+          <a href="{% url 'create_partenaire' %}" class="btn btn-sm btn-primary">Créer un témoignage</a>
+        </div>
+      </div>
+    </div>
+    <form class="container-fluid" method="post" enctype="multipart/form-data" id="upload-form">
+      {% csrf_token %}
+      <div class="row clearfix">
+          <div class="card">
+              <div class="col-lg-12">
+                  <div class="body">
+                      {{ form.as_p }}
+                      <button type="submit" class="btn btn-block btn-primary m-t-20">Créer</button>
+                  </div>
+              </div>
+          </div>
+      </div>
+    </form>     
+</div>
+{% else %}
 <div id="main-content">
     <div class="block-header">
         <div class="row clearfix">
@@ -106,4 +141,6 @@
         {% endif %}
     </div>
 </div>
+{% endif %}
+
 {% endblock %}
