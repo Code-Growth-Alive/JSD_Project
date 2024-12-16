@@ -9,7 +9,6 @@ class User(AbstractUser):
     description = models.TextField(default='Pas de description')
     
 class Testimony(models.Model):
-    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='testimonies', null=True, blank=True)
     anonymous = models.CharField(max_length=255, default='Anonyme')
     content = models.TextField()
     validate = models.BooleanField(default=False)

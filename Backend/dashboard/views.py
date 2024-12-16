@@ -340,7 +340,6 @@ def admin_projet(request, id):
     projet = Projet.objects.get(id=id)
     bailleurs = Partenaire.objects.filter(projet=projet)
     
-    
     context = {
         'projet': projet,
         'title': title,
