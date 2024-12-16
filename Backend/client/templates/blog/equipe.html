@@ -2,7 +2,14 @@
 
 {% load static %}
 
-{% block title %}Équipe{% endblock %}
+{% block title %}
+{% if title == 'Equipe' %}
+    Équipe
+{% else %}
+    Témoignage
+{% endif %}
+{% endblock %}
+
 
 {% block content %}
 
