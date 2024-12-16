@@ -141,7 +141,7 @@ class Projet(models.Model):
     nom = models.CharField(max_length=256)
     description = models.TextField()
     bailleurs = models.ManyToManyField(Partenaire, related_name='projet', blank=True)
-    short = models.CharField(max_length=400, default="Vous n'avez pas laissé une brève description.")
+    short = models.CharField(max_length=400, default="Il n'y a pas de brève description.")
 
     def __str__(self):
         return f'{self.nom} - {", ".join([bailleur.nom for bailleur in self.bailleurs.all()])}'
