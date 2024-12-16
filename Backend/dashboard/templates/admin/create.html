@@ -72,7 +72,7 @@
             <a href="{% url 'admin_projets' %}">Projets</a>
           </li>
         </ul>
-        <a href="{% url 'create_projet' %}" class="btn btn-sm btn-primary">Modifier Projet</a>
+        <a href="{% url 'create_projet' %}" class="btn btn-sm btn-primary">Créer Projet</a>
       </div>
     </div>
   </div>
@@ -111,7 +111,7 @@
   <div class="block-header">
     <div class="row clearfix">
       <div class="col-md-6 col-sm-12">
-        <h2>Modifier Projet</h2>
+        <h2>Créer partenaire</h2>
       </div>
       <div class="col-md-6 col-sm-12 text-right">
         <ul class="breadcrumb">
@@ -119,10 +119,10 @@
             <a href="{% url 'admin' %}"><i class="icon-home"></i></a>
           </li>
           <li class="breadcrumb-item">
-            <a href="{% url 'admin_projets' %}">Projets</a>
+            <a href="{% url 'admin_partenaires' %}">Partenaires</a>
           </li>
         </ul>
-        <a href="{% url 'create_projet' %}" class="btn btn-sm btn-primary">Modifier Projet</a>
+        <a href="{% url 'create_partenaire' %}" class="btn btn-sm btn-primary">Créer partenaire</a>
       </div>
     </div>
   </div>
@@ -135,11 +135,11 @@
                     <div class="card">
                         <div class="header">
                             <h2>
-                                Images principales à mettre sur le projet <small> Seuls les formats jpg, png et WebP sont autorisés</small>
+                                Le logo du partenaire <small> Seuls les formats jpg, png et WebP sont autorisés</small>
                             </h2>
                         </div>
                         <div class="body">
-                          <input type="file" class="dropify" data-allowed-file-extensions="jpg png WebP" id="image" name="thumbnails" multiple/>
+                          <input type="file" class="dropify" data-allowed-file-extensions="jpg png WebP" id="image" name="thumbnails"/>
                             {% if form.thumbnails.errors %}
                                 <div class="alert alert-danger">
                                     {{ form.thumbnails.errors }}
@@ -149,7 +149,7 @@
                         </div>
                     </div>
                     {{ form.as_p }}
-                    <button type="submit" class="btn btn-block btn-primary m-t-20">Modifier</button>
+                    <button type="submit" class="btn btn-block btn-primary m-t-20">Créer</button>
                 </div>
             </div>
         </div>
