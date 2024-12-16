@@ -82,6 +82,11 @@ class Article(models.Model):
     def brouillon(self):
         self.status = 'Brouillon'
         self.save()
+        
+    def add_projet(self, art):
+        if not self.projet:
+            self.projet = art
+            self.save()
 
     class Meta:
         ordering = ('-created_at',)
@@ -155,10 +160,7 @@ class Projet(models.Model):
     def get_bailleurs_count(self):
         return self.bailleurs.count()
     
-    def add_publication(self, art):
-        if not self.publication:
-            self.publication = art
-            self.save()
+    
             
     def unlink_bailleur(self, bailleur):
         self.bailleurs.remove(bailleur)
