@@ -71,6 +71,7 @@ urlpatterns = [
     # testimonies
     path('testimonies/', testimonies, name='admin_testimonies'),
     path('testimony/<int:id>/', testimony, name='admin_testimony'),
+    path('testimony/create/', create_testimony, name='create_testimony'),
     path('testimony/validate/<int:id>/', validate_testimony, name='validate_testimony'),
     path('testimony/unvalidate/<int:id>/', unvalidate_testimony, name='unvalidate_testimony'),
     path('testimony/delete/<int:id>/', delete_testimony, name='delete_testimony'),

@@ -3,7 +3,7 @@ from django.shortcuts import render, redirect
 from django.contrib.auth import get_user_model, login, logout, authenticate
 from django.core.mail import EmailMessage
  
-from .forms import UserForm
+from .forms import UserForm, TestimonyForm
 from .models import User, Testimony
 
 User = get_user_model()
@@ -176,12 +176,12 @@ def create_testimony(request):
     error = ''
     submitted = False
     if request.method == 'POST':
-        form = Testimony(request.POST)
+        form = TestimonyForm(request.POST)
         if form.is_valid():
             user = form.save()
             submitted = True
             return redirect('admin_testimony', id=user.id)
     else:
-        form = Testimony()
+        form = TestimonyForm()
     
     return render(request, 'admin/testimonies.html', {'form': form, 'submitted': submitted, 'title': title})
