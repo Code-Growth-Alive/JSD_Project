@@ -22,4 +22,5 @@ urlpatterns = [
     path('team/', team_client, name='team'),
     path('testimonies/', testimonies, name='testimonies'),
     path('add_testimony/', add_testimony, name='add_testimony'),
+    
 ]

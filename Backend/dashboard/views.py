@@ -415,9 +415,10 @@ def edit_projet(request, id):
     
     return render(request, 'admin/create.html', {'title': title, 'form': form, 'submitted': submitted})
 
-def add_report(request, id, art):
+def add_projet(request, id, art):
     article = get_object_or_404(Article, id=id)
-    article.add_publication(art)
+    projet = Projet.objects.get(id=art)
+    article.add_projet(projet)
     
     next_url = request.GET.get('next', None)
     if next_url:
