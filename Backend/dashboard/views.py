@@ -502,7 +502,13 @@ def validate_donation(request, id):
     donation = get_object_or_404(Donation, id=id)
     donation.valide = True
     donation.save()
-    return redirect('view_donations')
+    return redirect('donation', id=id)
+
+def unvalidate_donation(request, id):
+    donation = get_object_or_404(Donation, id=id)
+    donation.valide = False
+    donation.save()
+    return redirect('donation', id=id)
 
 def valide_donations(request):
     title = 'Donations'

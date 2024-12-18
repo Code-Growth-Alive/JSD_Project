@@ -60,14 +60,14 @@
     </div>
     <div class="sidebar-scroll">
       <div class="user-account">
-        <!--<div class="user_div">
+        <div class="user_div">
           {% if request.user %}
           <img src="{{ request.user.thumbnail.url }}" class="user-photo" alt="{{ request.user.username }}"/>
           {% else %}
           <img src="{% static 'images/default.jpg' %}" class="user-photo" alt="User Profile Picture"/>
           {% endif %}
           
-        </div>-->
+        </div>
         <div class="dropdown">
                 <span>Bienvenue,</span>
                 <a href="javascript:void(0);" class="dropdown-toggle user-name" data-toggle="dropdown"><strong>{{ request.user.username }}</strong></a>
