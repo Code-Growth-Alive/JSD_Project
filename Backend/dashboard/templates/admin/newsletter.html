@@ -22,7 +22,7 @@
             <a href="{% url 'newsletters' %}">Newsletter</a>
           </li>
         </ul>
-        <a href="{% url 'create_projet' %}" class="btn btn-sm btn-primary">Nouveau Newsletter</a>
+        <a href="{% url 'newsletters' %}" class="btn btn-sm btn-primary">Nouveau Newsletter</a>
       </div>
     </div>
   </div>
@@ -31,10 +31,10 @@
       <div class="col-md-12">
         <div class="card">
           <div class="header">
-            <h2>Envoyer un newsletter</h2>
+            <h2>Envoyer une newsletter</h2>
           </div>
           <div class="body">
-            <form action="http://localhost:3000/api/submit-newsletter" id="basic-form" class="newsletter-form" method="post" novalidate>
+            <form action="http://jsd.codegrowthalive.com/api/submit-newsletter" id="basic-form" class="newsletter-form" method="post" novalidate>
               {% csrf_token %}
               <div class="form-group">
                 <label for="titre">Titre de la newsletter</label>
