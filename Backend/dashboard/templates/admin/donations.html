@@ -167,8 +167,8 @@
                             <!-- Status -->
                             <div class="mb-4">
                                 <p><strong>Statut:</strong> 
-                                    <span class="badge {% if donation.valide == 'En attente' %}bg-warning text-dark{% elif donation.valide == 'Accepté' %}bg-success text-white{% else %}bg-danger text-white{% endif %}">
-                                        {{ donation.valide }}
+                                    <span class="badge {% if donation.valide %}bg-success text-white{% else %}bg-danger text-white{% endif %}">
+                                        {% if donation.valide %}Validée{% else %}Non validée{% endif %}
                                     </span>
                                 </p>
                             </div>
@@ -183,22 +183,11 @@
                     </div>
                     <div class="body widget">
                         <div class="list-group">
-                            
-                            <a href="" class="list-group-item list-group-item-action btn btn-success">Accepter la donation</a>
-                            <a href="" class="list-group-item list-group-item-action btn btn-danger">Refuser la donation</a>
-                            
-                        </div>
-                    </div>
-                </div>
-                <div class="card">
-                    <div class="header">
-                        <h2>Trier Les donations</h2>
-                    </div>
-                    <div class="body widget">
-                        <div class="list-group">
-                            <a href="" class="list-group-item list-group-item-action btn btn-danger">Les donations refusées</a>
-                            <a href="" class="list-group-item list-group-item-action btn btn-success">Les donations acceptées</a>
-                            <a href="" class="list-group-item list-group-item-action btn btn-warning">Les donations en attente</a>
+                            {% if not donation.valide %}
+                            <a href="{% url 'validate_donation' donation.id %}" class="list-group-item list-group-item-action btn btn-success">Accepter la donation</a>
+                            {% else %}
+                            <a href="{% url 'unvalidate_donation' donation.id %}" class="list-group-item list-group-item-action btn btn-danger">Refuser la donation</a>
+                            {% endif %}
                         </div>
                     </div>
                 </div>
