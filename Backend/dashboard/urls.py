@@ -57,7 +57,6 @@ urlpatterns = [
     # donations
     path('donations/', view_donations, name='donations'),
     path('donation/<int:id>/', view_donation, name='donation'),
-    path('donation/create/', create_donation, name='create_donation'),
     path('donation/<int:id>/validate/', validate_donation, name='validate_donation'),
     path('donation/<int:id>/unvalidate/', unvalidate_donation, name='unvalidate_donation'),
     path('donations/validate/', valide_donations, name='validate_donations'),

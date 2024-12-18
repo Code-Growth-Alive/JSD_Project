@@ -1,6 +1,7 @@
 from django.urls import path, include
 from .views import *
 from recrutement.views import *
+from dashboard.views import create_donation
 
 urlpatterns = [
     path('articles/', articles, name='articles'),
@@ -22,5 +23,5 @@ urlpatterns = [
     path('team/', team_client, name='team'),
     path('testimonies/', testimonies, name='testimonies'),
     path('add_testimony/', add_testimony, name='add_testimony'),
-    
+    path('donation/create/', create_donation, name='create_donation'),
 ]
