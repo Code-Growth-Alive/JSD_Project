@@ -37,15 +37,15 @@
             <form action="http://jsd.codegrowthalive.com/api/submit-newsletter" id="basic-form" class="newsletter-form" method="post" novalidate>
               {% csrf_token %}
               <div class="form-group">
-                <label for="titre">Titre de la newsletter</label>
+                <label for="titre">Quel sera le titre de votre newsletter</label>
                 <input type="text" name="titre" class="form-control" required />
               </div>
               <div class="form-group">
-                <label for="document">Les documents à télécharger<br /><small>Seuls les documents au format PDF et CSV sont autorisés</small></label>
+                <label for="document">Uploader les documents à télécharger par les utilisateurs (Si applicable)<br /><small>Seuls les documents au format PDF et CSV sont autorisés</small></label>
                 <input type="file" class="dropify" data-allowed-file-extensions="pdf csv" name="document" multiple/>
               </div>
               <div class="form-group">
-                <label for="contents">Entrez le contenu du la newsletter</label><br />
+                <label for="contents">Entrez le contenu de la newsletter</label><br />
                 <textarea class="form-control summernote" name="contents"></textarea>
               </div>
               <button type="submit" class="btn btn-block btn-primary m-t-20">Envoyer</button>
