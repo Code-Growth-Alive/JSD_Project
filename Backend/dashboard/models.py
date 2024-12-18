@@ -173,7 +173,7 @@ class ProjetImage(models.Model):
     image = models.ImageField(upload_to=rename_file_1)
     
 class Donation(models.Model):
-    nom = models.CharField(max_length=256)
+    nom = models.CharField(max_length=256, default='Anonyme')
     email = models.EmailField()
     created_at = models.DateTimeField(auto_now_add=True)
     montant = models.FloatField(default=0)

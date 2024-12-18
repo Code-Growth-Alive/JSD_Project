@@ -15,7 +15,7 @@
                     <li class="breadcrumb-item"><a href="{% url 'admin' %}"><i class="icon-home"></i></a></li>
                     <li class="breadcrumb-item"><a href="{% url 'donations' %}">Donations</a></li>
                     {% if title == 'Donation' %}
-                    <li class="breadcrumb-item active">{{ donation }} </li>
+                    <li class="breadcrumb-item active">{{ donation.nom|truncatechars:10 }} </li>
                     {% endif %}
                 </ul>
             </div>
