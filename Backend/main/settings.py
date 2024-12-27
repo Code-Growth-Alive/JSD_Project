@@ -9,12 +9,12 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-1bmt-@@d)uf=0i=dho_5sq8oaw1$32ah31k)vltso6ni$1ounl'
+SECRET_KEY = 'hYtkGDRwInhSC16l4R6a3lshORQn2rrwaf_nDKLHNgjWPiSLdmCco_YWhU7LqGva2PoSvwMX9GByeDdv'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
-ALLOWED_HOSTS = ['*']
+ALLOWED_HOSTS = ['jsdgrandslacs.org', 'www.jsdgrandslacs.org']
 
 
 # Application definition
@@ -71,10 +71,24 @@ WSGI_APPLICATION = 'main.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.0/ref/settings/#databases
 
-DATABASES = {
+"""DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
         'NAME': BASE_DIR / 'db.sqlite3',
+    }
+}"""
+
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': 'jsdgrandslacs_db',         
+        'USER': 'jsdgrandslacs_user',              
+        'PASSWORD': 'passworddatabase',      
+        'HOST': 'localhost',           
+        'PORT': '3306',                
+        'OPTIONS': {
+            'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",
+        },
     }
 }
 
@@ -188,4 +202,28 @@ EMAIL_PORT = 465
 EMAIL_USE_TLS = False  
 EMAIL_USE_SSL = True  
 EMAIL_HOST_USER = 'newsletter@jsdgrandslacs.org' 
-EMAIL_HOST_PASSWORD = 'newsletter2024' 
+EMAIL_HOST_PASSWORD = 'newsletter2024'
+
+SECURE_HSTS_SECONDS = 31536000  # Enforce HTTPS for 1 year (recommended)
+SECURE_HSTS_INCLUDE_SUBDOMAINS = True  # Include subdomains
+SECURE_HSTS_PRELOAD = True  # Allow preloading in browser lists
+
+SECURE_SSL_REDIRECT = True
+
+SESSION_COOKIE_SECURE = True
+
+CSRF_COOKIE_SECURE = True 
+
+######################################################################
+
+"""
+SECURE_SSL_REDIRECT = False
+
+SECURE_HSTS_SECONDS = 0  # Disable HSTS
+SECURE_HSTS_INCLUDE_SUBDOMAINS = False  # Do not include subdomains
+SECURE_HSTS_PRELOAD = False  # Do not preload
+
+SESSION_COOKIE_SECURE = False  # Allow session cookies over HTTP
+CSRF_COOKIE_SECURE = False  # Allow CSRF cookies over HTTP
+
+"""
