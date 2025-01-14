@@ -319,6 +319,11 @@ app.post("/api/submit-newsletter", (req, res) => {
     }
 
     const emails = results.map((row) => row.email);
+    const abonnes = results.map((row) => row.id);
+
+    if (emails.length === 0) {
+      return res.status(400).json({ message: "Aucun abonné trouvé" });
+    }
 
     const mailOptions = {
       from: process.env.EMAIL,
@@ -333,6 +338,29 @@ app.post("/api/submit-newsletter", (req, res) => {
           .status(500)
           .json({ message: "Erreur lors de l'envoi de la newsletter" });
       }
+
+      const save = "INSERT INTO news (titre, contenu, statut) VALUES (?, ?, 'publie')";
+      db.query(save, [titre, document, contents], (erreur, success)=>{
+        if(erreur){
+          return res.status(500).json({message: "Erreur lors de la sauvegarde de la newsletter"});
+        }
+        const id_news = results.insertId;
+        const backupQuery = "INSERT INTO envois (id_abonne, id_news) VALUES ?";
+        const backupData = abonnes.map((id_abonne)=>[id_abonne, id_news]);
+
+        db.query(backupQuery, [backupData], (backErr) => {
+          if (backErr) {
+            return res.status(500).json({
+              message:
+                "Newsletter envoyée mais erreur lors de l'enregistrement des envois",
+            });
+          }
+        });
+        res.status(200).json({
+          message: "Newsletter envoyée et sauvegardée avec succès",
+          info: success,
+        });
+      })
       res.status(200).json({ message: "Newsletter envoyée avec succès!" });
       // res.redirect(
       //   "http://127.0.0.1:8000/admin/newsletter.html?success=true"
