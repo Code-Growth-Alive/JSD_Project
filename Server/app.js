@@ -185,7 +185,7 @@ app.post("/api/subscribe", (req, res) => {
   if (!email) {
     return res.status(400).json("L'email est requis");
   }
-  
+
   if (!valideEmail(email)) {
     return res.status(400).json({ message: "Adresse email invalide" });
   }
@@ -309,7 +309,7 @@ app.post("/api/submit-newsletter", (req, res) => {
       .json({ message: "Le titre et le contenu sont requis" });
   }
 
-  const query = "SELECT email FROM abonnes";
+  const query = "SELECT id, email FROM abonnes";
 
   db.query(query, (error, results) => {
     if (error) {
@@ -332,21 +332,24 @@ app.post("/api/submit-newsletter", (req, res) => {
       html: emailTemplateNews("", titre, document, contents),
     };
 
-    transporter.sendMail(mailOptions, (error, info) => {
+    transporter.sendMail(mailOptions, (error) => {
       if (error) {
         return res
           .status(500)
           .json({ message: "Erreur lors de l'envoi de la newsletter" });
       }
 
-      const save = "INSERT INTO news (titre, contenu, statut) VALUES (?, ?, 'publie')";
-      db.query(save, [titre, document, contents], (erreur, success)=>{
-        if(erreur){
-          return res.status(500).json({message: "Erreur lors de la sauvegarde de la newsletter"});
+      const save =
+        "INSERT INTO news (titre, contenu, statut) VALUES (?, ?, 'publie')";
+      db.query(save, [titre, document, contents], (erreur, success) => {
+        if (erreur) {
+          return res
+            .status(500)
+            .json({ message: "Erreur lors de la sauvegarde de la newsletter" });
         }
-        const id_news = results.insertId;
+        const id_news = success.insertId;
         const backupQuery = "INSERT INTO envois (id_abonne, id_news) VALUES ?";
-        const backupData = abonnes.map((id_abonne)=>[id_abonne, id_news]);
+        const backupData = abonnes.map((id_abonne) => [id_abonne, id_news]);
 
         db.query(backupQuery, [backupData], (backErr) => {
           if (backErr) {
@@ -355,13 +358,13 @@ app.post("/api/submit-newsletter", (req, res) => {
                 "Newsletter envoyée mais erreur lors de l'enregistrement des envois",
             });
           }
+          return res.status(200).json({
+            message: "Newsletter envoyée et sauvegardée avec succès",
+            info: success,
+          });
         });
-        res.status(200).json({
-          message: "Newsletter envoyée et sauvegardée avec succès",
-          info: success,
-        });
-      })
-      res.status(200).json({ message: "Newsletter envoyée avec succès!" });
+      });
+      // res.status(200).json({ message: "Newsletter envoyée avec succès!" });
       // res.redirect(
       //   "http://127.0.0.1:8000/admin/newsletter.html?success=true"
       // );
@@ -379,6 +382,8 @@ app.get("/api/unsubscribe", (req, res) => {
   }
 
   res.send(`
+    <title>JSD Grands Lacs | Se désabonner</title>
+    <div style="width: 100%; height: 90vh; display: flex; justify-content: center; align-items: center;">
     <div style="font-family: Arial, sans-serif; text-align: center; padding: 20px;">
       <div style="max-width: 600px; margin: auto; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); background-color: #ffffff;">
         <h2 style="color: #333333;">Êtes-vous sûr de vouloir vous désabonner de notre newsletter?</h2>
@@ -388,6 +393,7 @@ app.get("/api/unsubscribe", (req, res) => {
         </form>
         <a href="https://jsdgrandslacs.org/" style="background-color: #f9f9f9; color: #333333; padding: 10px 20px; border: none; border-radius: 5px; text-decoration: none; display: inline-block; margin-left: 10px;">Annuler</a>
       </div>
+    </div>
     </div>
   `);
 });
