@@ -185,6 +185,10 @@ app.post("/api/subscribe", (req, res) => {
   if (!email) {
     return res.status(400).json("L'email est requis");
   }
+  
+  if (!valideEmail(email)) {
+    return res.status(400).json({ message: "Adresse email invalide" });
+  }
 
   const rechercheQuery = "SELECT * FROM abonnes WHERE email = ?";
   db.query(rechercheQuery, [email], (error, results) => {
