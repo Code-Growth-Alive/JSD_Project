@@ -22,6 +22,14 @@ const db = mysql.createPool({
   password: process.env.DB_PASSWORD,
   database: process.env.DB_NAME,
 });
+db.getConnection((err, connection) => {
+  if (err) {
+    console.error("Erreur de connexion à la base de données :", err.message);
+  } else {
+    console.log("Connexion réussie à la base de données ");
+    connection.release();
+  }
+});
 
 const transporter = nodemailer.createTransport({
   service: "Gmail",
@@ -224,75 +232,6 @@ app.post("/api/subscribe", (req, res) => {
         res.status(201).json({
           message:
             "Abonné avec succès! Un email de confirmation vous a été envoyé.",
-        });
-      });
-    });
-  });
-});
-
-app.post("/api/send-newsletter", (req, res) => {
-  const { subject, text } = req.body;
-
-  if (!subject || !text) {
-    return res
-      .status(400)
-      .json({ message: "Le sujet et le texte sont requis" });
-  }
-
-  const query = "SELECT email FROM abonnes";
-
-  db.query(query, (error, results) => {
-    if (error) {
-      return res
-        .status(400)
-        .json({ message: "Erreur lors de la récupération des abonnés" });
-    }
-
-    const emails = results.map((row) => row.email);
-    const abonnes = results.map((row) => row.id);
-
-    if (emails.length === 0) {
-      return res.status(400).json({ message: "Aucun abonné trouvé" });
-    }
-
-    const mailOptions = {
-      from: process.env.EMAIL,
-      bcc: emails.join(","),
-      subject,
-      text,
-    };
-
-    transporter.sendMail(mailOptions, (error, info) => {
-      if (error) {
-        return res
-          .status(400)
-          .json({ message: "Erreur lors de l'envoi de la newsletter" });
-      }
-
-      const save =
-        "INSERT INTO news (titre, contenu, statut) VALUES (?, ?, 'publie')";
-
-      db.query(save, [subject, text], (erreur, success) => {
-        if (erreur) {
-          return res
-            .status(500)
-            .json({ message: "Erreur lors de la sauvegarde de la newsletter" });
-        }
-        const id_news = results.insertId;
-        const backupQuery = "INSERT INTO envois (id_abonne, id_news) VALUES ?";
-        const backupData = abonnes.map((id_abonne) => [id_abonne, id_news]);
-
-        db.query(backupQuery, [backupData], (backErr) => {
-          if (backErr) {
-            return res.status(500).json({
-              message:
-                "Newsletter envoyée mais erreur lors de l'enregistrement des envois",
-            });
-          }
-        });
-        res.status(200).json({
-          message: "Newsletter envoyée et sauvegardée avec succès",
-          info: success,
         });
       });
     });
