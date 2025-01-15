@@ -40,6 +40,7 @@ urlpatterns = [
     path('volontaire/create/', volontaire_create, name='create_volontaire'),
     path('volontaire/<int:id>/update/', volontaire_update, name='edit_volontaire'),
     path('newsletter/', newsletters, name='newsletters'),
+    path('newsletter/create/', create_newsletters, name='create_newsletters'),
     path('donations/', view_donations, name='donations'),
     path('donation/<int:id>/', view_donation, name='donation'),
     path('donation/create/', create_donation, name='create_donation'),

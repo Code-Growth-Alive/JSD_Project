@@ -6,89 +6,221 @@
 
 {% block main %}
 
-
 <div id="main-content">
-  <div class="block-header">
-    <div class="row clearfix">
-      <div class="col-md-6 col-sm-12">
-        <h2>Newsletter</h2>
-      </div>
-      <div class="col-md-6 col-sm-12 text-right">
-        <ul class="breadcrumb">
-          <li class="breadcrumb-item">
-            <a href="{% url 'admin' %}"><i class="icon-home"></i></a>
-          </li>
-          <li class="breadcrumb-item">
-            <a href="{% url 'newsletters' %}">Newsletter</a>
-          </li>
-        </ul>
-        <a href="{% url 'create_projet' %}" class="btn btn-sm btn-primary">Nouveau Newsletter</a>
-      </div>
-    </div>
-  </div>
-  <div class="container-fluid">
-    <div class="row clearfix">
-      <div class="col-md-12">
-        <div class="card">
-          <div class="header">
-            <h2>Envoyer un newsletter</h2>
+    <div class="block-header">
+        <div class="row clearfix">
+          <div class="col-md-6 col-sm-12">
+            <h2>Newsletter | Home</h2>
           </div>
-          <div class="body">
-            <form action="http://localhost:3000/api/submit-newsletter" id="basic-form" class="newsletter-form" method="post" novalidate>
-              {% csrf_token %}
-              <div class="form-group">
-                <label for="titre">Titre de la newsletter</label>
-                <input type="text" name="titre" class="form-control" required />
-              </div>
-              <div class="form-group">
-                <label for="document">Les documents à télécharger<br /><small>Seuls les documents au format PDF et CSV sont autorisés</small></label>
-                <input type="file" class="dropify" data-allowed-file-extensions="pdf csv" name="document" multiple/>
-              </div>
-              <div class="form-group">
-                <label for="contents">Entrez le contenu du la newsletter</label><br />
-                <textarea class="form-control summernote" name="contents"></textarea>
-              </div>
-              <button type="submit" class="btn btn-block btn-primary m-t-20">Envoyer</button>
-            </form>
+          <div class="col-md-6 col-sm-12 text-right">
+            <ul class="breadcrumb">
+              <li class="breadcrumb-item">
+                <a href="{% url 'admin' %}"><i class="icon-home"></i></a>
+              </li>
+              <li class="breadcrumb-item active">Newsletter</li>
+            </ul>
+            <a href="{% url 'create_newsletters' %}" class="btn btn-sm btn-primary">Nouvelle Newsletter</a>
+          </div>
+        </div>
+    </div>
 
-            <!-- Modal de succès -->
-            <div id="successModal" class="modal" tabindex="-1" role="dialog">
-              <div class="modal-dialog" role="document">
-                <div class="modal-content">
-                  <div class="modal-header">
-                    <h5 class="modal-title">Succès</h5>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                      <span aria-hidden="true">&times;</span>
-                    </button>
-                  </div>
-                  <div class="modal-body">
-                    <p id="modalMessage">Newsletter envoyée avec succès!</p>
+    <div class="container-fluid">
+        <div class="row clearfix">
+            <div class="col-lg-12">
+              <div class="card text-center">
+                <div class="body">
+                  <div class="row clearfix">
+                    <div class="col-lg-3 col-md-3 col-6">
+                      <div class="body">
+                        <i class="fa fa-archive fa-2x"></i>
+                        <h4>0</h4>
+                        <span>Archives</span>
+                      </div>
+                    </div>
+                    <div class="col-lg-3 col-md-3 col-6">
+                      <div class="body">
+                        <i class="fa fa-book fa-2x"></i>
+                        <h4>999</h4>
+                        <span>Newsletters</span>
+                      </div>
+                    </div>
+                    <div class="col-lg-3 col-md-3 col-6">
+                      <div class="body">
+                        <i class="fa fa-list fa-2x"></i>
+                        <h4>333</h4>
+                        <span>Envois</span>
+                      </div>
+                    </div>
+                    <div class="col-lg-3 col-md-3 col-6">
+                      <div class="body">
+                        <i class="fa fa-user fa-2x"></i>
+                        <h4 id="aboNumb">0</h4>
+                        <span>Abonnés</span>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
-
           </div>
+        
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="header">
+                  <h2>Liste des abonnés<small> Un aperçu complet des abonnées à la JSD Grands Lacs Newsletter</small></h2>
+                  <ul class="header-dropdown dropdown dropdown-animated scale-left">
+                    <li>
+                      <a href="javascript:void(0);" data-toggle="cardloading" data-loading-effect="pulse"><i class="icon-refresh"></i></a>
+                    </li>
+                    <li>
+                      <a href="javascript:void(0);" class="full-screen"><i class="icon-size-fullscreen"></i></a>
+                    </li>
+                    <li class="dropdown">
+                      <a href="javascript:void(0);" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"></a>
+                      <ul class="dropdown-menu">
+                        <li>
+                          <a href="javascript:void(0);">Télécharger la liste</a>
+                        </li>
+                      </ul>
+                    </li>
+                  </ul>
+                </div>
+                <div class="body">
+                  <div class="table-responsive">
+                    <div id="DataTables_Table_1_wrapper" class="dataTables_wrapper dt-bootstrap4">
+                      <div class="dt-buttons"></div>
+                      <div id="DataTables_Table_1_filter" class="dataTables_filter">
+                      </div>
+                      <table class="table table-hover dataTable js-exportable" id="DataTables_Table_1" role="grid" aria-describedby="DataTables_Table_1_info">
+                        <thead>
+                          <tr role="row">
+                            <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Titre: activate to sort column ascending" style="width: 150.344px">Date de l'abonnement</th>
+                            <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Catégories: activate to sort column ascending" style="width: 246.031px">Email de l'abonné</th>
+                            <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Action: activate to sort column ascending" style="width: 105.344px">Action</th>
+                          </tr>
+                        </thead>
+                        
+                        <tbody>
+                          <tr role="row" class="odd">
+                            <td class="sorting_1" id="dateAbonnement"></td>
+                            <td class="sorting_1" id="emailAbonne"></td>
+                            
+                          </tr>
+                        </tbody>
+                      </table>
+                      <div class="dataTables_info" id="DataTables_Table_1_info" role="status" aria-live="polite"></div>
+                      <div class="dataTables_paginate paging_simple_numbers" id="DataTables_Table_1_paginate">
+                        <ul class="pagination"></ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="header">
+                  <h2>Les projets<small> Un aperçu complet des projets dans JSD Grand Lac</small></h2>
+                  <ul class="header-dropdown dropdown dropdown-animated scale-left">
+                    <li>
+                      <a href="javascript:void(0);" data-toggle="cardloading" data-loading-effect="pulse"><i class="icon-refresh"></i></a>
+                    </li>
+                    <li>
+                      <a href="javascript:void(0);" class="full-screen"><i class="icon-size-fullscreen"></i></a>
+                    </li>
+                    <li class="dropdown">
+                      <a href="javascript:void(0);" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"></a>
+                      <ul class="dropdown-menu">
+                        <li>
+                          <a href="javascript:void(0);">Télécharger la liste</a>
+                        </li>
+                      </ul>
+                    </li>
+                  </ul>
+                </div>
+                <div class="body">
+                  <div class="table-responsive">
+                    <div id="DataTables_Table_1_wrapper" class="dataTables_wrapper dt-bootstrap4">
+                      <div class="dt-buttons"></div>
+                      <div id="DataTables_Table_1_filter" class="dataTables_filter">
+                      </div>
+                      <table class="table table-hover dataTable js-exportable" id="DataTables_Table_1" role="grid" aria-describedby="DataTables_Table_1_info">
+                        <thead>
+                          <tr role="row">
+                            <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Nom: activate to sort column ascending" style="width: 246.031px">Nom</th>
+                            <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Bailleurs: activate to sort column ascending" style="width: 70px">Bailleurs</th>
+                            <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Rapports: activate to sort column ascending" style="width: 106.719px">Rapports</th>
+                            <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Start date: activate to sort column ascending" style="width: 105.344px">Start date</th>
+                            <th class="sorting" tabindex="0" aria-controls="DataTables_Table_1" rowspan="1" colspan="1" aria-label="Action: activate to sort column ascending" style="width: 105.344px">Action</th>
+                          </tr>
+                        </thead>
+          
+                        <tbody>
+                          {% for article in projets %}
+                          <tr role="row" class="odd">
+                            <td class="sorting_1">{{ article.nom }}</td>
+                            <td class="sorting_1">{{ article.bailleurs }}</td>
+                            <td class="">{{ article.publication }}</td>
+                            <td class="sorting_1" >{{ article.created_at.date }}</td>
+                            <td>
+                              <a href="{% url 'admin_projet' article.id %}" class="btn btn-success btn-sm icon-eye"></a>
+                              <a href="{% url 'edit_projet' article.id %}" class="btn btn-primary btn-sm icon-note"></a>
+                              <a href="{% url 'delete_projet' article.id %}" class="btn btn-danger btn-sm icon-trash"></a>
+                            </td>
+                          </tr>
+                          {% empty %}
+                          <tr>
+                            <td colspan="7">Aucun projet disponible</td>
+                          </tr>
+                          {% endfor %}
+                        </tbody>
+                      </table>
+                      <div class="dataTables_info" id="DataTables_Table_1_info" role="status" aria-live="polite"></div>
+                      <div class="dataTables_paginate paging_simple_numbers" id="DataTables_Table_1_paginate">
+                        <ul class="pagination"></ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
         </div>
-      </div>
-  </div>
-</div>
+    </div>
 </div>
 
 <script>
-document.addEventListener("DOMContentLoaded", function() {
-  const urlParams = new URLSearchParams(window.location.search);
-  const success = urlParams.get('success');
+    document.addEventListener("DOMContentLoaded", function () {
+    fetch("http://localhost:3000/api/user")
+        .then(response => response.json())
+        .then(data => {
+            const abonnes = data.abonnes;
+            const tbody = document.querySelector("#DataTables_Table_1 tbody");
+            const aboNumb = document.getElementById("aboNumb")
+            aboNumb.textContent = data.nombre;
 
-  if (success === 'true') {
-    $('#successModal').modal('show');
-    setTimeout(function() {
-      $('#successModal').modal('hide');
-    }, 5000);
-  }
+            abonnes.forEach(abonne => {
+                const tr = document.createElement("tr");
+                const tdDate = document.createElement("td");
+                tdDate.textContent = abonne.date_abonnement;
+                tr.appendChild(tdDate);
+                const tdEmail = document.createElement("td");
+                tdEmail.textContent = abonne.email;
+                tr.appendChild(tdEmail);
+                const tdActions = document.createElement("td");
+                tdActions.innerHTML = `
+                    <button class="btn btn-success btn-sm icon-eye"></button>
+                    <button class="btn btn-primary btn-sm icon-note"></button>
+                    <button class="btn btn-danger btn-sm icon-trash"></button>
+                `;
+                tr.appendChild(tdActions);
+
+                tbody.appendChild(tr);
+            });
+        })
+        .catch(error => {
+            console.error('Erreur:', error);
+            alert('Erreur de récupération des données');
+        });
 });
+
 </script>
-
-
 
 {% endblock %}
