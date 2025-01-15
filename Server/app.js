@@ -340,12 +340,12 @@ app.post("/api/submit-newsletter", (req, res) => {
       }
 
       const save =
-        "INSERT INTO news (titre, contenu, statut) VALUES (?, ?, 'publie')";
-      db.query(save, [titre, document, contents], (erreur, success) => {
+        "INSERT INTO news (titre, contenu, document, statut) VALUES (?, ?, ?, 'publie')";
+      db.query(save, [titre, contents, document], (erreur, success) => {
         if (erreur) {
-          return res
-            .status(500)
-            .json({ message: "Erreur lors de la sauvegarde de la newsletter" });
+          return res.status(500).json({
+            message: "Erreur lors de la sauvegarde de la newsletter",
+          });
         }
         const id_news = success.insertId;
         const backupQuery = "INSERT INTO envois (id_abonne, id_news) VALUES ?";
@@ -360,7 +360,6 @@ app.post("/api/submit-newsletter", (req, res) => {
           }
           return res.status(200).json({
             message: "Newsletter envoyée et sauvegardée avec succès",
-            info: success,
           });
         });
       });
