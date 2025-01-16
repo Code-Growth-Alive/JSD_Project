@@ -86,11 +86,16 @@
                   </ul>
                 </div>
                 <div class="body">
+                    <div class="mb-3" id="searchDiv">
+                        <input type="text" id="searchInput" class="form-control" placeholder="Rechercher un abonné par email ou date">
+                    </div>
                   <div class="table-responsive">
                     <div id="DataTables_Table_1_wrapper" class="dataTables_wrapper dt-bootstrap4">
                       <div class="dt-buttons"></div>
                       <div id="DataTables_Table_1_filter" class="dataTables_filter">
                       </div>
+                      
+                      
                       <table class="table table-hover dataTable js-exportable" id="DataTables_Table_1" role="grid" aria-describedby="DataTables_Table_1_info">
                         <thead>
                           <tr role="row">
@@ -188,39 +193,69 @@
 
 <script>
     document.addEventListener("DOMContentLoaded", function () {
-    fetch("http://localhost:3000/api/user")
-        .then(response => response.json())
-        .then(data => {
-            const abonnes = data.abonnes;
-            const tbody = document.querySelector("#DataTables_Table_1 tbody");
-            const aboNumb = document.getElementById("aboNumb")
-            aboNumb.textContent = data.nombre;
+        const searchInput = document.getElementById("searchInput");
 
-            abonnes.forEach(abonne => {
-                const tr = document.createElement("tr");
-                const tdDate = document.createElement("td");
-                tdDate.textContent = abonne.date_abonnement;
-                tr.appendChild(tdDate);
-                const tdEmail = document.createElement("td");
-                tdEmail.textContent = abonne.email;
-                tr.appendChild(tdEmail);
-                const tdActions = document.createElement("td");
-                tdActions.innerHTML = `
-                    <button class="btn btn-success btn-sm icon-eye"></button>
-                    <button class="btn btn-primary btn-sm icon-note"></button>
-                    <button class="btn btn-danger btn-sm icon-trash"></button>
-                `;
-                tr.appendChild(tdActions);
+        fetch("http://localhost:3000/api/user")
+            .then(response => response.json())
+            .then(data => {
+                const abonnes = data.abonnes;
+                const tbody = document.querySelector("#DataTables_Table_1 tbody");
+                const aboNumb = document.getElementById("aboNumb");
+                aboNumb.textContent = data.nombre;
 
-                tbody.appendChild(tr);
+                abonnes.forEach(abonne => {
+                    let dateObj = new Date(abonne.date_abonnement);
+                    function pad(number) {
+                        return number < 10 ? '0' + number : number;
+                    }
+                    let year = dateObj.getFullYear();
+                    let month = pad(dateObj.getMonth() + 1);
+                    let day = pad(dateObj.getDate());
+                    let hours = pad(dateObj.getHours());
+                    let minutes = pad(dateObj.getMinutes());
+                    let seconds = pad(dateObj.getSeconds());
+                    let formattedDate = `${day}/${month}/${year} ${hours}:${minutes}:${seconds}`;
+
+                    const tr = document.createElement("tr");
+                    const tdDate = document.createElement("td");
+                    tdDate.textContent = formattedDate;
+                    tr.appendChild(tdDate);
+                    const tdEmail = document.createElement("td");
+                    tdEmail.textContent = abonne.email;
+                    tr.appendChild(tdEmail);
+                    const tdActions = document.createElement("td");
+                    tdActions.innerHTML = `
+                        <button class="btn btn-success btn-sm icon-eye"></button>
+                        <button class="btn btn-primary btn-sm icon-note"></button>
+                        <button class="btn btn-danger btn-sm icon-trash"></button>
+                    `;
+                    tr.appendChild(tdActions);
+
+                    tbody.appendChild(tr);
+                });
+
+                searchInput.addEventListener("input", function () {
+                    const query = this.value.toLowerCase();
+                    const rows = tbody.querySelectorAll("tr");
+
+                    rows.forEach(row => {
+                        const dateCell = row.children[0].textContent.toLowerCase();
+                        const emailCell = row.children[1].textContent.toLowerCase();
+
+                        if (dateCell.includes(query) || emailCell.includes(query)) {
+                            row.style.display = "";
+                        } else {
+                            row.style.display = "none";
+                        }
+                    });
+                });
+            })
+            .catch(error => {
+                console.error('Erreur:', error);
+                alert('Erreur de récupération des données');
             });
-        })
-        .catch(error => {
-            console.error('Erreur:', error);
-            alert('Erreur de récupération des données');
-        });
-});
-
+    });
 </script>
+
 
 {% endblock %}
