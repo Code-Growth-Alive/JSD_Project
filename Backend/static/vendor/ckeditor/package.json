@@ -52,5 +52,8 @@
     "tmp": "tmp/ckeditor-4.5.10.tgz_1468418661689_0.8480386324226856"
   },
   "directories": {},
-  "_resolved": "https://registry.npmjs.org/ckeditor/-/ckeditor-4.5.10.tgz"
+  "_resolved": "https://registry.npmjs.org/ckeditor/-/ckeditor-4.5.10.tgz",
+  "dependencies": {
+    "ckeditor": "file:"
+  }
 }

@@ -9,12 +9,12 @@ const app = express();
 app.use(bodyParser.urlencoded({ extended: true, limit: "1024mb" }));
 app.use(bodyParser.json({ limit: "1024mb" }));
 app.use(cors());
-/* app.use(
+app.use(
   cors({
     origin: [process.env.URL_ORIGIN],
     methods: ["GET", "POST", "PUT", "DELETE"],
   })
-); */
+);
 
 const db = mysql.createPool({
   host: "localhost",
@@ -89,6 +89,20 @@ app.get("/api/user", (req, res) => {
   });
 });
 
+app.get("/api/user/:id", (req, res) => {
+  const { id } = req.params;
+
+  const query = "SELECT * FROM abonnes WHERE id = ?";
+  db.query(query, [id], (err, results) => {
+    if (err) {
+      return res
+        .status(500)
+        .json({ Status: false, Erreur: "Erreur de la requête" });
+    }
+    return res.status(200).json({ abonne: results });
+  });
+});
+
 app.post("/api/user/ajout", (req, res) => {
   const { email } = req.body;
 
@@ -140,7 +154,7 @@ app.delete("/api/user/supprimer/:id", (req, res) => {
       return res.status(500).json("Erreur lors de la suppression de l'email");
     }
     if (result.affectedRows > 0) {
-      res.status(200).json("Email supprimé avec succès ");
+      res.status(200).json({ message: "Email supprimé avec succès" });
     } else {
       res.status(404).json("Email non trouvée");
     }
@@ -184,7 +198,7 @@ app.get("/api/news", (req, res) => {
     if (err) {
       return res.status(500).json(err);
     }
-    return res.status(200).json(result);
+    return res.status(200).json({ nombre: result.length, news: result });
   });
 });
 app.post("/api/subscribe", (req, res) => {
