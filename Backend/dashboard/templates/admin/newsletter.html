@@ -86,9 +86,9 @@
                   </ul>
                 </div>
                 <div class="body">
-                    <div class="mb-3 row clearfix">
-                      <button type="button" class="btn btn-sm btn-primary col-md-2 col-sm-6 mr-5 ml-3">Ajouter un abonné</button>
-                      <input type="text" id="searchInput" class="form-control col-md-6 col-sm-12 ms-5 ml-3" placeholder="Rechercher un abonné par email ou date">
+                    <div class="m-1 row justify-content-between align-items-center">
+                      <button type="button" id="addUserBtn" class="btn btn-sm btn-primary col-md-2 col-sm-6">Ajouter un abonné</button>
+                      <input type="text" id="searchInput" class="form-control col-md-6 col-sm-12" placeholder="Recherchez un abonné par son email">
                     </div>
                   <div class="table-responsive">
                     <div id="DataTables_Table_1_wrapper" class="dataTables_wrapper dt-bootstrap4">
@@ -191,155 +191,205 @@
 
 <script>
   document.addEventListener("DOMContentLoaded", function () {
-      const searchInput = document.getElementById("searchInput");
+    const addUserBtn = document.getElementById("addUserBtn");
+    const searchInput = document.getElementById("searchInput");
 
-      fetch("http://localhost:3000/api/user")
-          .then(response => response.json())
-          .then(data => {
-              const abonnes = data.abonnes;
-              const tbody = document.querySelector("#DataTables_Table_1 tbody");
-              const aboNumb = document.getElementById("aboNumb");
-              aboNumb.textContent = data.nombre;
+    fetch("http://localhost:3000/api/user")
+        .then(response => response.json())
+        .then(data => {
+            const abonnes = data.abonnes;
+            const tbody = document.querySelector("#DataTables_Table_1 tbody");
+            const aboNumb = document.getElementById("aboNumb");
+            aboNumb.textContent = data.nombre;
 
-              abonnes.forEach(abonne => {
-                  let dateObj = new Date(abonne.date_abonnement);
-                  function pad(number) {
-                      return number < 10 ? '0' + number : number;
-                  }
-                  let year = dateObj.getFullYear();
-                  let month = pad(dateObj.getMonth() + 1);
-                  let day = pad(dateObj.getDate());
-                  let hours = pad(dateObj.getHours());
-                  let minutes = pad(dateObj.getMinutes());
-                  let seconds = pad(dateObj.getSeconds());
-                  let formattedDate = `${day}/${month}/${year} ${hours}:${minutes}:${seconds}`;
+            abonnes.forEach(abonne => {
+                const formattedDate = formatDate(abonne.date_abonnement);
+                const tr = document.createElement("tr");
 
-                  const tr = document.createElement("tr");
-                  const tdDate = document.createElement("td");
-                  tdDate.textContent = formattedDate;
-                  tr.appendChild(tdDate);
-                  const tdEmail = document.createElement("td");
-                  tdEmail.textContent = abonne.email;
-                  tr.appendChild(tdEmail);
-                  const tdActions = document.createElement("td");
-                  tdActions.innerHTML = `
-                      <button class="btn btn-success btn-sm icon-eye" data-id="${abonne.id}" data-action="view"></button>
-                      <button class="btn btn-primary btn-sm icon-note" data-id="${abonne.id}" data-action="edit"></button>
-                      <button class="btn btn-danger btn-sm icon-trash" data-id="${abonne.id}" data-action="delete"></button>
-                  `;
-                  tr.appendChild(tdActions);
+                tr.innerHTML = `
+                    <td>${formattedDate}</td>
+                    <td>${abonne.email}</td>
+                    <td>
+                        <button class="btn btn-success btn-sm icon-eye" data-id="${abonne.id}" data-action="view"></button>
+                        <button class="btn btn-primary btn-sm icon-note" data-id="${abonne.id}" data-action="edit"></button>
+                        <button class="btn btn-danger btn-sm icon-trash" data-id="${abonne.id}" data-email="${abonne.email}" data-action="delete"></button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+            searchInput.addEventListener("input", function () {
+              const query = this.value.toLowerCase();
+              const rows = tbody.querySelectorAll("tr");
 
-                  tbody.appendChild(tr);
+              rows.forEach(row => {
+                const dateCell = row.children[0].textContent.toLowerCase();
+                const emailCell = row.children[1].textContent.toLowerCase();
+
+                if (dateCell.includes(query) || emailCell.includes(query)) {
+                  row.style.display = "";
+                } else {
+                  row.style.display = "none";
+                }
               });
+            });
 
-              searchInput.addEventListener("input", function () {
-                  const query = this.value.toLowerCase();
-                  const rows = tbody.querySelectorAll("tr");
+            tbody.addEventListener("click", function (e) {
+                const target = e.target;
+                const id = target.dataset.id;
+                const action = target.dataset.action;
+                const email = target.dataset.email;
 
-                  rows.forEach(row => {
-                      const dateCell = row.children[0].textContent.toLowerCase();
-                      const emailCell = row.children[1].textContent.toLowerCase();
+                if (action === "view") {
+                    handleViewAction(id);
+                } else if (action === "edit") {
+                    handleEditAction(id);
+                } else if (action === "delete") {
+                    handleDeleteAction(id, email);
+                }
+            });
+        })
+        .catch(error => {
+            console.error("Erreur:", error);
+            showModal("modalError", "Erreur", "<p>Erreur de récupération des données.</p>");
+        });
 
-                      if (dateCell.includes(query) || emailCell.includes(query)) {
-                          row.style.display = "";
-                      } else {
-                          row.style.display = "none";
-                      }
-                  });
-              });
+    addUserBtn.addEventListener("click", function () {
+        showModal("modalAddUser", "Ajouter un abonné", `
+            <form id="addUserForm">
+                <div class="form-group">
+                    <label for="userEmail">Email :</label>
+                    <input type="email" id="userEmail" class="form-control" placeholder="Entrez l'email de l'abonné" required>
+                </div>
+                <button type="submit" class="btn btn-primary mt-2">Ajouter</button>
+            </form>
+        `);
 
-              tbody.addEventListener("click", function (e) {
-                  const target = e.target;
-                  const id = target.dataset.id;
-                  const action = target.dataset.action;
+        document.getElementById("addUserForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            const email = document.getElementById("userEmail").value;
 
-                  if (action === "view") {
-                      fetch(`http://localhost:3000/api/user/${id}`)
-                          .then(response => response.json())
-                          .then(user => {
-                              user = user.abonne[0]
-                              showModal("modalView", `Informations de l'abonné`, `
-                                  <p><strong>Email :</strong> ${user.email}</p>
-                                  <p><strong>Date d'inscription :</strong> ${user.date_abonnement}</p>
-                              `);
-                          });
-                  } else if (action === "edit") {
-                      fetch(`http://localhost:3000/api/user/${id}`)
-                          .then(response => response.json())
-                          .then(user => {
-                              user = user.abonne[0]
-                              showModal("modalEdit", `Modifier l'abonné`, `
-                                  <form id="editForm">
-                                      <label>Email :</label>
-                                      <input type="email" id="editEmail" value="${user.email}" class="form-control">
-                                      <button type="submit" class="btn btn-primary mt-3">Modifier</button>
-                                  </form>
-                              `);
-                              document.getElementById("editForm").addEventListener("submit", function (e) {
-                                  e.preventDefault();
-                                  const email = document.getElementById("editEmail").value;
-                                  fetch(`http://localhost:3000/api/user/modifier/${id}`, {
-                                      method: "PUT",
-                                      headers: {
-                                          "Content-Type": "application/json"
-                                      },
-                                      body: JSON.stringify({ email })
-                                  }).then(() => {
-                                      alert("Abonné modifié !");
-                                      location.reload();
-                                  });
-                              });
-                          });
-                  } else if (action === "delete") {
-                      showModal("modalDelete", `Supprimer l'abonné`, `
-                          <p>Voulez-vous vraiment supprimer cet abonné ?</p>
-                          <button id="confirmDelete" class="btn btn-danger">Confirmer</button>
-                      `);
-                      document.getElementById("confirmDelete").addEventListener("click", function () {
-                          fetch(`http://localhost:3000/api/user/supprimer/${id}`, {
-                              method: "DELETE"
-                          }).then(() => {
-                              alert("Abonné supprimé !");
-                              showModal("modalConfirmation", `Confirmation de suppresion`, `
-                                  <p>L'abonné a été supprimé avec succès.</p>
-                                  <button class="btn btn-danger" data-dismiss="modal">Fermer</button>
-                              `)
-                              location.reload();
-                          });
-                      });
-                  }
-              });
-          })
-          .catch(error => {
-              console.error("Erreur:", error);
-              alert("Erreur de récupération des données");
-          });
+            fetch("http://localhost:3000/api/user/ajout", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({ email }),
+            })
+                .then(response => {
+                    if (response.ok) {
+                        showModal("modalSuccess", "Succès", "<p>Abonné ajouté avec succès !</p>");
+                        location.reload();
+                    } else {
+                        showModal("modalError", "Erreur", "<p>Erreur lors de l'ajout de l'abonné.</p>");
+                    }
+                })
+                .catch(error => {
+                    console.error("Erreur:", error);
+                    showModal("modalError", "Erreur", "<p>Erreur de connexion au serveur.</p>");
+                });
+        });
+    });
 
-      function showModal(modalId, title, content) {
-          let modal = document.getElementById(modalId);
-          if (!modal) {
-              modal = document.createElement("div");
-              modal.id = modalId;
-              modal.className = "modal";
-              modal.innerHTML = `
-                  <div class="modal-dialog modal-dialog-centered">
-                      <div class="modal-content">
-                          <div class="modal-header">
-                              <h5 class="modal-title">${title}</h5>
-                              <button type="button" class="close" data-dismiss="modal" aria-label="Close">x</button>
-                          </div>
-                          <div class="modal-body">${content}</div>
-                      </div>
-                  </div>
-              `;
-              document.body.appendChild(modal);
-          } else {
-              modal.querySelector(".modal-title").textContent = title;
-              modal.querySelector(".modal-body").innerHTML = content;
-          }
-          new bootstrap.Modal(modal).show();
-      }
-  });
+    function handleViewAction(id) {
+        fetch(`http://localhost:3000/api/user/${id}`)
+            .then(response => response.json())
+            .then(user => {
+                user = user.abonne[0];
+                showModal("modalView", "Informations de l'abonné", `
+                    <p><strong>Email :</strong> ${user.email}</p>
+                    <p><strong>Date d'inscription :</strong> Le ${formatDate(user.date_abonnement)}</p>
+                `);
+            });
+    }
+
+    function handleEditAction(id) {
+        fetch(`http://localhost:3000/api/user/${id}`)
+            .then(response => response.json())
+            .then(user => {
+                user = user.abonne[0];
+                showModal("modalEdit", "Modifier l'abonné", `
+                    <form id="editForm">
+                        <label>Email :</label>
+                        <input type="email" id="editEmail" value="${user.email}" class="form-control">
+                        <button type="submit" class="btn btn-primary mt-3">Modifier</button>
+                    </form>
+                `);
+                document.getElementById("editForm").addEventListener("submit", function (e) {
+                    e.preventDefault();
+                    const email = document.getElementById("editEmail").value;
+
+                    fetch(`http://localhost:3000/api/user/modifier/${id}`, {
+                        method: "PUT",
+                        headers: {
+                            "Content-Type": "application/json",
+                        },
+                        body: JSON.stringify({ email }),
+                    }).then(() => {
+                        showModal("modalSuccess", "Succès", "<p>Abonné modifié avec succès !</p>");
+                        location.reload();
+                    });
+                });
+            });
+    }
+
+    function handleDeleteAction(id, email) {
+        showModal("modalDelete", "Supprimer l'abonné", `
+            <p>Voulez-vous vraiment supprimer l'abonné suivant ?</p>
+            <p><strong>Email :</strong> ${email}</p>
+            <button id="confirmDelete" class="btn btn-danger">Confirmer</button>
+        `);
+
+        document.getElementById("confirmDelete").addEventListener("click", function () {
+            fetch(`http://localhost:3000/api/user/supprimer/${id}`, {
+                method: "DELETE",
+            }).then(() => {
+                showModal("modalSuccess", "Succès", "<p>L'abonné a été supprimé avec succès.</p>");
+                location.reload();
+            });
+        });
+    }
+
+    function showModal(modalId, title, content) {
+        let modal = document.getElementById(modalId);
+        if (!modal) {
+            modal = document.createElement("div");
+            modal.id = modalId;
+            modal.className = "modal fade";
+            modal.innerHTML = `
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">${title}</h5>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">x</button>
+                        </div>
+                        <div class="modal-body">${content}</div>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        } else {
+            modal.querySelector(".modal-title").textContent = title;
+            modal.querySelector(".modal-body").innerHTML = content;
+        }
+        new bootstrap.Modal(modal).show();
+    }
+
+    function pad(number){
+      return number < 10 ? '0' + number : number;
+    }
+    function formatDate(dateString) {
+        const dateObj = new Date(dateString);
+        let year = dateObj.getFullYear();
+        let month = pad(dateObj.getMonth() + 1);
+        let day = pad(dateObj.getDate());
+        let hours = pad(dateObj.getHours());
+        let minutes = pad(dateObj.getMinutes());
+        let seconds = pad(dateObj.getSeconds());
+        let formattedDate = `${day}/${month}/${year}, ${hours}:${minutes}:${seconds}`;
+        return formattedDate;
+    }
+
+});
 </script>
 
 {% endblock %}
